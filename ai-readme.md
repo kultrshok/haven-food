@@ -1,0 +1,70 @@
+# Haven Food (standalone): ai-readme
+
+For an AI session changing this kit without the memory or settings of the session that made it. Keep this file current when the kit changes.
+
+## House rules
+- Author and credit as **kultrshok** (and **Emacartoon** for Twig art). Never put a real name in any file, comment, commit or metadata. Strip location, device and timestamp metadata from images you add; Twig art keeps its "copyright Emacartoon <year>" tags on purpose.
+- Code style: comments on their own line, never trailing a line of code or config; tabs for indentation; descriptive names in the language's standard casing (camelCase where there's none).
+- Field hardening on everything: every input, parameter, stored value and CSV row is validated (regex, then clamp) and can't inject HTML, script, paths, commands or a slow regex.
+- Units: metric first, imperial in parentheses: 1.2 × 2.4 m (4 × 8 ft); °C (°F).
+- The owner hand-edits files: re-read a file before changing it, change only the lines you need, keep any line marked "kultrshok: hand-edited, keep", and never regenerate a whole file without asking.
+- Don't deploy or publish anything live; the owner does that.
+
+## What it is
+The standalone edition of Haven Food, the food forest planner from the Project Haven kit (where it's the `haven-food` unit). An offline planner for all 50 states and DC, 17 climate regions. A static page: open `www/index.html` directly, serve it with the bundled Docker setup (one read-only nginx-unprivileged container, port 8096), or copy `www/` to any web server. No logins, no database, no outside calls (CSP `connect-src 'none'`). Version in `VERSION` (1.9 as of Nov 30 2026).
+
+**Same page as the Haven unit.** `www/` is identical to the Project Haven unit's `www/`; content and code changes are made there first and copied here, so the two never drift. What's different here: `install.sh` (adds `--offline` and `data/`, no Haven wording), `build-zips.ps1` (Windows), `data/README.txt`, `README.md`, `LICENSE` and this file.
+
+The user enters a ZIP (or picks a zone and region). The page recommends a small food forest, and every slot is a dropdown: trees (2-5), mid cover (3-5), ground cover (3-5) and "pretty helpers", meaning non-edible flowers and ornamental shrubs that feed pollinators and pest-eating insects (0-5). Then a bed planner: people × a per-person goal, plus poultry (chickens, ducks, turkeys, quail) → recommended bed area → an editable list of beds in any mix of sizes (0.6 × 1.2 m to 1.2 × 3.6 m), keyholes (1.8 or 2.4 m) or a custom size, each with a recipe (warm season, cool season or flock greens). It also covers pests, companion planting that research supports, a medicine cabinet (no doses), and per-plan sources plus a full bibliography.
+
+## Files
+- `www/data.js` (`window.HF`): ALL content. `sources` (id → cite + url or find), `medicine`, `rules` (mulberry bans by ZIP prefix), `planner` (goals, sizes, keyhole geometry, flock math inputs, flockBed), `regions` (low, high, mountain, socal, hawaii, pnw, norcal, intermountain, nplains, splains, umidwest, ohio, northeast, midatlantic, southeast, gulf, alaska), each with `tiers` {trees, mid, ground, flowers} {rec, options, note}, `beds` {a, b} {label, rec, recipes}, pests, companions, medicine and timing.
+- `www/app.js`: the page logic. `www/index.html`, `www/food.css`: the kultrshok × Twig look (dark workshop, parchment and slate themes). `www/img/`: steampunk icons, `twig-gardener.png` and the site icons.
+- `install.sh` (bash: Linux, macOS, Pi) and `build-zips.ps1` (Windows PowerShell 5.1+): build `www/zips.js` (`window.HF_ZIPS`: ZIP → zone) from the 2023 USDA PHZM ZIP CSVs (PRISM: the US listing plus the separate Hawaiʻi and Alaska listings). A CSV in `data/` wins over a download; `--offline` / `-Offline` never downloads. Both keep only `^[0-9]{5}$` ZIPs and `^[0-9]{1,2}[ab]$` zones, find columns by header name, and write the same bytes.
+- `nginx/default.conf`: GET/HEAD only, strict CSP, nosniff, one-hour cache on js/css/png. `compose.yaml`: read_only, tmpfs /tmp, no-new-privileges.
+
+## Owned by the user (updates must never touch these)
+`www/zips.js` (built by the scripts) and `.env`. Don't ship a zips.js in the kit or the repo: the zone data is downloaded by each user from PRISM.
+
+## Content rules (strict)
+- One fact, one source. Every option, card, note and number carries `src` ids that exist in `sources`. Primary sources only: Extension (UA, NMSU, CSU, UC ANR/UC IPM, USU, K-State, Clemson, UMass, Missouri, Kentucky, Oregon State, Washington State, PNW Extension, CTAHR University of Hawaiʻi, University of Idaho, Montana State, NDSU, Oklahoma State, University of Minnesota, Purdue, University of Missouri, UVM, UNH, Cornell, University of Maryland, Virginia Cooperative Extension, NC State, UGA, UF/IFAS, Mississippi State, NC State, SDSU, Texas A&M AgriLife), state agriculture departments (WSDA), USDA, NIH (NCCIH, LiverTox, LactMed), MSKCC, the Xerces Society, VCA (veterinary).
+- Derived numbers show their working on the page with each input cited (see the bed planner's "What that needs"). The flock greens math: feed g/day (cited per bird) × 10% treat cap (VCA, PNW 477) × months × 30 ÷ 1.6 kg/m² (K-State MF315 yields at its row spacing). Quail get no greens bed (Mississippi State discourages extras).
+- Medicine: uses + evidence tag (Some / Limited / Little / Not supported) + cautions. No doses, ever.
+- Safety boxes: local planting bans (mulberries: Phoenix, Tempe, Pima County, Clark County, Albuquerque), toxic plants (UC ANR Publication 8560, UC toxic plant list), plants toxic to poultry (NC State). `planner.flock.toxicPicks` maps pick ids that should trigger the poultry warning.
+- Flowers tier: `helps` codes bi / sb / bb / lh / pol (mapped to words in app.js `helpWords`), taken from the Xerces sheet codes or the cited Extension text. Optional `caution` + `cautionSrc`.
+- Bed recipes are written for a 1.2 × 2.4 m bed. app.js scales counts by planted area and says so on the page.
+- Units: metric first, imperial in parentheses: 1.2 × 2.4 m (4 × 8 ft).
+
+## Code rules specific to this page
+- All output goes through `esc()` (escapes & < > " '). Never put data into innerHTML unescaped.
+- All numbers from inputs or storage go through `wholeNumber()` / `metres()` (regex, then clamp). Ids are checked against the data (optionById, sizeById, recipeValid). localStorage is untrusted: `validPicks()` and `cleanHousehold()` rebuild clean objects or fall back to defaults.
+- Saved picks from 1.1-1.3 (`a` / `b` recipe ids) migrate to the `beds` list. Keep migrations when the shape changes again.
+- Bed drawings are SVG (any size, keyhole). Styles come from classes in food.css.
+
+## Code rules specific to this page
+- All output goes through `esc()` (escapes & < > " '). Never put data into innerHTML unescaped.
+- All numbers from inputs or storage go through `wholeNumber()` / `metres()` (regex, then clamp). Ids are checked against the data (optionById, sizeById, recipeValid). localStorage is untrusted: `validPicks()` and `cleanHousehold()` rebuild clean objects or fall back to defaults.
+- Saved picks from 1.1-1.3 (`a` / `b` recipe ids) migrate to the `beds` list. Keep migrations when the shape changes again.
+- Bed drawings are SVG (any size, keyhole). Styles come from classes in food.css.
+
+## How to test
+Serve `www/` with any static server, with a stub `zips.js` (for example `window.HF_ZIPS={"85001":"10a","87101":"7b","86001":"6a","92101":"10b","96813":"12a","97201":"8b","98101":"8b","99201":"6b","95814":"9b","96161":"7a","83702":"7b","58102":"4a","73102":"7b","79901":"8b","55401":"5a","43215":"6b","02108":"7a","10001":"7b"};`), then drive it in headless Chrome (Playwright). The 1.4 run checked (1.5 re-ran the ZIP → region and render checks for all 7 regions, plus pollination warnings on the recommended picks):
+- ZIP → region, and every region renders with no "undefined", "NaN" or "[object".
+- Every `sup.c` citation has a matching source entry.
+- The bed planner math (2 people "season" = 7.4 m²; 6 hens = 68 g/day of greens).
+- Custom bed width is clamped, junk input is rejected, and poisoned localStorage is ignored.
+- The 1.3 save migrates, and a 390 px phone width doesn't scroll sideways.
+Also run `node --check www/app.js`, and load data.js in node to check that every `src` id resolves.
+
+Also test opening `www/index.html` straight from disk (file://): it must work with no server, since that's option A in the README. Run `bash -n install.sh`, and `./install.sh --offline` against small CSVs in `data/` (including a bad row such as `<script>,9a`, which must be dropped).
+
+## Ship
+Bump `VERSION`, update `README.md` and this file. The repo is `kultrshok/haven-food` (private). Keep `www/` in step with the Project Haven unit.
+
+## Gotchas
+- ZIP → region: HI → hawaii. AK (995-999) → alaska, whatever the zone (zoneList starts at 1a for it). OR/WA: zone ≥8 → pnw, else intermountain. ID/MT/WY → intermountain. ND/SD/NE → nplains. KS/OK/TX → splains, except El Paso ZIPs 798/799/885, which fall through to the Southwest zone rule. MN/WI/MI/IA → umidwest; OH/IN/IL/KY/MO → ohio; ME/NH/VT/MA/RI/CT/NY → northeast. PA/NJ/DE/MD/DC/VA/WV → midatlantic. FL → gulf; TX (not El Paso) zone ≥9 → gulf, else splains; LA/MS/AL/GA/SC zone ≥9 → gulf; NC/SC/GA/AL/MS/TN/AR/LA otherwise → southeast. Order matters in `regionFor`: the TX gulf check runs before the splains return. The territories (PR 006-009 etc.) are not covered. New England ZIP prefixes start with 0 (010-069): parseInt(zip.slice(0, 3), 10) handles that. CA: 922xx = low desert; zone ≤6 mountain; ZIP 936+ (north) zone ≥8 norcal, 7 high; south zone 7-8 high, ≥9 socal. AZ/NM/CO/UT/NV: zone number decides (≥9 low, 7-8 high, ≤6 mountain).
+- `planner.flock.toxicPicks` must list every milkweed (and parsley) option id, region by region: 1.6 added `butterflymilkweed`, 1.7 `swampmilkweed`. Reusing an existing id (`showymilkweed`) picks up the warning automatically.
+- A region with no sourced medicine plants (Hawaiʻi for now) shows a one-line note in the Medicine cabinet card instead of an empty list.
+- Options copied from another region (norcal reuses socal's mid, flower and some ground picks) keep their original ids and sources; check those sources still apply before copying.
+- The mulberry ban list matches by 3-digit ZIP prefix; ZIPs don't follow city lines, and the page says so.
+- Don't add a plant because it "sounds right": find the Extension page first.

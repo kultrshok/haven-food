@@ -1,0 +1,4 @@
+# your settings and the zone table you built: never in the repo
+.env
+www/zips.js
+data/*.csv

@@ -1,0 +1,183 @@
+/* Haven Food - kultrshok × Twig design system (Workshop / Parchment / Slate + Salvage layer v2.3).
+   No web fonts, no CDN: runs fully offline. Hunter green is this page's accent (garden content). */
+
+:root {
+	--hat: #5aa52a; --hat-dark: #3d7a1a; --hat-ink: #7cc94a;
+	--brass: #c8962e; --brass-light: #e6bf63;
+	--beard: #4a2c1a; --wood: #2a1a10; --wood-2: #3a2416;
+	--card: #33210f; --card-2: #3f2a17; --line: #5a3d22;
+	--ink: #f3e9d2; --muted: #c9b896;
+	--ok: #6cc04a; --bad: #e0644a; --hazard: #d9a326;
+	--rust: #8b3f1d; --steel: #6b747a; --copper: #b87333;
+	--hunter: #355e3b; --hunter-ink: #6fa877;
+	--rivet-hi: #f0d49a; --rivet: #9a7a3e; --rivet-lo: #2a1d10;
+	--font: "Segoe UI", system-ui, -apple-system, sans-serif;
+	--mono: "Cascadia Code", Consolas, monospace;
+}
+body.parchment {
+	--wood: #efe3c6; --wood-2: #e4d4ae; --card: #f8efd9; --card-2: #efe2c2; --line: #c9ad7c;
+	--ink: #2b1a0c; --muted: #5e4a30; --brass: #8a6418; --brass-light: #7a5510; --hat-ink: #2f6a12;
+	--hunter-ink: #2c5532; --rust: #b4643a; --steel: #8a9196; --rivet-hi: #fff3d0; --rivet: #a8873f; --rivet-lo: #6b5232;
+	--bad: #a8341c;
+}
+body.slate {
+	--wood: #1f2b2d; --wood-2: #26363a; --card: #2b3b3f; --card-2: #33474c; --line: #4a6266;
+	--brass: #d9ad52; --brass-light: #f0cf86; --muted: #c4cfcc;
+}
+
+[hidden] { display: none !important; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--wood); color: var(--ink); font: 15px/1.5 var(--font); }
+body:after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+	background: radial-gradient(120% 80% at 0 100%, rgba(139,63,29,.18), transparent 55%); }
+a { color: var(--brass-light); }
+
+/* header: rusty plate over hazard tape */
+header { position: relative; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+	padding: 12px 18px; border-bottom: 3px solid var(--brass);
+	background: linear-gradient(180deg, #6a4126 0, #4a2c1a 55%, #3a2214 100%); color: #f3e9d2; }
+header:after { content: ""; position: absolute; left: 0; right: 0; bottom: -9px; height: 6px;
+	background: repeating-linear-gradient(135deg, var(--hazard) 0 10px, #1a1208 10px 20px); opacity: .9; }
+header h1 { margin: 0; font: 26px/1.1 "Stencil", "Impact", "Arial Black", var(--font); letter-spacing: 1.2px; text-shadow: 0 2px 0 #0008; }
+header .by { color: #e6bf63; font-size: 13px; }
+header nav { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+
+main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 40px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 18px; }
+.wide { grid-column: 1 / -1; }
+.grid > * { min-width: 0; }
+
+/* buttons: bolted metal plates, icon first */
+button, select, input { font: inherit; }
+button { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 12px; cursor: pointer;
+	border-radius: 4px 7px 4px 6px; color: #f3e9d2; border: 1px solid #140c06;
+	background: linear-gradient(180deg, #4d3621, #2f2013);
+	box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -2px 0 rgba(0,0,0,.45), 0 2px 0 rgba(0,0,0,.45), 0 0 0 1px var(--brass); }
+body.parchment button { background: linear-gradient(180deg, #f3e6c4, #dcc796); color: #2b1a0c; border-color: #8a6a3a; }
+body.slate button { background: linear-gradient(180deg, #4a6c6c, #2c4545); }
+button:hover { background: linear-gradient(180deg, #e6bf63, #b8862a); color: #1b1006; }
+button:active { transform: translateY(1px); }
+button.primary, button.on { background: linear-gradient(180deg, #4f8a24, #2f5f12); color: #fff; }
+button img { width: 18px; height: 18px; }
+input, select { min-height: 36px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--brass);
+	background: var(--card-2); color: var(--ink); font-size: 16px; }
+select { max-width: 100%; }
+ol.bib a, .card a { overflow-wrap: anywhere; }
+label.f { min-width: 0; max-width: 100%; display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+
+/* cards: riveted salvage plates in mismatched metals */
+.card { --plate: var(--brass); padding: 18px 20px 16px; border: 2px solid #20150c; border-top: 5px solid var(--plate);
+	border-radius: 5px 13px 7px 11px;
+	background:
+		radial-gradient(circle at 9px 9px, var(--rivet-hi) 0 1.3px, var(--rivet) 2.3px, var(--rivet-lo) 3.8px, transparent 4.4px),
+		radial-gradient(circle at calc(100% - 9px) 9px, var(--rivet-hi) 0 1.3px, var(--rivet) 2.3px, var(--rivet-lo) 3.8px, transparent 4.4px),
+		radial-gradient(circle at 9px calc(100% - 9px), var(--rivet-hi) 0 1.3px, var(--rivet) 2.3px, var(--rivet-lo) 3.8px, transparent 4.4px),
+		radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), var(--rivet-hi) 0 1.3px, var(--rivet) 2.3px, var(--rivet-lo) 3.8px, transparent 4.4px),
+		repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 2px, transparent 2px 6px),
+		linear-gradient(170deg, var(--card) 0, var(--card) 62%, color-mix(in srgb, var(--card) 80%, var(--rust)) 100%);
+	box-shadow: inset 0 0 0 1px rgba(255,255,255,.05), 0 3px 0 rgba(0,0,0,.35); }
+body.parchment .card { border-color: #a88a5a; }
+.grid > .card:nth-child(3n+1) { --plate: var(--copper); }
+.grid > .card:nth-child(3n+2) { --plate: var(--steel); }
+.card.garden { --plate: var(--hunter); }
+
+/* weld-seam headings */
+.card h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; padding-bottom: 6px; font-size: 18px; color: var(--brass-light);
+	border-bottom: 2px dashed color-mix(in srgb, var(--plate) 70%, #000); }
+.card h2 img { width: 26px; height: 26px; }
+.card h3 { margin: 14px 0 4px; font-size: 15px; color: var(--ink); }
+.card p { margin: 6px 0; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+
+/* dog-tag pills */
+.tag { display: inline-flex; align-items: center; gap: 5px; padding: 1px 9px 1px 7px; margin: 0 4px 0 0; border-radius: 3px 9px 9px 3px;
+	font-size: 12px; font-weight: 600; letter-spacing: .03em; background: var(--card-2); border: 1px solid var(--brass); color: var(--ink); white-space: nowrap; }
+.tag:before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--wood); box-shadow: inset 0 0 0 1px var(--brass); }
+.tag.good { border-color: var(--ok); }
+.tag.mid { border-color: var(--hazard); }
+.tag.no { border-color: var(--bad); }
+
+/* citations */
+sup.c a { text-decoration: none; font-size: 11px; color: var(--brass-light); }
+sup.c a:hover { text-decoration: underline; }
+
+/* plant lists */
+ul.plants { list-style: none; margin: 0; padding: 0; }
+ul.plants > li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+ul.plants > li:last-child { border-bottom: 0; }
+ul.plants b { color: var(--ink); }
+ul.do { margin: 6px 0 4px; padding-left: 20px; }
+
+/* bed diagram */
+.bed { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; aspect-ratio: 2 / 1; margin: 10px 0;
+	padding: 6px; border: 3px solid var(--copper); border-radius: 4px; background: color-mix(in srgb, var(--hunter) 35%, var(--wood)); }
+.bed span { display: grid; place-items: center; border-radius: 3px; font-size: 10px; line-height: 1.1; text-align: center;
+	background: rgba(0,0,0,.25); color: #f3e9d2; padding: 2px; overflow: hidden; }
+body.parchment .bed span { background: rgba(255,255,255,.55); color: #2b1a0c; }
+.bed-cap { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+
+/* tables */
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--brass-light); font-weight: 600; }
+
+/* safety */
+.warn { margin: 8px 0 12px; padding: 10px 12px; border-left: 5px solid var(--hazard); background: var(--card-2); border-radius: 4px; }
+
+/* Twig says */
+.twig { display: flex; gap: 14px; align-items: center; }
+.twig img { width: 96px; height: auto; flex: none; }
+.bubble { position: relative; padding: 10px 14px; background: var(--card); border: 2px solid var(--brass); border-radius: 18px 18px 18px 6px; font-style: italic; }
+.bubble b { display: block; font-style: normal; font-size: 11px; letter-spacing: .08em; color: var(--brass-light); }
+
+/* bibliography */
+ol.bib { padding-left: 26px; }
+ol.bib li { margin: 6px 0; }
+ol.bib li:target { outline: 2px solid var(--hat); outline-offset: 2px; }
+
+footer { max-width: 1200px; margin: 0 auto; padding: 0 16px 30px; color: var(--muted); font-size: 12px; }
+
+@media (max-width: 640px) {
+	header h1 { font-size: 22px; }
+	header nav button span { display: none; }
+	.grid { grid-template-columns: 1fr; }
+	button { min-height: 42px; }
+	.bed span { font-size: 8px; }
+}
+@media print {
+	header nav, #finder, .noprint { display: none !important; }
+	body { background: #fff; color: #000; }
+	.card { break-inside: avoid; box-shadow: none; background: #fff; border-color: #999; }
+	a { color: #000; }
+}
+
+/* v1.1: pick slots and bed recipes */
+ol.slots { list-style: none; margin: 8px 0 0; padding: 0; }
+ol.slots > li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+ol.slots > li:last-child { border-bottom: 0; }
+ol.slots select, .card label.f select { width: 100%; }
+.card label.f { margin-bottom: 4px; }
+.warn.small { margin: 6px 0; padding: 6px 10px; }
+@media print { select { border: 0; background: none; color: #000; appearance: none; } }
+
+/* v1.4: bed planner, any-size bed drawings (SVG), number fields */
+label.f.num input { width: 110px; }
+ol.beds .row { align-items: flex-end; }
+ol.beds button { min-height: 36px; }
+.bedsvg { display: block; width: 100%; max-height: 360px; margin: 10px 0 4px; }
+.bedsvg .frame { fill: var(--copper); }
+.bedsvg .cell { fill: color-mix(in srgb, var(--hunter) 45%, var(--wood)); }
+.bedsvg .cell.open { fill: color-mix(in srgb, var(--hunter) 20%, var(--wood)); }
+.bedsvg .path { fill: var(--card); }
+.bedsvg .basket { fill: var(--wood); stroke: var(--brass); stroke-width: 2; stroke-dasharray: 4 3; }
+.bedsvg text { fill: #f3e9d2; font-size: 6.5px; text-anchor: middle; dominant-baseline: middle; }
+.bedsvg text.small { font-size: 6px; font-style: italic; }
+.bedsvg text.long { font-size: 4.2px; }
+body.parchment .bedsvg .cell { fill: #cdb98f; }
+body.parchment .bedsvg .cell.open { fill: #e6d8b6; }
+body.parchment .bedsvg text { fill: #2b1a0c; }
+@media print { .bedsvg .cell { fill: #eee; stroke: #999; } .bedsvg text { fill: #000; } .bedsvg .frame { fill: #666; } }

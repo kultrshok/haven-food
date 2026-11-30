@@ -1,0 +1,19 @@
+# Haven Food - offline food forest planner. Author: kultrshok
+# A static page: nginx serves www/ read-only. No database, no logins, no internet after install.
+
+services:
+  food-web:
+    # runs as uid 101 and listens on 8080 inside the container
+    image: nginxinc/nginx-unprivileged:stable-alpine
+    container_name: haven-food
+    restart: unless-stopped
+    ports:
+      - "${HAVEN_FOOD_PORT:-8096}:8080"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./www:/usr/share/nginx/html:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true

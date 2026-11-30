@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haven Food</title>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="food.css">
+</head>
+<body>
+<header>
+	<h1>Haven Food</h1>
+	<span class="by">food forest plans for all 50 states · kultrshok × Twig</span>
+	<nav>
+		<button id="btnPlan" class="on" type="button"><img src="img/airship.png" alt=""><span>Plan</span></button>
+		<button id="btnBib" type="button"><img src="img/pocket-watch.png" alt=""><span>Bibliography</span></button>
+		<button id="btnTheme" type="button"><img src="img/goggles.png" alt=""><span>Theme</span></button>
+		<button id="btnPrint" type="button"><img src="img/sky-ship.png" alt=""><span>Print</span></button>
+	</nav>
+</header>
+
+<main>
+	<div id="viewPlan">
+		<div class="grid">
+			<section class="card garden wide" id="finder">
+				<h2><img src="img/spyglass.png" alt="">Where's the garden?</h2>
+				<div class="twig">
+					<img src="img/twig-gardener.png" alt="Twig the gardener, leaning on a shovel">
+					<div class="bubble"><b>TWIG</b>Give me a ZIP and I'll find your zone. Or skip it and pick by hand: the pickers always win.</div>
+				</div>
+				<div class="row" style="margin-top:14px">
+					<label class="f">ZIP code
+						<input id="zip" inputmode="numeric" maxlength="5" placeholder="85001" autocomplete="postal-code">
+					</label>
+					<button id="btnZip" class="primary" type="button"><img src="img/spyglass.png" alt="">Find my zone</button>
+					<label class="f">Hardiness zone
+						<select id="zone"><option value="">pick</option></select>
+					</label>
+					<label class="f">Region
+						<select id="region"><option value="">pick</option></select>
+					</label>
+				</div>
+				<p id="found" class="small" aria-live="polite"></p>
+				<p id="zipStatus" class="small muted"></p>
+			</section>
+		</div>
+		<div id="plan" class="grid" style="margin-top:18px" hidden></div>
+	</div>
+
+	<section id="bib" class="card wide" hidden>
+		<h2><img src="img/pocket-watch.png" alt="">Bibliography</h2>
+		<p class="small muted">Every source used anywhere in Haven Food. Each plan card cites the ones it draws on. Where no web address is shown, the publication number finds it on the publisher's site.</p>
+		<ol class="bib"></ol>
+		<p class="small muted">Zone data: 2023 USDA Plant Hardiness Zone Map ZIP listing from USDA-ARS and the PRISM Climate Group, Oregon State University. Haven Food uses the zone lookup only and is not the official USDA map.</p>
+	</section>
+</main>
+
+<footer>
+	Sources checked <span id="checked"></span>. Built for offline use: nothing here calls the internet.
+	Gardening and poultry facts come from university Extension services and the Xerces Society; plant safety from UC Agriculture and Natural Resources; medicine facts from NIH and Memorial Sloan Kettering.
+</footer>
+
+<script src="data.js"></script>
+<script src="zips.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
