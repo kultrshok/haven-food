@@ -4,7 +4,7 @@
 // Data checked: November 2026.
 
 window.HF = {
-	version: "1.9",
+	version: "1.9.1",
 	checked: "November 2026",
 
 	// ---------------------------------------------------------------- sources
@@ -302,10 +302,6 @@ window.HF = {
 		"csu-poultry": {
 			cite: "Enos, H. Practical Feeding Methods for Small Poultry Flocks. Colorado State University Extension, 2019.",
 			url: "https://extension.colostate.edu/resource/practical-feeding-methods-for-small-poultry-flocks/"
-		},
-		"msu-quail": {
-			cite: "Smith, T.W., Jr. Feeding Quail. Mississippi State University Extension Service (Publication 2383).",
-			find: "extension.msstate.edu, search Feeding Quail"
 		},
 		"pnw477": {
 			cite: "Hermes, J.C. How to Feed Your Laying Hens. PNW 477, Oregon State University, University of Idaho and Washington State University, 2016.",
@@ -863,8 +859,7 @@ window.HF = {
 			birds: [
 				{ id: "chicken", name: "Chickens", max: 200, feedG: 113, feedNote: "A laying hen eats about 113 g (¼ lb) of feed a day.", feedSrc: ["uky-asc233"] },
 				{ id: "duck", name: "Ducks", max: 200, feedG: 120, feedNote: "Laying ducks eat about 120 g (¼ lb) of feed a day.", feedSrc: ["uky-ducks"], warn: "Medicated chicken feed can be toxic to waterfowl.", warnSrc: ["uky-ducks"] },
-				{ id: "turkey", name: "Turkeys", max: 100, feedG: 250, feedNote: "Colorado State's feed table works out to about 195 g (0.43 lb) a bird a day for large turkeys at 8 to 18 weeks and about 300 g (0.67 lb) at 18 to 24 weeks. Haven Food uses 250 g, the middle.", feedSrc: ["csu-poultry"] },
-				{ id: "quail", name: "Quail", max: 500, feedG: 0, feedNote: "No greens bed for quail: Mississippi State's poultry specialist discourages feeding quail anything besides their complete feed, because extras throw off its balance.", feedSrc: ["msu-quail"] }
+				{ id: "turkey", name: "Turkeys", max: 100, feedG: 250, feedNote: "Colorado State's feed table works out to about 195 g (0.43 lb) a bird a day for large turkeys at 8 to 18 weeks and about 300 g (0.67 lb) at 18 to 24 weeks. Haven Food uses 250 g, the middle.", feedSrc: ["csu-poultry"] }
 			],
 			treatShare: 0.10,
 			treatNote: "Greens count as treats: keep treats to no more than 10% of what the birds eat. Oregon State puts it as no more than they clean up in about 20 minutes, and notes greens help keep yolks deep orange.",

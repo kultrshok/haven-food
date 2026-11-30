@@ -1,6 +1,6 @@
 # Haven Food
 
-*kultrshok × Twig* · version 1.9 · MIT License
+*kultrshok × Twig* · version 1.9.1 · MIT License
 
 **An offline food forest planner for all 50 states and DC.** Put in a ZIP code and Haven Food finds
 your hardiness zone on the 2023 USDA map, works out which of 17 climate regions you're in, and lays
@@ -22,7 +22,7 @@ one computer.
 - **A recommended forest you can change**: 2 to 5 trees, 3 to 5 mid-cover and ground-cover plants,
   and 0 to 5 "pretty helpers" (flowers that feed pollinators and the insects that eat pests).
 - **Pollination checks**: if a pick needs a partner and doesn't have one, it says so.
-- **Beds sized from who's eating**: people, chickens, ducks, turkeys and quail. Beds come in standard
+- **Beds sized from who's eating**: people, chickens, ducks and turkeys. Beds come in standard
   sizes, keyholes or your own size, each with a planting grid and a recipe for the season.
 - **Pests and what to do about them**, by region.
 - **Companion planting that holds up**, each pairing labelled with how good the evidence is.
@@ -30,7 +30,7 @@ one computer.
   to ask a doctor.
 - **Local planting rules**, such as mulberry restrictions in some Southwest cities.
 - **Every fact cites its source.** One fact, one source, primary sources only (university Extension
-  services, USDA, NIH, state agencies, the Xerces Society). The bibliography lists all 165.
+  services, USDA, NIH, state agencies, the Xerces Society). The bibliography lists all 164.
 - Three themes (dark workshop, parchment and slate), a print view, and it remembers your picks per browser.
 
 ## Three ways to run it
