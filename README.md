@@ -1,9 +1,10 @@
 # Haven Food
 
-*kultrshok × Twig* · version 1.9.1 · MIT License
+*kultrshok × Twig* · version 2.0 · MIT License
 
-**An offline food forest planner for all 50 states and DC.** Put in a ZIP code and Haven Food finds
-your hardiness zone on the 2023 USDA map, works out which of 17 climate regions you're in, and lays
+**An offline food forest planner for all 50 states and DC, and (new in 2.0) Toronto and the Golden
+Horseshoe.** Put in a ZIP code or a Toronto postal code and Haven Food finds your hardiness zone
+(the 2023 USDA map, or Natural Resources Canada's own scale), works out which of 18 climate regions you're in, and lays
 out a small food forest: trees, shrubs, canes and vines, ground cover, flowers that feed the
 pollinators, and planting beds sized for who's eating. Every pick is a dropdown, so the plan is a
 starting point, not a verdict.
@@ -15,10 +16,11 @@ one computer.
 ## What it does
 
 - **Zone and region from a ZIP code**, or pick both by hand. The pickers always win.
-- **17 regions**: low desert, high desert, mountain and plateau, Southern California, Northern
+- **18 regions**: low desert, high desert, mountain and plateau, Southern California, Northern
   California, the Pacific Northwest, Hawaiʻi, Alaska, the Intermountain West, the Northern and
   Southern Plains, the Upper Midwest, the Ohio Valley, New England and New York, the Mid-Atlantic,
-  the Southeast, and Florida and the Gulf Coast.
+  the Southeast, Florida and the Gulf Coast, and Toronto and the Golden Horseshoe (Canada wave 1:
+  Toronto postal codes find it on their own; the rest of the Golden Horseshoe picks it by hand).
 - **A recommended forest you can change**: 2 to 5 trees, 3 to 5 mid-cover and ground-cover plants,
   and 0 to 5 "pretty helpers" (flowers that feed pollinators and the insects that eat pests).
 - **Pollination checks**: if a pick needs a partner and doesn't have one, it says so.
@@ -30,7 +32,8 @@ one computer.
   to ask a doctor.
 - **Local planting rules**, such as mulberry restrictions in some Southwest cities.
 - **Every fact cites its source.** One fact, one source, primary sources only (university Extension
-  services, USDA, NIH, state agencies, the Xerces Society). The bibliography lists all 164.
+  services, USDA, NIH, state agencies, the Xerces Society; in Canada, Ontario's agriculture ministry,
+  Natural Resources Canada and Pollinator Partnership Canada). The bibliography lists all 178.
 - Three themes (dark workshop, parchment and slate), a print view, and it remembers your picks per browser.
 
 ## Three ways to run it

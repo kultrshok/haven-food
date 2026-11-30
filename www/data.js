@@ -4,8 +4,15 @@
 // Data checked: November 2026.
 
 window.HF = {
-	version: "1.9.1",
+	version: "2.0",
 	checked: "November 2026",
+
+	// ---------------------------------------------------------------- Canada (Haven Food 2.0)
+	// a postal code's first letter names the area (Canada Post); wave 1 covers Toronto (M) only.
+	// zone is Canada's own hardiness zone (NRCan 1991-2020), not the USDA scale.
+	canada: {
+		M: { area: "Metropolitan Toronto", place: "Toronto", zone: "7a", region: "goldenhorseshoe", src: ["canadapost-fsa", "nrcan-municipality"] }
+	},
 
 	// ---------------------------------------------------------------- sources
 	// url is set only where the exact address was confirmed; the rest name the
@@ -666,6 +673,62 @@ window.HF = {
 		"usfws-pollinator": {
 			cite: "Top plants for your pollinator garden: native plant recommendations for Alaska. U.S. Fish and Wildlife Service, November 2024.",
 			url: "https://fws.gov/story/top-plants-your-pollinator-garden"
+		},
+		"nrcan-phz": {
+			cite: "Canada's Plant Hardiness Site: Canada's Plant Hardiness Zones. Natural Resources Canada, Canadian Forest Service.",
+			url: "https://planthardiness.gc.ca/?lang=en&m=1"
+		},
+		"nrcan-municipality": {
+			cite: "Plant Hardiness Zone by Municipality (1961-1990 and 1991-2020 zones). Natural Resources Canada, page modified February 2026.",
+			url: "https://planthardiness.gc.ca/?lang=en&m=22"
+		},
+		"canadapost-fsa": {
+			cite: "Postal codes: Forward Sortation Area (addressing guidelines). Canada Post.",
+			url: "https://www.canadapost-postescanada.ca/cpc/en/support/articles/addressing-guidelines/postal-codes.page"
+		},
+		"omafra-homefruit": {
+			cite: "Fruit trees in the home garden. Ontario Ministry of Agriculture, Food and Agribusiness (OMAFA).",
+			url: "https://www.ontario.ca/page/fruit-trees-home-garden"
+		},
+		"omafra-berryvar": {
+			cite: "Berry varieties for Ontario. Reviewed by the Ontario Coordinated Berry Crops Variety Trials Committee; Ontario Ministry of Agriculture, Food and Agribusiness.",
+			url: "https://www.ontario.ca/page/berry-varieties-ontario"
+		},
+		"omafra-peach": {
+			cite: "Peach and nectarine cultivars. Ontario Ministry of Agriculture, Food and Agribusiness.",
+			url: "https://www.ontario.ca/page/peach-and-nectarine-cultivars"
+		},
+		"omafra-apricot": {
+			cite: "Apricot cultivars. Ontario Ministry of Agriculture, Food and Agribusiness.",
+			url: "https://www.ontario.ca/page/apricot-cultivars"
+		},
+		"omafra-vegzones": {
+			cite: "Climate zones and planting dates for vegetables in Ontario (frost data 1976-2005). Ontario Ministry of Agriculture, Food and Agribusiness.",
+			url: "https://www.ontario.ca/page/climate-zones-and-planting-dates-vegetables-ontario"
+		},
+		"omafra-swd": {
+			cite: "Spotted wing drosophila in Ontario. Ontario Ministry of Agriculture, Food and Agribusiness.",
+			url: "https://www.ontario.ca/page/spotted-wing-drosophila-ontario"
+		},
+		"omafra-swd-monitor": {
+			cite: "Monitoring spotted wing drosophila in Ontario. Ontario Ministry of Agriculture, Food and Agribusiness.",
+			url: "https://www.ontario.ca/page/monitoring-spotted-wing-drosophila-ontario"
+		},
+		"omafra-swd-baggie": {
+			cite: "Using the plastic baggie test to check for SWD infestation in fruit. Ontario Ministry of Agriculture, Food and Agribusiness.",
+			url: "https://www.ontario.ca/page/using-plastic-baggie-test-check-swd-infestation-fruit"
+		},
+		"omafra-fireblight": {
+			cite: "Fire blight of pears and apples (from Publication 360, Guide to Fruit Production). Ontario Ministry of Agriculture, Food and Agribusiness.",
+			url: "https://ontario.ca/page/fireblight-pears-and-apples"
+		},
+		"omafra-applemaggot": {
+			cite: "Apple maggot. Ontario CropIPM, Ontario Ministry of Agriculture, Food and Agribusiness.",
+			url: "https://www.omafra.gov.on.ca/IPM/english/apples/insects/apple-maggot.html"
+		},
+		"p2-lakeerie": {
+			cite: "Galea, M. B. & Wojcik, V. Selecting Plants for Pollinators: Lake Erie Lowlands (Greater Toronto Area, Golden Horseshoe, Niagara). NAPPC and Pollinator Partnership Canada.",
+			url: "https://www.pollinator.org/pollinator.org/assets/generalFiles/LakeErieLowlands.2017.pdf"
 		}
 	},
 
@@ -3000,6 +3063,144 @@ window.HF = {
 			],
 			companions: [
 				{ pair: "Basil and French marigold with tomatoes", effect: "Fewer thrips on the tomatoes.", evidence: "Research-backed", src: ["umn-companion"] }
+			],
+			medicine: []
+		},
+		goldenhorseshoe: {
+			name: "Toronto and the Golden Horseshoe",
+			country: "CA",
+			zones: "Canadian 5b to 7a",
+			where: "Toronto (postal codes starting with M) and the rest of the Golden Horseshoe and Niagara: Mississauga, Brampton, Vaughan, Markham, Oakville, Burlington, Hamilton, St. Catharines, Niagara Falls, Oshawa. Only Toronto postal codes find this region on their own so far; everyone else picks it by hand",
+			summary: "Canada's zones weigh several climate measures, not just the coldest night, so they don't match USDA zones number for number. Stone fruit (peach, sweet cherry, plum) does best in the warmest spots: winter lows below about −25 °C (−13 °F) can kill it, and spring frost can kill its early blossom. Apples and pears take a wider range, but lows below −30 °C (−22 °F) can harm them. Ask a garden centre that sells home fruit trees what suits your area.",
+			src: ["nrcan-phz", "omafra-homefruit"],
+			places: [
+				{ place: "Toronto, Mississauga, Oakville, Burlington, Hamilton", zone: "7a" },
+				{ place: "St. Catharines, Niagara Falls, Niagara-on-the-Lake, Grimsby, Lincoln, Fort Erie", zone: "7a" },
+				{ place: "Brampton, Vaughan, Markham, Richmond Hill, Milton", zone: "6b" },
+				{ place: "Pickering, Ajax, Whitby, Oshawa", zone: "6b" },
+				{ place: "Newmarket, Aurora, Halton Hills, Caledon, Clarington", zone: "6a" },
+				{ place: "Georgina", zone: "5b" }
+			],
+			placesSrc: ["nrcan-municipality"],
+			frost: [
+				{ zone: "A (Essex, parts of Kent)", last: "April 25 (first fall frost October 20)", days: "170 to 190" },
+				{ zone: "B", last: "April 30 (first fall frost October 13)", days: "160 to 170" },
+				{ zone: "C", last: "May 3 (first fall frost October 8)", days: "150 to 170" },
+				{ zone: "D", last: "May 11 (first fall frost October 1)", days: "130 to 165" },
+				{ zone: "E", last: "May 17 (first fall frost September 26)", days: "125 to 145" }
+			],
+			frostSrc: ["omafra-vegzones"],
+			frostHead: "Ontario climate zone",
+			frostNote: "Ontario's climate zones (letters, from frost-free days) are a different map from hardiness zones: find your letter on Figure 1 of the OMAFA page. There's no frost after these dates one year in two; the risk is still 25% a week later and 10% two weeks later.",
+			timing: "Count from your zone's last frost. OMAFA's first field dates (for farms) in zone C: asparagus, broccoli, cabbage, lettuce, onions, radishes, peas, spinach, parsnips and early potatoes April 15 to 25; beets, carrots, cauliflower and celery April 25 to May 10; snap beans, sweet corn and tomatoes May 15 to 25; cucumbers, peppers, eggplant, squash, pumpkins and melons May 25 to June 5. The same table has the dates for zones A and E. Hardier crops usually take no damage until it drops below −2 °C (28 °F).",
+			timingSrc: ["omafra-vegzones"],
+			tiers: {
+				trees: {
+					rec: ["liberty-gh", "goldrus-gh", "macfree-gh", "montmorency-gh"],
+					note: "Plant in spring, early April to early May, in full sun, away from wet spots, windy corners and places snow piles up. Apple rootstocks set the size: M.9 about 25% of a full tree, M.26 about 35%, MM106 about 50 to 60%; set dwarf trees with 2 to 3 cm (1\") of rootstock above the soil. M.9 and M.26 are both susceptible to fire blight. No dwarfing rootstock is commercially acceptable for plum, peach or apricot.",
+					noteSrc: ["omafra-homefruit", "omafra-fireblight"],
+					options: [
+						{ id: "liberty-gh", name: "Liberty apple", group: "Apples", kind: "apple", needs: "apple", detail: "Scab resistant.", pollination: "Apples need a second, cross-compatible variety blooming at the same time; crabapples can pollinate apples.", src: ["omafra-homefruit"] },
+						{ id: "goldrus-gh", name: "Goldrus apple", group: "Apples", kind: "apple", needs: "apple", detail: "Scab resistant.", pollination: "Apples need a second, cross-compatible variety blooming at the same time; crabapples can pollinate apples.", src: ["omafra-homefruit"] },
+						{ id: "macfree-gh", name: "MacFree apple", group: "Apples", kind: "apple", needs: "apple", detail: "Scab resistant.", pollination: "Apples need a second, cross-compatible variety blooming at the same time; crabapples can pollinate apples.", src: ["omafra-homefruit"] },
+						{ id: "classic-gh", name: "McIntosh, Spartan, Empire or Cortland apple", group: "Apples", kind: "apple", needs: "apple", detail: "On OMAFA's home garden list.", pollination: "Apples need a second, cross-compatible variety blooming at the same time; crabapples can pollinate apples.", src: ["omafra-homefruit"] },
+						{ id: "spy-gh", name: "Northern Spy, Golden Russet or Idared apple", group: "Apples", kind: "apple", needs: "apple", detail: "On OMAFA's home garden list. Crispin (Mutsu), also on the list, can't pollinate anything, so it needs two other apples that pollinate each other.", pollination: "Apples need a second, cross-compatible variety blooming at the same time; crabapples can pollinate apples.", src: ["omafra-homefruit"] },
+						{ id: "crab-gh", name: "Crabapple", group: "Apples", kind: "apple", detail: "Can pollinate your apples.", src: ["omafra-homefruit"] },
+						{ id: "montmorency-gh", name: "Montmorency tart cherry", group: "Cherries", detail: "On OMAFA's home garden list. Wants well-drained ground, best a sandy loam.", pollination: "Self-fruitful. Tart cherry pollen doesn't work for sweet cherries.", src: ["omafra-homefruit"] },
+						{ id: "stella-gh", name: "Stella sweet cherry", group: "Cherries", detail: "Sweet cherries are stone fruit: lows below about −25 °C (−13 °F) can kill them. Wants well-drained ground.", pollination: "Self-fruitful (so are Tehranivee and Vandalay); most other sweet cherries need a partner.", src: ["omafra-homefruit"] },
+						{ id: "pearbart-gh", name: "Bartlett or Clapp pear", group: "Pears", kind: "pear", needs: "pear", detail: "On OMAFA's home garden list. Pears get fire blight; OMAFA says to choose less susceptible kinds.", pollination: "Plant two or three pear varieties; pears don't cross with plums or cherries.", src: ["omafra-homefruit", "omafra-fireblight"] },
+						{ id: "pearflem-gh", name: "Flemish Beauty or Harrow Crisp pear", group: "Pears", kind: "pear", needs: "pear", detail: "On OMAFA's home garden list. Pears get fire blight; OMAFA says to choose less susceptible kinds.", pollination: "Plant two or three pear varieties; pears don't cross with plums or cherries.", src: ["omafra-homefruit", "omafra-fireblight"] },
+						{ id: "eplum1-gh", name: "Stanley or Vanette plum (European)", group: "Plums", kind: "eplum", needs: "eplum", detail: "On OMAFA's home garden list. Stone fruit: lows below about −25 °C (−13 °F) can kill it.", pollination: "Three European plum varieties generally ensure good pollination; Japanese plum pollen doesn't work for them.", src: ["omafra-homefruit"] },
+						{ id: "eplum2-gh", name: "Valor, Victory or Damson plum (European)", group: "Plums", kind: "eplum", needs: "eplum", detail: "On OMAFA's home garden list.", pollination: "Three European plum varieties generally ensure good pollination; Japanese plum pollen doesn't work for them.", src: ["omafra-homefruit"] },
+						{ id: "jplum1-gh", name: "Shiro or Burbank plum (Japanese)", group: "Plums", kind: "jplum", needs: "jplum", detail: "On OMAFA's home garden list.", pollination: "Burbank and Shiro pollinate each other and Early Golden.", src: ["omafra-homefruit"] },
+						{ id: "jplum2-gh", name: "Pipestone or Toka plum (Japanese)", group: "Plums", kind: "jplum", needs: "jplum", detail: "OMAFA notes both for superior winter hardiness.", pollination: "Japanese plums need a second Japanese plum blooming at the same time.", src: ["omafra-homefruit"] },
+						{ id: "peach-gh", name: "Harrow Diamond, Redhaven or Harcrest peach", group: "Peaches", detail: "OMAFA says peaches suit only Ontario's mildest climates. All three are noted as winter hardy; Harrow Diamond needs early, thorough thinning, and Redhaven's heavy crops need thinning too. Wants well-drained ground, best a sandy loam.", pollination: "Self-fruitful.", src: ["omafra-peach", "omafra-homefruit"] },
+						{ id: "apricot-gh", name: "Harojoy or Haroblush apricot", group: "Other", detail: "Both hardier than Veecot and canker tolerant; Harojoy is very tolerant of bacterial spot and brown rot. Apricots are very sensitive to spring frost, so OMAFA doesn't recommend them for general planting even in Niagara.", pollination: "Self-fruitful (Vivagold is the exception).", src: ["omafra-apricot"] }
+					]
+				},
+				mid: {
+					rec: ["blueberry-gh", "raspberry-fall-gh", "currant-gh"],
+					options: [
+						{ id: "blueberry-gh", name: "Highbush blueberries (Bluecrop, Duke, Patriot, Blueray or Jersey)", group: "Shrubs", detail: "On Ontario's berry variety list.", src: ["omafra-berryvar"] },
+						{ id: "raspberry-fall-gh", name: "Fall raspberries (Autumn Britten or Polana)", group: "Canes", detail: "Rated for general planting in Ontario.", src: ["omafra-berryvar"] },
+						{ id: "raspberry-gh", name: "Boyne summer raspberry", group: "Canes", detail: "Rated for limited or regional planting in Ontario.", src: ["omafra-berryvar"] },
+						{ id: "blackraspberry-gh", name: "Jewel black raspberry", group: "Canes", detail: "Rated for limited or regional planting in Ontario.", src: ["omafra-berryvar"] },
+						{ id: "blackberry-gh", name: "Chester Thornless blackberry", group: "Canes", detail: "On Ontario's berry variety list.", src: ["omafra-berryvar"] },
+						{ id: "currant-gh", name: "Red Lake red currant", group: "Shrubs", detail: "Rated for general planting in Ontario.", src: ["omafra-berryvar"] },
+						{ id: "blackcurrant-gh", name: "Black currant (Ben Sarek, Ben Alder or Titania)", group: "Shrubs", detail: "Rated for limited or regional planting in Ontario.", src: ["omafra-berryvar"] }
+					]
+				},
+				ground: {
+					rec: ["strawberry-gh", "strawberry-dn-gh", "geranium-gh"],
+					options: [
+						{ id: "strawberry-gh", name: "June-bearing strawberries (Annapolis or Jewel)", detail: "Rated for general planting in Ontario.", src: ["omafra-berryvar"] },
+						{ id: "strawberry-dn-gh", name: "Seascape day-neutral strawberry", detail: "Rated for general planting in Ontario.", src: ["omafra-berryvar"] },
+						{ id: "cranberry-gh", name: "Cranberry", latin: "Vaccinium macrocarpon", detail: "Native; white to pink flowers April to June for bees, and a host plant.", helps: ["pol", "lh"], src: ["p2-lakeerie"] },
+						{ id: "geranium-gh", name: "Wild geranium", latin: "Geranium maculatum", detail: "Native; purple to pink flowers April to June for butterflies and bees, and a host plant.", helps: ["pol", "lh"], src: ["p2-lakeerie"] }
+					]
+				},
+				flowers: {
+					rec: ["alexanders-gh", "bergamot-gh", "neaster-gh"],
+					note: "Not for eating. These feed the bees that pollinate your fruit. All are from Pollinator Partnership Canada's guide for the Lake Erie Lowlands, which takes in the GTA, the Golden Horseshoe and Niagara; milkweed is the monarch's host plant.",
+					noteSrc: ["p2-lakeerie"],
+					options: [
+						{ id: "spicebush-gh", name: "Northern spicebush", latin: "Lindera benzoin", group: "Shrubs", detail: "Early bloomer, March to May; bees and flies; a host plant.", helps: ["pol", "lh"], src: ["p2-lakeerie"] },
+						{ id: "chokeberry-gh", name: "Black chokeberry", latin: "Aronia melanocarpa", group: "Shrubs", detail: "White flowers May to June for bees, beetles and flies; a host plant.", helps: ["pol", "lh"], src: ["p2-lakeerie"] },
+						{ id: "ninebark-gh", name: "Eastern ninebark", latin: "Physocarpus opulifolius", group: "Shrubs", detail: "White flowers May to June for bees, butterflies and flies; a host plant.", helps: ["pol", "lh"], src: ["p2-lakeerie"] },
+						{ id: "alexanders-gh", name: "Golden Alexanders", latin: "Zizia aurea", group: "Flowers", detail: "Yellow, May to July; flies and bees; a host plant.", helps: ["pol", "lh"], src: ["p2-lakeerie"] },
+						{ id: "bergamot-gh", name: "Wild bergamot", latin: "Monarda fistulosa", group: "Flowers", detail: "Lavender pink, July to September; butterflies, hummingbirds, bees and wasps; a host plant.", helps: ["pol", "lh"], src: ["p2-lakeerie"] },
+						{ id: "blackeyed-gh", name: "Black-eyed Susan", latin: "Rudbeckia hirta", group: "Flowers", detail: "Yellow, June to September; bees, butterflies, beetles and wasps; a host plant.", helps: ["pol", "lh"], src: ["p2-lakeerie"] },
+						{ id: "goldenrod-gh", name: "Canada goldenrod", latin: "Solidago canadensis", group: "Flowers", detail: "Yellow, July to October; butterflies and bees.", helps: ["pol"], src: ["p2-lakeerie"] },
+						{ id: "neaster-gh", name: "New England aster", latin: "Symphyotrichum novae-angliae", group: "Flowers", detail: "Purple, September to October; bees, butterflies and flies.", helps: ["pol"], src: ["p2-lakeerie"] },
+						{ id: "swampmilkweed-gh", name: "Swamp milkweed", latin: "Asclepias incarnata", group: "Flowers", detail: "Purple to pink, June to August; butterflies and bees; monarch host.", helps: ["lh", "pol"], src: ["p2-lakeerie"], caution: "The whole plant is poisonous to people and pets, with severe nervous-system effects, and NC State lists milkweed as toxic to poultry. Keep it away from small children and out of the flock's run.", cautionSrc: ["ucanr-8560", "ncsu-poultry-toxic"] },
+						{ id: "butterflyweed-gh", name: "Butterfly weed", latin: "Asclepias tuberosa", group: "Flowers", detail: "Yellow to orange, June to September; hummingbirds, butterflies and bees; monarch host.", helps: ["lh", "pol"], src: ["p2-lakeerie"], caution: "The whole plant is poisonous to people and pets, with severe nervous-system effects, and NC State lists milkweed as toxic to poultry. Keep it away from small children and out of the flock's run.", cautionSrc: ["ucanr-8560", "ncsu-poultry-toxic"] }
+					]
+				}
+			},
+			beds: {
+				a: {
+					label: "Bed A: cool season",
+					rec: "spring-gh",
+					recipes: [
+						{ id: "spring-gh", name: "Peas, greens, onions and brassicas", when: "Zone C: April 15 to 25 for peas, spinach, lettuce, onions, radishes, broccoli and cabbage; beets and carrots April 25 to May 10. Zone A runs earlier and zone E later; OMAFA's table has both.", plants: [
+							{ plant: "Peas", count: "1 row", note: "North edge, on a trellis." },
+							{ plant: "Spinach", count: "1 row" },
+							{ plant: "Lettuce", count: "1 row" },
+							{ plant: "Onions", count: "1 row" },
+							{ plant: "Broccoli", count: 2 },
+							{ plant: "Cabbage", count: 2 },
+							{ plant: "Beets or carrots", count: "1 row" }
+						], src: ["omafra-vegzones"] }
+					]
+				},
+				b: {
+					label: "Bed B: warm season",
+					rec: "summer-gh",
+					recipes: [
+						{ id: "summer-gh", name: "Tomatoes, peppers and beans", when: "Zone C: snap beans and tomatoes May 15 to 25; peppers May 25 to June 5.", plants: [
+							{ plant: "Tomato", count: 2, note: "North edge." },
+							{ plant: "Pepper", count: 2 },
+							{ plant: "Snap beans", count: "1 row" },
+							{ plant: "Basil", count: 3, note: "Between the tomatoes (thrips)." }
+						], src: ["omafra-vegzones", "umn-companion"] },
+						{ id: "squash-gh", name: "Squash, cucumbers and corn", when: "Zone C: sweet corn May 15 to 25; cucumbers and squash May 25 to June 5.", plants: [
+							{ plant: "Sweet corn", count: "2 rows", note: "North half, as a block." },
+							{ plant: "Summer squash", count: 1 },
+							{ plant: "Cucumber", count: 1, note: "On a trellis at one end." }
+						], src: ["omafra-vegzones"] }
+					]
+				}
+			},
+			pests: [
+				{ pest: "Spotted wing drosophila", what: "An invasive vinegar fly that lays its eggs in healthy, ripening fruit, not just overripe fruit; it can do serious damage to cherries and most berries.", do: ["Pick often and get rid of fruit you won't use.", "Check a handful of ripe fruit in salt water: larvae inside float out."], src: ["omafra-swd", "omafra-swd-monitor", "omafra-swd-baggie"] },
+				{ pest: "Fire blight", what: "A bacterial disease of pears and apples that also infects quince, crabapple, hawthorn, cotoneaster, mountain ash and firethorn. Every apple variety can get it.", do: ["Cut infected limbs about 30 cm (12\") past the visible damage, into wood two years old or older.", "Clean your pruners between cuts while blight is present.", "Prune out cankers while the tree is dormant, and snap off water sprouts in June.", "Go easy on nitrogen."], src: ["omafra-fireblight"] },
+				{ pest: "Apple maggot", what: "Flies move into apple trees from early July through harvest, peaking in August. Egg stings look like pinpricks that darken and dimple; the larvae tunnel and rot the fruit.", do: ["Hang red sphere traps by mid to late June to see when the females arrive.", "Get rid of culled and fallen fruit (destroy or bury it).", "Remove hawthorn and wild apples within 100 m (330 ft) where you can.", "Apples kept below 5 °C (41 °F) for eight weeks: any larvae inside die."], src: ["omafra-applemaggot"] },
+				{ pest: "Mice", what: "OMAFA lists rodents among fruit tree pests; the answer is a trunk guard.", do: ["Wrap the trunk in 6 mm (1/4\") galvanized mesh from 5 to 8 cm (2 to 3\") below ground to at least 30 cm (12\") above.", "Check the guard several times a year."], src: ["omafra-homefruit"] }
+			],
+			companions: [
+				{ pair: "Basil and French marigold with tomatoes", effect: "Fewer thrips on the tomatoes.", evidence: "Research-backed", src: ["umn-companion"] },
+				{ pair: "A few extra brassicas at the bed end", effect: "Trap crop that pulls flea beetles off the main brassicas.", evidence: "Research-backed", src: ["umn-companion"] },
+				{ pair: "Nasturtium by squash", effect: "Draws squash bugs off the squash.", evidence: "Research-backed", src: ["umn-companion"] }
 			],
 			medicine: []
 		}

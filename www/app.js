@@ -3,6 +3,7 @@
 // plus a bed planner that sizes beds from who's eating (people and poultry) in any mix of sizes and keyholes.
 // Data lives in data.js (window.HF). The ZIP table, zips.js (window.HF_ZIPS), is built by install.sh
 // from the 2023 USDA PHZM listing; without it, ZIP lookup still guesses the state and asks for a zone.
+// Canadian postal codes (2.0) read only the first letter, from HF.canada, and show Canada's own zone.
 // Author: kultrshok × Twig
 
 (function () {
@@ -73,6 +74,11 @@
 
 	const zoneList = ["1a", "1b", "2a", "2b", "3a", "3b", "4a", "4b", "5a", "5b", "6a", "6b", "7a", "7b", "8a", "8b", "9a", "9b", "10a", "10b", "11a", "11b", "12a", "12b", "13a", "13b"];
 
+	// Canadian postal code, spaces removed: A1A or A1A1A1. D, F, I, O, Q and U are never used; W and Z never start one
+	const postalPattern = /^[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z](\d[ABCEGHJ-NPRSTV-Z]\d)?$/;
+	// Canada's zone from the last Canadian lookup; shown in place of a USDA zone, cleared when the zone picker changes
+	let canadaZone = "";
+
 	// how many slots each tier allows
 	const tierInfo = {
 		trees: { title: "Canopy: trees", icon: "airship", min: 2, max: 5, word: "Tree" },
@@ -128,6 +134,16 @@
 		} catch (err) {
 			return null;
 		}
+	}
+
+	function cleanPostal(text) {
+		return String(text == null ? "" : text).toUpperCase().replace(/\s+/g, "");
+	}
+
+	// the area a Canadian postal code's first letter covers in this release, or null
+	function canadaArea(fsa) {
+		const info = hf.canada ? hf.canada[fsa.charAt(0)] : null;
+		return info && hf.regions[info.region] ? info : null;
 	}
 
 	function stateForZip(zip) {
@@ -932,12 +948,16 @@
 			+ "</table></div>"
 			+ "<p class=\"small\">Trees on the north side, shrubs under and between them, ground cover filling the gaps, the pretty helpers along the edges, and the beds on the sunny south side. Check each tree's mature width on the nursery tag before you dig.</p>"
 			+ "<div class=\"row noprint\"><button type=\"button\" id=\"btnRec\"><img src=\"img/airship.png\" alt=\"\">Use the recommended forest</button></div>"
+			+ (region.places ? "<div class=\"tbl\"><table><tr><th>Where</th><th>Canadian zone</th></tr>"
+				+ region.places.map(function (row) {
+					return "<tr><td>" + esc(row.place) + "</td><td>" + esc(row.zone) + "</td></tr>";
+				}).join("") + "</table></div><p class=\"small muted\">Natural Resources Canada, 1991–2020 map" + cite(region.placesSrc) + "</p>" : "")
 			+ "<h3>When</h3><p>" + esc(region.timing) + cite(region.timingSrc) + "</p>";
 		if (region.frost) {
-			body += "<div class=\"tbl\"><table><tr><th>Zone</th><th>Average last frost</th><th>Frost-free days</th></tr>"
+			body += "<div class=\"tbl\"><table><tr><th>" + esc(region.frostHead || "Zone") + "</th><th>Average last frost</th><th>Frost-free days</th></tr>"
 				+ region.frost.map(function (row) {
 					return "<tr><td>" + esc(row.zone) + "</td><td>" + esc(row.last) + "</td><td>" + esc(row.days) + "</td></tr>";
-				}).join("") + "</table></div><p class=\"small muted\">From NMSU Circular 457-B" + cite(region.frostSrc) + "</p>";
+				}).join("") + "</table></div><p class=\"small muted\">" + esc(region.frostNote || "From NMSU Circular 457-B") + cite(region.frostSrc) + "</p>";
 		}
 		return card(region.name, "spyglass", body, "garden wide");
 	}
@@ -1142,12 +1162,37 @@
 		elFound.textContent = text;
 	}
 
-	function lookUpZip() {
-		const zip = (elZip.value || "").trim();
-		if (!/^\d{5}$/.test(zip)) {
-			setFound("A ZIP code is 5 digits.");
+	function lookUpPostal(code) {
+		const fsa = code.slice(0, 3);
+		// only the first three characters are kept or shown
+		elZip.value = fsa;
+		saveChoice("zip", fsa);
+		const info = canadaArea(fsa);
+		if (!info) {
+			canadaZone = "";
+			setFound("Canadian postal code " + fsa + ". This release covers Toronto (postal codes starting with M) so far: pick the region by hand. Natural Resources Canada's Plant Hardiness Zone by Municipality lists your zone on Canada's scale.");
+			elRegion.focus();
 			return;
 		}
+		canadaZone = info.zone;
+		elZone.value = "";
+		elRegion.value = info.region;
+		setFound(fsa + ": " + info.area + ", Canadian zone " + info.zone + " (Natural Resources Canada, 1991–2020; Canada's scale, not USDA). Region: " + hf.regions[info.region].name + ". Change the region picker if that's off.");
+		show();
+	}
+
+	function lookUpZip() {
+		const postal = cleanPostal(elZip.value);
+		if (postalPattern.test(postal)) {
+			lookUpPostal(postal);
+			return;
+		}
+		const zip = (elZip.value || "").trim();
+		if (!/^\d{5}$/.test(zip)) {
+			setFound("A ZIP code is 5 digits. A Canadian postal code looks like M5V 2T6 (the first three are enough).");
+			return;
+		}
+		canadaZone = "";
 		const state = stateForZip(zip);
 		if (!state) {
 			setFound("That ZIP isn't in the 50 states or DC; the territories aren't covered yet. Pick the closest zone and region by hand.");
@@ -1173,6 +1218,13 @@
 		if (!zone) {
 			return;
 		}
+		// a USDA zone picked by hand replaces the Canadian one
+		canadaZone = "";
+		if (postalPattern.test(cleanPostal(elZip.value))) {
+			// Canadian code: the region stays as found or picked
+			show();
+			return;
+		}
 		const zip = (elZip.value || "").trim();
 		const state = /^\d{5}$/.test(zip) ? stateForZip(zip) : null;
 		elRegion.value = regionFor(state, zip, zone);
@@ -1186,7 +1238,7 @@
 		}
 		saveChoice("region", region);
 		saveChoice("zone", elZone.value || "");
-		drawPlan(region, elZone.value);
+		drawPlan(region, canadaZone ? canadaZone + " (Canada)" : elZone.value);
 	}
 
 	// ------------------------------------------------------------ views and theme
@@ -1235,8 +1287,8 @@
 	document.getElementById("btnPrint").addEventListener("click", function () { window.print(); });
 
 	document.getElementById("zipStatus").textContent = zipTable
-		? "ZIP table loaded (" + Object.keys(zipTable).length.toLocaleString() + " ZIP codes)."
-		: "ZIP table not installed: ZIP finds the state, then pick a zone.";
+		? "ZIP table loaded (" + Object.keys(zipTable).length.toLocaleString() + " ZIP codes). Canada: Toronto postal codes (M) built in."
+		: "ZIP table not installed: ZIP finds the state, then pick a zone. Canada: Toronto postal codes (M) built in.";
 	document.getElementById("checked").textContent = hf.checked;
 
 	drawBibliography();
@@ -1247,6 +1299,11 @@
 	const savedZip = loadChoice("zip");
 	if (savedZip) {
 		elZip.value = savedZip;
+		const savedPostal = cleanPostal(savedZip);
+		if (postalPattern.test(savedPostal)) {
+			const info = canadaArea(savedPostal.slice(0, 3));
+			canadaZone = info ? info.zone : "";
+		}
 	}
 	const savedZone = loadChoice("zone");
 	if (savedZone) {
