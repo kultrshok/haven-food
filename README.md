@@ -116,7 +116,8 @@ phone screen at 390 px wide without scrolling sideways.
 | `compose.yaml`, `nginx/default.conf` | The Docker setup: one hardened nginx container |
 | `.env.example` | The one setting: `HAVEN_FOOD_PORT` |
 | `ai-readme.md` | Rules and context for an AI session changing the kit |
-| `VERSION`, `LICENSE` | |
+| `VERSION`, `LICENSE`, `NOTICE.md` | Version number, the MIT License, and who owns the art and the cited content |
+| `CONTRIBUTING.md`, `SECURITY.md` | How to help, and how to report a security problem privately |
 
 ## Not advice
 
@@ -129,4 +130,4 @@ any plant medicinally, especially if pregnant, nursing or on medication.
 
 MIT, © 2026 kultrshok. Twig artwork © 2026 Emacartoon, also released under the MIT License. The
 cited sources belong to their publishers; Haven Food links to them and quotes none at length. The
-zone data you download is published by the PRISM Climate Group and USDA. See `LICENSE`.
+zone data you download is published by the PRISM Climate Group and USDA. See `LICENSE` and `NOTICE.md`.

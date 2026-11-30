@@ -1,0 +1,15 @@
+name: New region or plant
+description: Ask for a region, territory or plant that isn't covered yet.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What should be added?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Primary source (if you know one)
+      description: The Extension or agency page that recommends it for that area.

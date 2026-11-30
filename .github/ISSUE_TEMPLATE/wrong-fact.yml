@@ -1,0 +1,25 @@
+name: Wrong fact or source
+description: A plant, number, date or warning is wrong, out of date, or its link is dead.
+labels: ["content"]
+body:
+  - type: input
+    id: region
+    attributes:
+      label: Region and zone
+      placeholder: "Alaska, zone 3a"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What's wrong
+      description: The plant or card, what it says now, and what it should say.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Primary source that says otherwise
+      description: An Extension service, USDA, NIH, state agency or Xerces Society page.
+    validations:
+      required: true
