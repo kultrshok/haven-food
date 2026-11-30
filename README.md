@@ -117,7 +117,7 @@ phone screen at 390 px wide without scrolling sideways.
 | `.env.example` | The one setting: `HAVEN_FOOD_PORT` |
 | `ai-readme.md` | Rules and context for an AI session changing the kit |
 | `VERSION`, `LICENSE`, `NOTICE.md` | Version number, the MIT License, and who owns the art and the cited content |
-| `CONTRIBUTING.md`, `SECURITY.md` | How to help, and how to report a security problem privately |
+| `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md` | How to help, how to report a security problem privately, and the house rules |
 
 ## Not advice
 
