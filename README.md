@@ -1,12 +1,12 @@
 # Haven Food
 
-*kultrshok × Twig* · version 2.0 · MIT License
+*kultrshok × Twig* · version 2.1 · MIT License
 
 **An offline food forest planner for all 50 states, DC and (new in 2.0) all of Canada.** Put in a
 ZIP code or a Canadian postal code and Haven Food finds your hardiness zone (the 2023 USDA map, or
 Natural Resources Canada's own scale), works out which of 28 climate regions you're in, and lays
-out a small food forest: trees, shrubs, canes and vines, ground cover, flowers that feed the
-pollinators, and planting beds sized for who's eating. Every pick is a dropdown, so the plan is a
+out a small food forest: trees, shrubs, canes and vines, ground cover, herbs and spices (new in 2.1), flowers that feed the
+pollinators, and planting beds sized for who's eating, plus a to-scale sketch of it all on a 1/8 acre lot. Every pick is a dropdown, so the plan is a
 starting point, not a verdict.
 
 It's a static web page. No logins, no database, no tracking, and no calls to the internet once it's
@@ -113,7 +113,7 @@ phone screen at 390 px wide without scrolling sideways.
 
 | File | What it is |
 |------|------------|
-| `www/` | The page: `index.html`, `app.js` (logic), `data.js` (all content and sources), `fsas.js` (Canadian postal areas → zone and place), `food.css`, art in `img/` |
+| `www/` | The page: `index.html`, `app.js` (logic), `data.js` (all content and sources), `herbs.js` (2.1: the Herbs and spices tier and Kitchen herbs bed), `layout.js` (2.1: the 1/8 acre layout card), `fsas.js` (Canadian postal areas → zone and place), `food.css`, art in `img/` |
 | `tools/` | `build-fsas.py` rebuilds `www/fsas.js` from `fsas-source.txt` (Statistics Canada postal areas matched to Natural Resources Canada's zone by municipality; method in its header) |
 | `install.sh` | Builds `www/zips.js` on Linux, macOS or a Pi; `--offline` uses `data/` |
 | `build-zips.ps1` | The same for Windows PowerShell; `-Offline` uses `data\` |

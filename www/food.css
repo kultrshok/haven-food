@@ -181,3 +181,25 @@ body.parchment .bedsvg .cell { fill: #cdb98f; }
 body.parchment .bedsvg .cell.open { fill: #e6d8b6; }
 body.parchment .bedsvg text { fill: #2b1a0c; }
 @media print { .bedsvg .cell { fill: #eee; stroke: #999; } .bedsvg text { fill: #000; } .bedsvg .frame { fill: #666; } }
+
+/* 1/8 acre layout sketch (2.1) */
+.lotsvg { display: block; width: 100%; max-width: 420px; max-height: 760px; margin: 12px auto 6px; }
+.lotsvg .lot { fill: color-mix(in srgb, var(--wood) 70%, var(--card)); stroke: var(--brass); stroke-width: 1.5; }
+.lotsvg .forest { fill: color-mix(in srgb, var(--hunter) 35%, var(--wood)); }
+.lotsvg .walk { fill: var(--card); }
+.lotsvg .helpers { fill: color-mix(in srgb, var(--copper) 35%, var(--wood)); }
+.lotsvg .herbstrip { fill: color-mix(in srgb, var(--hunter) 55%, var(--wood)); stroke: var(--brass); stroke-width: 0.8; }
+.lotsvg .bed { fill: color-mix(in srgb, var(--hunter) 45%, var(--wood)); stroke: var(--copper); stroke-width: 1.2; }
+.lotsvg .tree { fill: color-mix(in srgb, var(--hunter) 70%, var(--card)); stroke: var(--brass); stroke-width: 1; }
+.lotsvg .shrub { fill: color-mix(in srgb, var(--hunter) 55%, var(--copper)); stroke: var(--brass); stroke-width: 0.6; }
+.lotsvg .basin { fill: none; stroke: var(--brass); stroke-width: 0.8; stroke-dasharray: 3 2; }
+.lotsvg text { fill: #f3e9d2; font-size: 4.6px; text-anchor: middle; dominant-baseline: middle; }
+.lotsvg text.small { font-size: 3.6px; }
+.lotsvg text.note { font-size: 3.8px; font-style: italic; }
+.lotsvg text.end { text-anchor: end; }
+.lotsvg text.dim, .lotsvg text.compass { fill: var(--brass); font-size: 5px; }
+.lotsvg text.compass { text-anchor: start; font-weight: bold; }
+body.parchment .lotsvg text.lbl, body.parchment .lotsvg text.note { fill: #2b2418; }
+body.parchment .lotsvg .lot { fill: #e8dcc0; }
+body.parchment .lotsvg .forest { fill: #c9d3b0; }
+body.parchment .lotsvg .bed, body.parchment .lotsvg .herbstrip { fill: #cdb98f; }

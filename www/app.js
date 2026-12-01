@@ -1,16 +1,20 @@
 // Haven Food - picks a region from a ZIP code or a manual zone, then builds a small food forest:
-// a recommended set of trees, mid cover, ground cover and non-edible "pretty helpers", every slot a dropdown,
+// a recommended set of trees, mid cover, ground cover, herbs and spices and non-edible "pretty helpers", every slot a dropdown,
 // plus a bed planner that sizes beds from who's eating (people and poultry) in any mix of sizes and keyholes.
 // Data lives in data.js (window.HF). The ZIP table, zips.js (window.HF_ZIPS), is built by install.sh
 // from the 2023 USDA PHZM listing; without it, ZIP lookup still guesses the state and asks for a zone.
 // Canadian postal codes (2.0) are looked up by their first three characters in fsas.js (window.HF_FSAS),
 // built from Statistics Canada postal areas and Natural Resources Canada zones, and show Canada's own zone.
+// 2.1: herbs.js adds the Herbs and spices tier and layout.js the 1/8 acre layout sketch (both optional).
 // Author: kultrshok × Twig
 
 (function () {
 	"use strict";
 
 	const hf = window.HF;
+	const herbData = window.HF_HERBS || null;
+	const layoutData = window.HF_LAYOUT || null;
+	mergeAddons();
 	const zipTable = window.HF_ZIPS || null;
 	// Canadian postal area -> [Canadian zone, place, province code, longitude, latitude]
 	const fsaTable = window.HF_FSAS || null;
@@ -84,12 +88,13 @@
 
 	// how many slots each tier allows
 	const tierInfo = {
-		trees: { title: "Canopy: trees", icon: "airship", min: 2, max: 5, word: "Tree" },
-		mid: { title: "Mid cover: shrubs, canes and vines", icon: "orrery", min: 3, max: 5, word: "Shrub" },
-		ground: { title: "Ground cover", icon: "mech-heart", min: 3, max: 5, word: "Ground" },
-		flowers: { title: "Pretty helpers: flowers and ornamentals (not for eating)", icon: "beetle", min: 0, max: 5, word: "Helper" }
+		trees: { title: "Canopy: trees", icon: "airship", min: 2, max: 8, word: "Tree" },
+		mid: { title: "Mid cover: shrubs, canes and vines", icon: "orrery", min: 3, max: 8, word: "Shrub" },
+		ground: { title: "Ground cover", icon: "mech-heart", min: 3, max: 8, word: "Ground" },
+		herbs: { title: "Herbs and spices", icon: "clock-gear", min: 0, max: 12, word: "Herb" },
+		flowers: { title: "Pretty helpers: flowers and ornamentals (not for eating)", icon: "beetle", min: 0, max: 8, word: "Helper" }
 	};
-	const tierKeys = ["trees", "mid", "ground", "flowers"];
+	const tierKeys = ["trees", "mid", "ground", "herbs", "flowers"];
 
 	// what each Xerces / Extension code means, for the "how it helps" line
 	const helpWords = {
@@ -439,6 +444,85 @@
 		return beds;
 	}
 
+	// ------------------------------------------------------------ add-ons (2.1)
+	// herbs.js: sources, a Herbs and spices tier per region, a "Kitchen herbs" bed recipe and a few
+	// groundcovers. layout.js: sources for the 1/8 acre card. Ids already in data.js always win.
+	function mergeAddons() {
+		[herbData, layoutData].forEach(function (addon) {
+			if (addon && addon.sources) {
+				Object.keys(addon.sources).forEach(function (id) {
+					if (!hf.sources[id]) {
+						hf.sources[id] = addon.sources[id];
+					}
+				});
+			}
+		});
+		Object.keys(hf.regions).forEach(function (key) {
+			const region = hf.regions[key];
+			let entry = herbData && herbData.regions[key] ? herbData.regions[key] : null;
+			if (entry && entry.copyFrom && herbData.regions[entry.copyFrom]) {
+				const base = herbData.regions[entry.copyFrom];
+				entry = { note: entry.note || base.note, noteSrc: entry.noteSrc || base.noteSrc, rec: entry.rec || base.rec, options: base.options, bed: entry.bed || base.bed };
+			}
+			if (entry && Array.isArray(entry.options) && entry.options.length) {
+				const medIds = region.medicine.map(function (item) { return item.id; });
+				const options = entry.options.map(function (opt) {
+					const copy = Object.assign({}, opt);
+					// link to the Medicine cabinet only where the region lists that plant
+					if (medIds.includes(opt.id)) {
+						copy.med = opt.id;
+					}
+					return copy;
+				});
+				const ids = options.map(function (opt) { return opt.id; });
+				region.tiers.herbs = {
+					rec: (entry.rec || []).filter(function (id) { return ids.includes(id); }),
+					options: options,
+					note: entry.note,
+					noteSrc: entry.noteSrc
+				};
+				if (entry.bed && !region.beds.a.recipes.some(function (recipe) { return recipe.id === "kitchenherbs"; })) {
+					const plants = entry.bed.plants.map(function (id) {
+						return options.find(function (opt) { return opt.id === id; });
+					}).filter(Boolean).map(function (opt) {
+						const item = { plant: opt.name, count: "1 row" };
+						if (opt.med) {
+							item.med = opt.med;
+						}
+						return item;
+					});
+					region.beds.a.recipes.push({
+						id: "kitchenherbs",
+						name: "Kitchen herbs: one row each",
+						when: entry.bed.when + " One 30 × 120 cm (1 × 4 ft) row is enough for most herbs.",
+						plants: plants,
+						src: entry.bed.src.concat(["psu-herbs"])
+					});
+				}
+			} else {
+				region.tiers.herbs = {
+					rec: [],
+					options: [],
+					note: entry && entry.note ? entry.note : (herbData ? herbData.missingNote : "Herbs and spices aren't loaded (herbs.js is missing)."),
+					noteSrc: entry && entry.noteSrc ? entry.noteSrc : null
+				};
+			}
+			const extra = herbData && herbData.groundAdd ? herbData.groundAdd[key] : null;
+			if (Array.isArray(extra)) {
+				extra.forEach(function (opt) {
+					if (!region.tiers.ground.options.some(function (have) { return have.id === opt.id; })) {
+						region.tiers.ground.options.push(Object.assign({}, opt));
+					}
+				});
+			}
+		});
+	}
+
+	// a tier can't offer more slots than it has options
+	function tierMax(region, tier) {
+		return Math.min(tierInfo[tier].max, region.tiers[tier].options.length);
+	}
+
 	// ------------------------------------------------------------ picks
 	function freshTiers(region) {
 		const fresh = {};
@@ -500,6 +584,10 @@
 		}
 		if (!Array.isArray(saved.flowers)) {
 			saved.flowers = region.tiers.flowers.rec.slice();
+		}
+		// saves from before 2.1 have no herbs list
+		if (!Array.isArray(saved.herbs)) {
+			saved.herbs = region.tiers.herbs.rec.slice();
 		}
 		if (!Array.isArray(saved.beds) && typeof saved.a === "string" && typeof saved.b === "string") {
 			saved.beds = [{ size: "r1224", recipe: "a:" + saved.a }, { size: "r1224", recipe: "b:" + saved.b }];
@@ -760,12 +848,15 @@
 			return card(info.title, info.icon, "<p class=\"small muted\">" + esc(region.tiers[tier].note || "Nothing sourced for this region yet.") + cite(region.tiers[tier].noteSrc) + "</p>");
 		}
 		let countOptions = "";
-		for (let n = info.min; n <= info.max; n++) {
+		for (let n = info.min; n <= tierMax(region, tier); n++) {
 			countOptions += "<option value=\"" + n + "\"" + (n === list.length ? " selected" : "") + ">" + n + "</option>";
 		}
 		let body = "<div class=\"row noprint\"><label class=\"f\">How many<select id=\"count-" + tier + "\" data-count=\"" + tier + "\">" + countOptions + "</select></label>"
 			+ "<span class=\"small muted\">★ marks the recommended picks.</span></div>";
 		const note = region.tiers[tier].note;
+		if (tier === "herbs") {
+			body += "<p class=\"small muted\">Some herbs are in the Ground cover list too: count each plant once.</p>";
+		}
 		if (note && tier === "flowers") {
 			body += "<p class=\"small\">" + esc(note) + cite(region.tiers[tier].noteSrc) + "</p>";
 		}
@@ -1007,11 +1098,12 @@
 			+ "<tr><th>Trees (" + p.trees.length + ")</th><td>" + names("trees") + "</td></tr>"
 			+ "<tr><th>Mid cover (" + p.mid.length + ")</th><td>" + names("mid") + "</td></tr>"
 			+ "<tr><th>Ground cover (" + p.ground.length + ")</th><td>" + names("ground") + "</td></tr>"
+			+ "<tr><th>Herbs and spices (" + p.herbs.length + ")</th><td>" + names("herbs") + "</td></tr>"
 			+ "<tr><th>Pretty helpers (" + p.flowers.length + ")</th><td>" + names("flowers") + "</td></tr>"
 			+ "<tr><th>Beds (" + bedCount + ")</th><td>" + esc(areaText(bedTotal)) + (bedCount ? ": " + p.beds.map(function (bed) { return esc(recipeById(region, bed.recipe).name); }).join(", ") : "") + "</td></tr>"
 			+ "<tr><th>Medicine plants</th><td>" + (meds.size ? Array.from(meds).map(function (id) { return esc(hf.medicine[id].name); }).join(", ") : "none in these picks") + "</td></tr>"
 			+ "</table></div>"
-			+ "<p class=\"small\">Trees on the north side, shrubs under and between them, ground cover filling the gaps, the pretty helpers along the edges, and the beds on the sunny south side. Check each tree's mature width on the nursery tag before you dig.</p>"
+			+ "<p class=\"small\">Trees on the north side, shrubs under and between them, ground cover filling the gaps, the pretty helpers along the edges, and the beds on the sunny south side. Check each tree's mature width on the nursery tag before you dig. The 1/8 acre card below sketches one way to lay it out.</p>"
 			+ "<div class=\"row noprint\"><button type=\"button\" id=\"btnRec\"><img src=\"img/airship.png\" alt=\"\">Use the recommended forest</button></div>"
 			+ (region.places ? "<div class=\"tbl\"><table><tr><th>Where</th><th>Canadian zone</th></tr>"
 				+ region.places.map(function (row) {
@@ -1027,6 +1119,162 @@
 		return card(region.name, "spyglass", body, "garden wide");
 	}
 
+	// ------------------------------------------------------------ 1/8 acre layout (2.1)
+	// A to-scale sketch of the current picks on layout.js's lot: the forest band in the north, a path,
+	// the beds to the south, an herb strip on the south edge and helper strips on the east and west edges.
+	// 1 SVG unit = 0.1 m. The lot shape and band depths are drawing choices, and the card says so.
+	function svgRect(x, y, w, h, cls) {
+		return "<rect class=\"" + cls + "\" x=\"" + x.toFixed(1) + "\" y=\"" + y.toFixed(1) + "\" width=\"" + w.toFixed(1) + "\" height=\"" + h.toFixed(1) + "\"/>";
+	}
+
+	function svgText(x, y, text, cls) {
+		return "<text class=\"" + (cls || "") + "\" x=\"" + x.toFixed(1) + "\" y=\"" + y.toFixed(1) + "\">" + esc(text) + "</text>";
+	}
+
+	function shortName(name, max) {
+		return name.length > max ? name.slice(0, max - 1) + "…" : name;
+	}
+
+	// spread picked plants along a band: one or two staggered rows
+	function svgSpots(region, tier, ids, top, depth, width, radius, cls) {
+		const plants = ids.map(function (id) { return optionById(region, tier, id); }).filter(Boolean);
+		if (!plants.length) {
+			return { svg: "", count: 0 };
+		}
+		const rowCount = plants.length > 4 ? 2 : 1;
+		const perRow = Math.ceil(plants.length / rowCount);
+		let svg = "";
+		plants.forEach(function (plant, i) {
+			const row = Math.floor(i / perRow);
+			const inRow = row === rowCount - 1 ? plants.length - perRow * row : perRow;
+			const col = i - perRow * row;
+			const x = (col + 0.5) * width / inRow + (rowCount > 1 && row === 1 ? width / inRow / 4 : 0);
+			const y = top + depth * (rowCount > 1 ? (row === 0 ? 0.28 : 0.72) : 0.5);
+			svg += "<circle class=\"" + cls + "\" cx=\"" + x.toFixed(1) + "\" cy=\"" + y.toFixed(1) + "\" r=\"" + radius + "\"/>"
+				+ svgText(x, y, shortName(plant.name, 16), "lbl");
+		});
+		return { svg: svg, count: plants.length };
+	}
+
+	function layoutCard(regionKey) {
+		if (!layoutData) {
+			return "";
+		}
+		const region = hf.regions[regionKey];
+		const p = picksFor(regionKey);
+		const lot = layoutData.lot;
+		const band = layoutData.bands;
+		const unit = 10;
+		const width = lot.w * unit;
+		const length = lot.l * unit;
+		const forest = band.forest * unit;
+		const edge = band.edge * unit;
+		const path = band.path * unit;
+		const bedTop = forest + band.buffer * unit;
+		const herbTop = length - band.herbD * unit - path;
+		const basins = layoutData.basinRegions.includes(regionKey);
+
+		let svg = "<svg class=\"lotsvg\" viewBox=\"-14 -26 " + (width + 28) + " " + (length + 40) + "\" role=\"img\" aria-label=\"Sketch of the food forest on a 1/8 acre lot, north at the top\">"
+			+ svgText(-6, -14, "N ↑", "compass")
+			+ svgText(width / 2, -6, "North: " + lot.wName + " wide", "dim")
+			+ svgRect(0, 0, width, length, "lot")
+			+ svgRect(0, 0, width, forest, "forest");
+
+		// canopy in the north of the band, mid cover south of it; ground cover fills under both
+		const treeSpots = svgSpots(region, "trees", p.trees, 0, forest * 0.62, width, 17, "tree");
+		if (basins && treeSpots.count) {
+			svg += treeSpots.svg.replace(/<circle class="tree" cx="([\d.]+)" cy="([\d.]+)" r="17"\/>/g, function (match, cx, cy) {
+				return "<circle class=\"basin\" cx=\"" + cx + "\" cy=\"" + cy + "\" r=\"24\"/>" + match;
+			});
+		} else {
+			svg += treeSpots.svg;
+		}
+		svg += svgSpots(region, "mid", p.mid, forest * 0.62, forest * 0.38, width, 8, "shrub").svg
+			+ svgText(width - 4, forest - 4, "Ground cover under and between: " + p.ground.length + " picked", "note end");
+
+		// the gap and path between the forest and the beds
+		svg += svgRect(0, forest, width, bedTop - forest, "walk") + svgText(width / 2, forest + (bedTop - forest) / 2, "Path", "lbl");
+
+		// helper strips on the east and west edges of the bed area
+		svg += svgRect(0, bedTop, edge, length - bedTop, "helpers") + svgRect(width - edge, bedTop, edge, length - bedTop, "helpers");
+		if (p.flowers.length) {
+			const mid = (bedTop + length) / 2;
+			svg += "<text class=\"lbl side\" transform=\"translate(" + (edge / 2).toFixed(1) + " " + mid.toFixed(1) + ") rotate(-90)\">Pretty helpers</text>"
+				+ "<text class=\"lbl side\" transform=\"translate(" + (width - edge / 2).toFixed(1) + " " + mid.toFixed(1) + ") rotate(90)\">Pretty helpers</text>";
+		}
+
+		// herb strip on the south edge
+		const herbW = band.herbW * unit;
+		const herbD = band.herbD * unit;
+		const herbX = (width - herbW) / 2;
+		svg += svgRect(herbX, herbTop + path / 2, herbW, herbD, "herbstrip")
+			+ svgText(width / 2, herbTop + path / 2 + herbD / 2, "Herb strip" + (p.herbs && p.herbs.length ? ": " + p.herbs.length + " herbs" : ""), "lbl");
+
+		// beds, long side east to west, packed in rows with paths between
+		const left = edge + path;
+		const right = width - edge - path;
+		let x = left;
+		let y = bedTop + path;
+		let rowDepth = 0;
+		let placed = 0;
+		let footprint = 0;
+		p.beds.forEach(function (bed) {
+			const dims = bedDims(bed);
+			const across = (dims.shape === "keyhole" ? dims.d : Math.max(dims.w, dims.l)) * unit;
+			const deep = (dims.shape === "keyhole" ? dims.d : Math.min(dims.w, dims.l)) * unit;
+			if (x + across > right && x > left) {
+				x = left;
+				y += rowDepth + path;
+				rowDepth = 0;
+			}
+			if (y + deep > herbTop || x + across > right) {
+				return;
+			}
+			const name = recipeById(region, bed.recipe).name;
+			if (dims.shape === "keyhole") {
+				svg += "<circle class=\"bed\" cx=\"" + (x + across / 2).toFixed(1) + "\" cy=\"" + (y + deep / 2).toFixed(1) + "\" r=\"" + (across / 2).toFixed(1) + "\"/>";
+			} else {
+				svg += svgRect(x, y, across, deep, "bed");
+			}
+			svg += svgText(x + across / 2, y + deep / 2, shortName(name, Math.max(4, Math.floor(across / 3.2))), "lbl small");
+			x += across + path;
+			rowDepth = Math.max(rowDepth, deep);
+			placed += 1;
+			footprint += across * deep / (unit * unit);
+		});
+		svg += svgText(width / 2, length + 9, "South", "dim") + "</svg>";
+
+		const lotArea = lot.w * lot.l;
+		const forestArea = lot.w * band.forest;
+		const helperArea = 2 * band.edge * (lot.l - band.forest - band.buffer);
+		const herbArea = band.herbW * band.herbD;
+		const pathArea = Math.max(0, lotArea - forestArea - helperArea - herbArea - footprint);
+		let body = "<p>One way to fit your picks on an average 1/8 acre (" + esc(areaText(lotArea)) + "), drawn " + esc(lot.name) + " with north at the top. "
+			+ "Circles mark where each plant goes, not how wide it gets.</p>"
+			+ svg
+			+ "<div class=\"tbl\"><table>"
+			+ "<tr><th>Forest band: trees, mid cover, ground cover</th><td>" + esc(areaText(forestArea)) + "</td></tr>"
+			+ "<tr><th>Pretty helper strips, east and west</th><td>" + esc(areaText(helperArea)) + "</td></tr>"
+			+ "<tr><th>Herb strip</th><td>" + esc(areaText(herbArea)) + "</td></tr>"
+			+ "<tr><th>Your beds (" + placed + " of " + p.beds.length + " drawn)</th><td>" + esc(areaText(footprint)) + "</td></tr>"
+			+ "<tr><th>Paths and open ground</th><td>" + esc(areaText(pathArea)) + "</td></tr>"
+			+ "</table></div>";
+		if (placed < p.beds.length) {
+			body += "<p class=\"warn small\">⚠ " + (p.beds.length - placed) + " of your beds don't fit in the sketch's bed area. Fewer or smaller beds, or a deeper lot, will fit them.</p>";
+		}
+		body += "<p class=\"small muted\">The lot shape, the 13 m (43 ft) forest band, the 1 m (3 ft) edge strips and the 0.9 m (3 ft) paths are drawing choices, not rules: move things to fit your yard.</p>"
+			+ "<h3>Why it's laid out this way</h3><ul class=\"do\">"
+			+ layoutData.rules.map(function (rule) { return "<li>" + esc(rule.text) + cite(rule.src) + "</li>"; }).join("")
+			+ "</ul>";
+		const water = basins ? layoutData.water.basin : layoutData.water.other;
+		body += "<h3>Water</h3><p class=\"small\">" + esc(water.text) + cite(water.src) + (basins ? " The dashed rings in the sketch are those basins." : "") + "</p>"
+			+ "<h3>How far apart</h3><p class=\"small\">Oklahoma State's home fruit table, as a guide for laying out the trees and berries" + cite(layoutData.spacing.src) + ":</p>"
+			+ "<div class=\"tbl\"><table><tr><th>Fruit</th><th>Spacing</th></tr>"
+			+ layoutData.spacing.rows.map(function (row) { return "<tr><td>" + esc(row[0]) + "</td><td>" + esc(row[1]) + "</td></tr>"; }).join("")
+			+ "</table></div>";
+		return card("Lay it out: 1/8 acre", "sky-ship", body, "wide");
+	}
+
 	function drawPlan(regionKey, zone) {
 		const region = hf.regions[regionKey];
 		citeOrder = [];
@@ -1034,9 +1282,11 @@
 		html += tierCard(regionKey, "trees");
 		html += tierCard(regionKey, "mid");
 		html += tierCard(regionKey, "ground");
+		html += tierCard(regionKey, "herbs");
 		html += tierCard(regionKey, "flowers");
 		html += plannerCard(regionKey);
 		html += bedCards(regionKey);
+		html += layoutCard(regionKey);
 
 		// pests and companions
 		let pests = "";
@@ -1122,7 +1372,7 @@
 			if (!tierInfo[tier]) {
 				return;
 			}
-			const want = wholeNumber(target.value, tierInfo[tier].min, tierInfo[tier].max, p[tier].length);
+			const want = wholeNumber(target.value, tierInfo[tier].min, tierMax(region, tier), p[tier].length);
 			while (p[tier].length < want) {
 				p[tier].push(nextOption(region, tier, p[tier]));
 			}

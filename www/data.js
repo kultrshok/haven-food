@@ -4,7 +4,7 @@
 // Data checked: November 2026.
 
 window.HF = {
-	version: "2.0",
+	version: "2.1",
 	checked: "November 2026",
 
 	// ---------------------------------------------------------------- Canada (Haven Food 2.0)
