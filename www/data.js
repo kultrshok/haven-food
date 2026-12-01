@@ -8,7 +8,7 @@ window.HF = {
 	checked: "November 2026",
 
 	// ---------------------------------------------------------------- Canada (Haven Food 2.0)
-	// a postal code's first letter names the area (Canada Post); wave 1 covers Toronto (M) only.
+	// fallback when fsas.js is missing: a postal code's first letter names the area (Canada Post).
 	// zone is Canada's own hardiness zone (NRCan 1991-2020), not the USDA scale.
 	canada: {
 		M: { area: "Metropolitan Toronto", place: "Toronto", zone: "7a", region: "goldenhorseshoe", src: ["canadapost-fsa", "nrcan-municipality"] }
@@ -729,6 +729,162 @@ window.HF = {
 		"p2-lakeerie": {
 			cite: "Galea, M. B. & Wojcik, V. Selecting Plants for Pollinators: Lake Erie Lowlands (Greater Toronto Area, Golden Horseshoe, Niagara). NAPPC and Pollinator Partnership Canada.",
 			url: "https://www.pollinator.org/pollinator.org/assets/generalFiles/LakeErieLowlands.2017.pdf"
+		},
+		"omafra-disease-apples": {
+			cite: "Disease-resistant apple cultivars. Ontario Ministry of Agriculture, Food and Agribusiness.",
+			url: "https://ontario.ca/page/disease-resistant-apple-cultivars"
+		},
+		"omafra-neworchard": {
+			cite: "Apple cultivar selection (new orchard guide). Ontario Ministry of Agriculture, Food and Agribusiness.",
+			url: "https://www.omafra.gov.on.ca/neworchard/english/apples/20cultivar.html"
+		},
+		"p2-manitoulin": {
+			cite: "Galea, M. B. & Wojcik, V. Selecting Plants for Pollinators: Manitoulin–Lake Simcoe. NAPPC and Pollinator Partnership Canada.",
+			url: "https://www.pollinator.org/pollinator.org/assets/generalFiles/Manitoulin.LakeSimcoe.2017.pdf"
+		},
+		"p2-algonquin": {
+			cite: "Galea, M. B. & Wojcik, V. Selecting Plants for Pollinators: Algonquin–Lake Nipissing. NAPPC and Pollinator Partnership Canada.",
+			url: "https://www.pollinator.org/pollinator.org/assets/generalFiles/Algonquin.2017.pdf"
+		},
+		"usask-apples": {
+			cite: "Apples. Gardening at USask, College of Agriculture and Bioresources, University of Saskatchewan.",
+			url: "https://gardening.usask.ca/gardening-advice/gardenline-nested-pages/food-plant-pages/fruit/apples.php"
+		},
+		"usask-sourcherry": {
+			cite: "Sour cherries. Gardening at USask, College of Agriculture and Bioresources, University of Saskatchewan.",
+			url: "https://gardening.usask.ca/gardening-advice/gardenline-nested-pages/food-plant-pages/fruit/sour-cherries.php"
+		},
+		"usask-haskap": {
+			cite: "Haskap. Gardening at USask, College of Agriculture and Bioresources, University of Saskatchewan.",
+			url: "https://gardening.usask.ca/gardening-advice/gardenline-nested-pages/food-plant-pages/fruit/haskap.php"
+		},
+		"usask-saskatoon": {
+			cite: "Saskatoon. Gardening at USask, College of Agriculture and Bioresources, University of Saskatchewan.",
+			url: "https://gardening.usask.ca/gardening-advice/gardenline-nested-pages/food-plant-pages/fruit/saskatoon.php"
+		},
+		"usask-strawberry": {
+			cite: "Strawberry. Gardening at USask, College of Agriculture and Bioresources, University of Saskatchewan.",
+			url: "https://gardening.usask.ca/gardening-advice/gardenline-nested-pages/food-plant-pages/fruit/strawberry.php"
+		},
+		"usask-timeline": {
+			cite: "Gardening timeline. Gardening at USask, College of Agriculture and Bioresources, University of Saskatchewan.",
+			url: "https://gardening.usask.ca/gardening-advice/timeline.php"
+		},
+		"nwt-northernlights": {
+			cite: "Northern Lights Gardening Manual. NWT Small Scale Foods Program, Government of the Northwest Territories (Industry, Tourism and Investment), Canada/NWT Growing Forward Agreement.",
+			url: "https://www.yellowknife.ca/en/living-here/resources/Local-Food-Production/Northern-Lights-Gardening-Manual.pdf"
+		},
+		"p2-lowermainland": {
+			cite: "Selecting Plants for Pollinators: Lower Mainland (Greater Vancouver, Abbotsford, Chilliwack, Powell River, Harrison Lake). NAPPC and Pollinator Partnership.",
+			url: "https://pollinator.org/PDFs/Guides/LowerMainland.ver6.hires.pdf"
+		},
+		"p2-thompson": {
+			cite: "Selecting Plants for Pollinators: Thompson-Okanagan Plateau (Penticton, Kelowna, Vernon, Kamloops). NAPPC and Pollinator Partnership Canada.",
+			url: "https://www.pollinator.org/pollinator.org/assets/generalFiles/Thompson_Okanagan.Plateau.2018.pdf"
+		},
+		"p2-stlawrence": {
+			cite: "Selecting Plants for Pollinators: St. Lawrence Lowlands (Quebec City, Montreal, Trois-Rivières, Saint-Hyacinthe, Cornwall, Brockville, Ottawa, Gatineau, Pembroke). NAPPC and Pollinator Partnership Canada.",
+			url: "https://pollinator.org/pollinator.org/assets/generalFiles/StLawrence-2016.pdf"
+		},
+		"p2-centrallaurentians": {
+			cite: "Selecting Plants for Pollinators: Central Laurentians (Chicoutimi, Sept-Îles, Labrador City, Baie-Comeau, Jonquière). NAPPC and Pollinator Partnership Canada (copy hosted by Earth Rangers).",
+			url: "https://www.earthrangers.com/EN/CA/wp-content/uploads/CentralLaurentian.pdf"
+		},
+		"p2-pei": {
+			cite: "Selecting Plants for Pollinators: Prince Edward Island. NAPPC and Pollinator Partnership Canada.",
+			url: "https://www.pollinator.org/pollinator.org/assets/generalFiles/PrinceEdw.Isl.2017.pdf"
+		},
+		"p2-aspen": {
+			cite: "Selecting Plants for Pollinators: Aspen Parkland (Red Deer, Edmonton, parts of Calgary, Lloydminster, North Battleford, Humboldt, Yorkton, Brandon). NAPPC and Pollinator Partnership Canada.",
+			url: "https://www.pollinator.org/pollinator.org/assets/generalFiles/AspenParkland.2017.pdf"
+		},
+		"qc-fruittrees": {
+			cite: "Arbres fruitiers en ville (urban agriculture: what to plant). Gouvernement du Québec, Québec.ca.",
+			url: "https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/agriculture-urbaine/quoi-planter/arbres-fruitiers-en-ville"
+		},
+		"qc-veg": {
+			cite: "Culture des fruits, légumes et fines herbes (urban agriculture: what to plant). Gouvernement du Québec, Québec.ca.",
+			url: "https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/agriculture-urbaine/quoi-planter/culture-fruits-legumes-fines-herbes"
+		},
+		"qc-apples": {
+			cite: "Culture de la pomme (pomiculture). Gouvernement du Québec, Québec.ca.",
+			url: "https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/industrie-agricole-au-quebec/productions-agricoles/culture-pomme-pomiculture"
+		},
+		"epv-semis": {
+			cite: "Calendrier de semis de légumes (vegetable sowing calendar for the Montréal region). Espace pour la vie, Montréal.",
+			url: "https://espacepourlavie.ca/calendrier-de-semis-de-legumes"
+		},
+		"nb-vegdates": {
+			cite: "Fresh Market Vegetable Acreage Loss Insurance: Planting and Harvesting Directory. New Brunswick Agricultural Insurance Commission, Government of New Brunswick.",
+			url: "https://www2.gnb.ca/content/dam/gnb/Departments/10/pdf/Publications/Agr/VegetableLegumeDirectory.pdf"
+		},
+		"perennia-treefruit": {
+			cite: "Tree fruits. Perennia Food and Agriculture Corporation (Nova Scotia).",
+			url: "https://www.perennia.ca/portfolio-items/tree-fruits/"
+		},
+		"perennia-haskap": {
+			cite: "Haskap berries. Perennia Food and Agriculture Corporation (Nova Scotia).",
+			url: "https://www.perennia.ca/?p=13494"
+		},
+		"mun-fruit": {
+			cite: "Boland, T. Fruit Growing in Newfoundland. Memorial University of Newfoundland Botanical Garden.",
+			url: "https://mun.ca/botanicalgarden/media/production/memorial/administrative/botanical-garden/media-library/learn/Fruit_Growing_in_Newfoundland_text.pdf"
+		},
+		"mun-fruitlist": {
+			cite: "Boland, T. Recommended Fruit Cultivars for Newfoundland. Memorial University of Newfoundland Botanical Garden.",
+			url: "https://mun.ca/botanicalgarden/media/production/memorial/administrative/botanical-garden/media-library/learn/Recommended_fruit_cultivars_MUNBG.pdf"
+		},
+		"mun-raisedbed": {
+			cite: "Walsh, T. Vegetable Gardening in Raised Beds (2019). Memorial University of Newfoundland Botanical Garden.",
+			url: "https://mun.ca/botanicalgarden/media/production/memorial/administrative/botanical-garden/media-library/learn/2019_Raised_Bed_Veg_Garden.pdf"
+		},
+		"nl-seasonality": {
+			cite: "What's in Season in Newfoundland and Labrador (Farm Guide). Government of Newfoundland and Labrador, Department of Forestry, Agriculture and Lands.",
+			url: "https://www.gov.nl.ca/farm-guide/seasonality/"
+		},
+		"bc-raspberry": {
+			cite: "Raspberry production guide. Province of British Columbia, Ministry of Agriculture and Food.",
+			url: "https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/animals-and-crops/crop-production/berries/berry-production-guides/raspberry"
+		},
+		"bc-strawberry": {
+			cite: "Strawberry production guide. Province of British Columbia, Ministry of Agriculture and Food.",
+			url: "https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/animals-and-crops/crop-production/berries/berry-production-guides/strawberry"
+		},
+		"bc-vegplanting": {
+			cite: "Planting: Vegetable Production Guide, Beneficial Management Practices for Commercial Growers in British Columbia. Province of British Columbia, AgriService BC.",
+			url: "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/agriculture-and-seafood/agriservicebc/production-guides/vegetables/planting_bc_vegetable_production_guide.pdf"
+		},
+		"bctfpg-apple": {
+			cite: "Apple varieties. BC Tree Fruit Production Guide (BC Fruit Growers' Association and partners).",
+			url: "https://www.bctfpg.ca/horticulture/varieties-and-pollination/apple-varieties/"
+		},
+		"bctfpg-cherry": {
+			cite: "Cherry varieties. BC Tree Fruit Production Guide.",
+			url: "https://www.bctfpg.ca/horticulture/varieties-and-pollination/cherry-varieties/"
+		},
+		"bctfpg-peach": {
+			cite: "Peach varieties. BC Tree Fruit Production Guide.",
+			url: "https://www.bctfpg.ca/horticulture/varieties-and-pollination/peach-varieties/"
+		},
+		"bctfpg-apricot": {
+			cite: "Apricot varieties. BC Tree Fruit Production Guide.",
+			url: "https://www.bctfpg.ca/horticulture/varieties-and-pollination/apricot-varieties/"
+		},
+		"bctfpg-plum": {
+			cite: "Prune and plum varieties. BC Tree Fruit Production Guide.",
+			url: "https://www.bctfpg.ca/horticulture/varieties-and-pollination/prune-and-plum-varieties/"
+		},
+		"bctfpg-pear": {
+			cite: "Pear varieties. BC Tree Fruit Production Guide.",
+			url: "https://www.bctfpg.ca/horticulture/varieties-and-pollination/pear-varieties/"
+		},
+		"bctfpg-pollination": {
+			cite: "Varieties and pollination. BC Tree Fruit Production Guide.",
+			url: "https://www.bctfpg.ca/horticulture/varieties-and-pollination/"
+		},
+		"statcan-fsa": {
+			cite: "Census Forward Sortation Area Boundary File, Census year 2021 (92-179-X), and Census Subdivision Boundary File. Statistics Canada.",
+			url: "https://www150.statcan.gc.ca/n1/en/catalogue/92-179-X2021001"
 		}
 	},
 
@@ -3067,10 +3223,10 @@ window.HF = {
 			medicine: []
 		},
 		goldenhorseshoe: {
-			name: "Toronto and the Golden Horseshoe",
+			name: "Southern Ontario: Toronto, Niagara and the southwest",
 			country: "CA",
-			zones: "Canadian 5b to 7a",
-			where: "Toronto (postal codes starting with M) and the rest of the Golden Horseshoe and Niagara: Mississauga, Brampton, Vaughan, Markham, Oakville, Burlington, Hamilton, St. Catharines, Niagara Falls, Oshawa. Only Toronto postal codes find this region on their own so far; everyone else picks it by hand",
+			zones: "Canadian 6b to 7b",
+			where: "Ontario south of the P postal codes at Canadian zone 6b and warmer: Toronto, Mississauga, Brampton, Vaughan, Markham, Oakville, Burlington, Hamilton, St. Catharines, Niagara Falls, Oshawa, Brantford, London, Sarnia, Chatham-Kent, Leamington, Windsor",
 			summary: "Canada's zones weigh several climate measures, not just the coldest night, so they don't match USDA zones number for number. Stone fruit (peach, sweet cherry, plum) does best in the warmest spots: winter lows below about −25 °C (−13 °F) can kill it, and spring frost can kill its early blossom. Apples and pears take a wider range, but lows below −30 °C (−22 °F) can harm them. Ask a garden centre that sells home fruit trees what suits your area.",
 			src: ["nrcan-phz", "omafra-homefruit"],
 			places: [
@@ -3078,8 +3234,9 @@ window.HF = {
 				{ place: "St. Catharines, Niagara Falls, Niagara-on-the-Lake, Grimsby, Lincoln, Fort Erie", zone: "7a" },
 				{ place: "Brampton, Vaughan, Markham, Richmond Hill, Milton", zone: "6b" },
 				{ place: "Pickering, Ajax, Whitby, Oshawa", zone: "6b" },
-				{ place: "Newmarket, Aurora, Halton Hills, Caledon, Clarington", zone: "6a" },
-				{ place: "Georgina", zone: "5b" }
+				{ place: "Windsor", zone: "7b" },
+				{ place: "Chatham-Kent, Leamington, Kingsville, Amherstburg", zone: "7a" },
+				{ place: "London, Sarnia, Brantford, St. Thomas", zone: "6b" }
 			],
 			placesSrc: ["nrcan-municipality"],
 			frost: [
@@ -3141,7 +3298,7 @@ window.HF = {
 				},
 				flowers: {
 					rec: ["alexanders-gh", "bergamot-gh", "neaster-gh"],
-					note: "Not for eating. These feed the bees that pollinate your fruit. All are from Pollinator Partnership Canada's guide for the Lake Erie Lowlands, which takes in the GTA, the Golden Horseshoe and Niagara; milkweed is the monarch's host plant.",
+					note: "Not for eating. These feed the bees that pollinate your fruit. All are from Pollinator Partnership Canada's guide for the Lake Erie Lowlands, which takes in the GTA, the Golden Horseshoe, Niagara, London, Sarnia and Windsor; milkweed is the monarch's host plant.",
 					noteSrc: ["p2-lakeerie"],
 					options: [
 						{ id: "spicebush-gh", name: "Northern spicebush", latin: "Lindera benzoin", group: "Shrubs", detail: "Early bloomer, March to May; bees and flies; a host plant.", helps: ["pol", "lh"], src: ["p2-lakeerie"] },
@@ -3202,6 +3359,1174 @@ window.HF = {
 				{ pair: "A few extra brassicas at the bed end", effect: "Trap crop that pulls flea beetles off the main brassicas.", evidence: "Research-backed", src: ["umn-companion"] },
 				{ pair: "Nasturtium by squash", effect: "Draws squash bugs off the squash.", evidence: "Research-backed", src: ["umn-companion"] }
 			],
+			medicine: []
+		},
+		ontariocentral: {
+			name: "Central and Eastern Ontario",
+			country: "CA",
+			zones: "Canadian 4b to 6a",
+			where: "Ontario south of the P postal codes and colder than Canadian zone 6b: Ottawa, Kingston, Belleville, Peterborough, Barrie, Orillia, Owen Sound, Kitchener, Waterloo, Guelph, Stratford",
+			summary: "Colder winters than the lakeshore. Apples and pears take lows to about −30 °C (−22 °F); stone fruit (sweet cherry, plum, peach) can die below about −25 °C (−13 °F), and spring frost kills early blossom. McIntosh and Honeycrisp prefer cooler growing areas. Ask a garden centre that sells home fruit trees what suits your spot.",
+			src: ["omafra-homefruit", "omafra-neworchard"],
+			places: [
+				{ place: "Ottawa", zone: "5a" },
+				{ place: "Kingston, Belleville, Quinte West", zone: "6a" },
+				{ place: "Kitchener, Waterloo, Guelph, Cambridge, Stratford", zone: "6a" },
+				{ place: "Peterborough, Barrie, Cornwall", zone: "5b" },
+				{ place: "Petawawa", zone: "4b" }
+			],
+			placesSrc: ["nrcan-municipality"],
+			frost: [
+				{ zone: "C", last: "May 3 (first fall frost October 8)", days: "150 to 170" },
+				{ zone: "D", last: "May 11 (first fall frost October 1)", days: "130 to 165" },
+				{ zone: "E", last: "May 17 (first fall frost September 26)", days: "125 to 145" },
+				{ zone: "F", last: "May 24 (first fall frost September 22)", days: "115 to 125" }
+			],
+			frostSrc: ["omafra-vegzones"],
+			frostHead: "Ontario climate zone",
+			frostNote: "Ontario's climate zones (letters, from frost-free days) are a different map from hardiness zones: find your letter on Figure 1 of the OMAFA page. There's no frost after these dates one year in two; the risk is still 25% a week later and 10% two weeks later.",
+			timing: "Count from your zone's last frost. OMAFA's first field dates (for farms) in zone E: asparagus, broccoli, cabbage, lettuce, onions, radishes, peas, spinach, parsnips and early potatoes April 25 to May 10; beets, carrots, cauliflower and celery May 5 to 15; snap beans, sweet corn and tomatoes May 25 to June 5; cucumbers, peppers, eggplant, squash, pumpkins and melons June 5 to 15. Zone C runs earlier. Hardier crops usually take no damage until it drops below −2 °C (28 °F).",
+			timingSrc: ["omafra-vegzones"],
+			tiers: {
+				trees: {
+					rec: ["belmac-onc", "liberty-onc", "montmorency-onc"],
+					note: "Plant in spring, early April to early May, in full sun, away from wet spots, windy corners and places snow piles up. In colder areas, mulch dwarfing apple rootstocks for winter. Apple rootstocks set the size: M.9 about 25% of a full tree, M.26 about 35%, MM106 about 50 to 60%; M.9 and M.26 are susceptible to fire blight.",
+					noteSrc: ["omafra-homefruit", "omafra-fireblight"],
+					options: [
+						{ id: "belmac-onc", name: "Belmac apple", group: "Apples", kind: "apple", needs: "apple", detail: "Scab resistant and cold hardy; dessert apple, harvest late September.", pollination: "Apples need a second, cross-compatible variety blooming at the same time; crabapples can pollinate apples.", src: ["omafra-disease-apples", "omafra-homefruit"] },
+						{ id: "liberty-onc", name: "Liberty apple", group: "Apples", kind: "apple", needs: "apple", detail: "Scab resistant; dessert apple, harvest late September.", pollination: "Apples need a second, cross-compatible variety blooming at the same time; crabapples can pollinate apples.", src: ["omafra-disease-apples", "omafra-homefruit"] },
+						{ id: "easygro-onc", name: "Nova Easygro apple", group: "Apples", kind: "apple", needs: "apple", detail: "Scab resistant; noted for home gardens; harvest late September.", pollination: "Apples need a second, cross-compatible variety blooming at the same time; crabapples can pollinate apples.", src: ["omafra-disease-apples", "omafra-homefruit"] },
+						{ id: "mcintosh-onc", name: "McIntosh or Honeycrisp apple", group: "Apples", kind: "apple", needs: "apple", detail: "Both prefer cooler growing areas.", pollination: "Apples need a second, cross-compatible variety blooming at the same time; crabapples can pollinate apples.", src: ["omafra-neworchard", "omafra-homefruit"] },
+						{ id: "classic-onc", name: "Spartan, Cortland or Empire apple", group: "Apples", kind: "apple", needs: "apple", detail: "On OMAFA's home garden list.", pollination: "Apples need a second, cross-compatible variety blooming at the same time; crabapples can pollinate apples.", src: ["omafra-homefruit"] },
+						{ id: "crab-onc", name: "Crabapple", group: "Apples", kind: "apple", detail: "Can pollinate your apples.", src: ["omafra-homefruit"] },
+						{ id: "montmorency-onc", name: "Montmorency tart cherry", group: "Cherries", detail: "On OMAFA's home garden list. Wants well-drained ground, best a sandy loam.", pollination: "Self-fruitful.", src: ["omafra-homefruit"] },
+						{ id: "pearbart-onc", name: "Bartlett or Clapp pear", group: "Pears", kind: "pear", needs: "pear", detail: "On OMAFA's home garden list; pears take lows to about −30 °C (−22 °F).", pollination: "Plant two or three pear varieties.", src: ["omafra-homefruit"] },
+						{ id: "pearflem-onc", name: "Flemish Beauty or Harrow Crisp pear", group: "Pears", kind: "pear", needs: "pear", detail: "On OMAFA's home garden list.", pollination: "Plant two or three pear varieties.", src: ["omafra-homefruit"] },
+						{ id: "eplum1-onc", name: "Stanley or Vanette plum (European)", group: "Plums", kind: "eplum", needs: "eplum", detail: "Stone fruit: lows below about −25 °C (−13 °F) can kill it, so give it your warmest, most sheltered spot.", pollination: "Three European plum varieties generally ensure good pollination.", src: ["omafra-homefruit"] },
+						{ id: "eplum2-onc", name: "Valor, Victory or Damson plum (European)", group: "Plums", kind: "eplum", needs: "eplum", detail: "On OMAFA's home garden list; same cold limit as other stone fruit.", pollination: "Three European plum varieties generally ensure good pollination.", src: ["omafra-homefruit"] }
+					]
+				},
+				mid: {
+					rec: ["raspberry-fall-onc", "currant-onc", "blueberry-onc"],
+					options: [
+						{ id: "blueberry-onc", name: "Highbush blueberries (Bluecrop, Duke, Patriot, Blueray or Jersey)", group: "Shrubs", detail: "On Ontario's berry variety list.", src: ["omafra-berryvar"] },
+						{ id: "raspberry-fall-onc", name: "Fall raspberries (Autumn Britten or Polana)", group: "Canes", detail: "Rated for general planting in Ontario.", src: ["omafra-berryvar"] },
+						{ id: "raspberry-onc", name: "Boyne summer raspberry", group: "Canes", detail: "Rated for limited or regional planting in Ontario.", src: ["omafra-berryvar"] },
+						{ id: "currant-onc", name: "Red Lake red currant", group: "Shrubs", detail: "Rated for general planting in Ontario.", src: ["omafra-berryvar"] },
+						{ id: "blackcurrant-onc", name: "Black currant (Ben Sarek, Ben Alder or Titania)", group: "Shrubs", detail: "Rated for limited or regional planting in Ontario.", src: ["omafra-berryvar"] },
+						{ id: "elder-onc", name: "Common elderberry", latin: "Sambucus canadensis", group: "Shrubs", detail: "Native; white flowers June to July for bees, beetles and flies; a host plant. See the medicine card for the ⚠.", helps: ["pol", "lh"], src: ["p2-manitoulin"] }
+					]
+				},
+				ground: {
+					rec: ["strawberry-onc", "strawberry-dn-onc", "geranium-onc"],
+					options: [
+						{ id: "strawberry-onc", name: "June-bearing strawberries (Annapolis or Jewel)", detail: "Rated for general planting in Ontario.", src: ["omafra-berryvar"] },
+						{ id: "strawberry-dn-onc", name: "Seascape day-neutral strawberry", detail: "Rated for general planting in Ontario.", src: ["omafra-berryvar"] },
+						{ id: "geranium-onc", name: "Wild geranium", latin: "Geranium maculatum", detail: "Native; purple to pink flowers April to June for butterflies and bees; a host plant.", helps: ["pol", "lh"], src: ["p2-manitoulin"] },
+						{ id: "kinnikinnick-onc", name: "Kinnikinnick", latin: "Arctostaphylos uva-ursi", detail: "Native low shrub; flowers May to July for hummingbirds and bees; a host plant.", helps: ["pol", "lh"], src: ["p2-manitoulin"] }
+					]
+				},
+				flowers: {
+					rec: ["alexanders-onc", "bergamot-onc", "neaster-onc"],
+					note: "Not for eating. These feed the bees that pollinate your fruit. All are from Pollinator Partnership Canada's Manitoulin–Lake Simcoe guide (Barrie, Kitchener, Waterloo, Guelph, Stratford, Peterborough, Owen Sound, the Kawarthas, Kingston and Belleville).",
+					noteSrc: ["p2-manitoulin"],
+					options: [
+						{ id: "njtea-onc", name: "New Jersey tea", latin: "Ceanothus americanus", group: "Shrubs", detail: "June to August; bees, flies, beetles and butterflies; a host plant.", helps: ["pol", "lh"], src: ["p2-manitoulin"] },
+						{ id: "ninebark-onc", name: "Eastern ninebark", latin: "Physocarpus opulifolius", group: "Shrubs", detail: "May to June; bees, butterflies and flies; a host plant.", helps: ["pol", "lh"], src: ["p2-manitoulin"] },
+						{ id: "alexanders-onc", name: "Golden Alexanders", latin: "Zizia aurea", group: "Flowers", detail: "May to July; flies and bees; a host plant.", helps: ["pol", "lh"], src: ["p2-manitoulin"] },
+						{ id: "bergamot-onc", name: "Wild bergamot", latin: "Monarda fistulosa", group: "Flowers", detail: "July to September; butterflies, hummingbirds, bees and wasps; a host plant.", helps: ["pol", "lh"], src: ["p2-manitoulin"] },
+						{ id: "blackeyed-onc", name: "Black-eyed Susan", latin: "Rudbeckia hirta", group: "Flowers", detail: "June to September; bees, butterflies, beetles and wasps; a host plant.", helps: ["pol", "lh"], src: ["p2-manitoulin"] },
+						{ id: "goldenrod-onc", name: "Canada goldenrod", latin: "Solidago canadensis", group: "Flowers", detail: "July to October; butterflies and bees.", helps: ["pol"], src: ["p2-manitoulin"] },
+						{ id: "neaster-onc", name: "New England aster", latin: "Symphyotrichum novae-angliae", group: "Flowers", detail: "September to October; bees, butterflies and flies.", helps: ["pol"], src: ["p2-manitoulin"] },
+						{ id: "swampmilkweed-onc", name: "Swamp milkweed", latin: "Asclepias incarnata", group: "Flowers", detail: "June to August; butterflies and bees; a host plant.", helps: ["lh", "pol"], src: ["p2-manitoulin"], caution: "The whole plant is poisonous to people and pets, with severe nervous-system effects, and NC State lists milkweed as toxic to poultry. Keep it away from small children and out of the flock's run.", cautionSrc: ["ucanr-8560", "ncsu-poultry-toxic"] }
+					]
+				}
+			},
+			beds: {
+				a: {
+					label: "Bed A: cool season",
+					rec: "spring-onc",
+					recipes: [
+						{ id: "spring-onc", name: "Peas, greens, onions and brassicas", when: "Zone E: April 25 to May 10 for peas, spinach, lettuce, onions, radishes, broccoli and cabbage; beets and carrots May 5 to 15.", plants: [
+							{ plant: "Peas", count: "1 row", note: "North edge, on a trellis." },
+							{ plant: "Spinach", count: "1 row" },
+							{ plant: "Lettuce", count: "1 row" },
+							{ plant: "Onions", count: "1 row" },
+							{ plant: "Broccoli", count: 2 },
+							{ plant: "Cabbage", count: 2 },
+							{ plant: "Beets or carrots", count: "1 row" }
+						], src: ["omafra-vegzones"] }
+					]
+				},
+				b: {
+					label: "Bed B: warm season",
+					rec: "summer-onc",
+					recipes: [
+						{ id: "summer-onc", name: "Tomatoes, beans and squash", when: "Zone E: snap beans and tomatoes May 25 to June 5; squash and cucumbers June 5 to 15.", plants: [
+							{ plant: "Tomato", count: 2, note: "North edge." },
+							{ plant: "Snap beans", count: "1 row" },
+							{ plant: "Summer squash", count: 1 },
+							{ plant: "Basil", count: 3, note: "Between the tomatoes (thrips)." }
+						], src: ["omafra-vegzones", "umn-companion"] }
+					]
+				}
+			},
+			pests: [
+				{ pest: "Apple scab", what: "The disease scab-resistant apples were bred for: OMAFA's \"R\" rating means no scab control is needed. Resistance to black rot, sooty blotch, fly speck and quince rust wasn't bred for, so those may still need attention.", do: ["Plant scab-resistant apples (Belmac, Liberty, Nova Easygro).", "Try a few trees before planting many: growing conditions vary widely across Ontario."], src: ["omafra-disease-apples"] },
+				{ pest: "Spotted wing drosophila", what: "An invasive vinegar fly found in all of Ontario's fruit-growing regions; it lays its eggs in healthy, ripening fruit and can do serious damage to cherries and most berries.", do: ["Pick often and get rid of fruit you won't use.", "Check a handful of ripe fruit in salt water: larvae inside float out."], src: ["omafra-swd", "omafra-swd-monitor", "omafra-swd-baggie"] },
+				{ pest: "Apple maggot", what: "Flies move into apple trees from early July through harvest, peaking in August. Egg stings look like pinpricks that darken and dimple.", do: ["Hang red sphere traps by mid to late June to see when the females arrive.", "Get rid of culled and fallen fruit (destroy or bury it).", "Remove hawthorn and wild apples within 100 m (330 ft) where you can."], src: ["omafra-applemaggot"] },
+				{ pest: "Mice", what: "OMAFA lists rodents among fruit tree pests; the answer is a trunk guard.", do: ["Wrap the trunk in 6 mm (1/4\") galvanized mesh from 5 to 8 cm (2 to 3\") below ground to at least 30 cm (12\") above.", "Check the guard several times a year."], src: ["omafra-homefruit"] }
+			],
+			companions: [
+				{ pair: "Basil and French marigold with tomatoes", effect: "Fewer thrips on the tomatoes.", evidence: "Research-backed", src: ["umn-companion"] },
+				{ pair: "A few extra brassicas at the bed end", effect: "Trap crop that pulls flea beetles off the main brassicas.", evidence: "Research-backed", src: ["umn-companion"] }
+			],
+			medicine: [
+				{ id: "elder", grow: "Common elderberry (Sambucus canadensis) is native here; it's in the mid cover.", src: ["p2-manitoulin"], from: ["elder-onc"] }
+			]
+		},
+		ontarionorth: {
+			name: "Northern Ontario",
+			country: "CA",
+			zones: "Canadian 2a to 5b",
+			where: "Ontario's P postal codes: Sudbury, North Bay, Sault Ste. Marie, Timmins, Thunder Bay, Kenora, and Muskoka and Parry Sound (Huntsville, Bracebridge, Gravenhurst)",
+			summary: "Long, cold winters and a short season. Apples and pears take lows to about −30 °C (−22 °F), and McIntosh prefers cooler areas; tender stone fruit is out. Shrub fruit bred for cold carries the load: haskap is rated for Canadian zones 1 to 4, and the U of S dwarf sour cherries are grown as shrubs because tree forms are less hardy.",
+			src: ["omafra-homefruit", "omafra-neworchard", "usask-haskap", "usask-sourcherry"],
+			places: [
+				{ place: "Sault Ste. Marie, Bracebridge, Gravenhurst", zone: "5a" },
+				{ place: "North Bay, Huntsville, Elliot Lake, Espanola", zone: "4b" },
+				{ place: "Thunder Bay, Kenora", zone: "3b" },
+				{ place: "Kirkland Lake, Sioux Lookout", zone: "3a" },
+				{ place: "Timmins", zone: "2b" },
+				{ place: "Kapuskasing", zone: "2a" }
+			],
+			placesSrc: ["nrcan-municipality"],
+			frost: [
+				{ zone: "E", last: "May 17 (first fall frost September 26)", days: "125 to 145" },
+				{ zone: "F", last: "May 24 (first fall frost September 22)", days: "115 to 125" },
+				{ zone: "G", last: "May 27 (first fall frost September 17)", days: "100 to 115" },
+				{ zone: "H", last: "June 3 (first fall frost September 16)", days: "100 to 110" },
+				{ zone: "I", last: "June 7 (first fall frost September 9)", days: "90 to 100" }
+			],
+			frostSrc: ["omafra-vegzones"],
+			frostHead: "Ontario climate zone",
+			frostNote: "Ontario's climate zones (letters, from frost-free days) are a different map from hardiness zones: find your letter on Figure 1 of the OMAFA page. There's no frost after these dates one year in two; the risk is still 25% a week later and 10% two weeks later.",
+			timing: "Count from your zone's last frost (table below). OMAFA's coldest planting column, zone E, puts the hardy crops (peas, spinach, lettuce, onions, radishes, broccoli, cabbage, early potatoes) at April 25 to May 10 and tomatoes and snap beans at May 25 to June 5; zones F to I have later frosts, so shift by the difference. Hardier crops usually take no damage until it drops below −2 °C (28 °F).",
+			timingSrc: ["omafra-vegzones"],
+			tiers: {
+				trees: {
+					rec: ["belmac-onn", "mcintosh-onn", "sourcherry-onn"],
+					note: "Full sun, out of wet spots, windy corners and places snow piles up. Mulch dwarfing apple rootstocks for winter in colder areas.",
+					noteSrc: ["omafra-homefruit"],
+					options: [
+						{ id: "belmac-onn", name: "Belmac apple", group: "Apples", kind: "apple", needs: "apple", detail: "Scab resistant and cold hardy; harvest late September.", pollination: "Apples need a second, cross-compatible variety blooming at the same time; crabapples can pollinate apples.", src: ["omafra-disease-apples", "omafra-homefruit"] },
+						{ id: "mcintosh-onn", name: "McIntosh apple", group: "Apples", kind: "apple", needs: "apple", detail: "Prefers cooler growing areas.", pollination: "Apples need a second, cross-compatible variety blooming at the same time; crabapples can pollinate apples.", src: ["omafra-neworchard", "omafra-homefruit"] },
+						{ id: "crab-onn", name: "Crabapple", group: "Apples", kind: "apple", detail: "Can pollinate your apples.", src: ["omafra-homefruit"] },
+						{ id: "sourcherry-onn", name: "Dwarf sour cherry (Carmine Jewel, Juliet or Crimson Passion)", group: "Cherries", detail: "U of S shrub cherries about 1.75 to 2 m (6 to 7 ft) tall, ripening in August. Grow them as shrubs: tree forms are less cold hardy. Space 1.5 to 2 m (5 to 7 ft).", pollination: "Self-compatible: one plant sets fruit.", src: ["usask-sourcherry"] },
+						{ id: "cutiepie-onn", name: "Cutie Pie dwarf sour cherry", group: "Cherries", detail: "About 1.2 m (4 ft), very compact and extremely hardy; suckers a lot, so good as a hedge.", pollination: "Self-compatible.", src: ["usask-sourcherry"] },
+						{ id: "canadaplum-onn", name: "Canada plum", latin: "Prunus nigra", group: "Plums", detail: "Native tree or shrub; blooms March to May for bees.", helps: ["pol"], src: ["p2-algonquin"] },
+						{ id: "pear-onn", name: "Flemish Beauty pear", group: "Pears", kind: "pear", needs: "pear", detail: "On OMAFA's home garden list; pears take lows to about −30 °C (−22 °F).", pollination: "Plant two or three pear varieties.", src: ["omafra-homefruit"] },
+						{ id: "pear2-onn", name: "Clapp pear", group: "Pears", kind: "pear", needs: "pear", detail: "On OMAFA's home garden list.", pollination: "Plant two or three pear varieties.", src: ["omafra-homefruit"] }
+					]
+				},
+				mid: {
+					rec: ["haskap-onn", "saskatoon-onn", "currant-onn"],
+					options: [
+						{ id: "haskap-onn", name: "Haskap (two of Tundra, Borealis, Indigo Gem, Aurora or Honeybee)", group: "Shrubs", kind: "haskap", needs: "haskap", detail: "Rated for Canadian zones 1 to 4, no winter protection needed. The first shrub to bloom and the first fruit to ripen (late June to early July). 1.2 to 2 m (4 to 6.5 ft) tall; space at least 1 m (3 ft). Net before the berries colour: birds strip them.", pollination: "Needs a different, compatible haskap blooming at the same time; both bear fruit.", src: ["usask-haskap"] },
+						{ id: "haskap2-onn", name: "Second haskap (a compatible partner variety)", group: "Shrubs", kind: "haskap", needs: "haskap", detail: "Pick a variety listed as compatible with your first one; some nurseries sell matched pairs in one pot.", pollination: "Needs a different, compatible haskap blooming at the same time.", src: ["usask-haskap"] },
+						{ id: "saskatoon-onn", name: "Saskatoon (Thiessen, Honeywood or Smoky)", group: "Shrubs", detail: "Ripens mid to late July; starts bearing in 3 to 5 years. Space 1 to 1.5 m (3 to 5 ft). Keep it at least 2 km from native junipers (juniper rust).", pollination: "Self-fruitful; bees give more fruit.", src: ["usask-saskatoon"] },
+						{ id: "currant-onn", name: "Red Lake red currant", group: "Shrubs", detail: "Rated for general planting in Ontario.", src: ["omafra-berryvar"] },
+						{ id: "raspberry-onn", name: "Boyne summer raspberry", group: "Canes", detail: "Rated for limited or regional planting in Ontario.", src: ["omafra-berryvar"] },
+						{ id: "chokecherry-onn", name: "Chokecherry", latin: "Prunus virginiana", group: "Shrubs", detail: "Native; blooms in June for bees; a host plant.", helps: ["pol", "lh"], src: ["p2-algonquin"] }
+					]
+				},
+				ground: {
+					rec: ["strawberry-onn", "wildstraw-onn", "cranberry-onn"],
+					options: [
+						{ id: "strawberry-onn", name: "June-bearing strawberries (Annapolis or Jewel)", detail: "Rated for general planting in Ontario. Cover the patch with loose straw for winter.", src: ["omafra-berryvar", "usask-strawberry"] },
+						{ id: "wildstraw-onn", name: "Wild strawberry", latin: "Fragaria virginiana", detail: "Native; blooms April to June for bees and flies.", helps: ["pol"], src: ["p2-algonquin"] },
+						{ id: "cranberry-onn", name: "Cranberry", latin: "Vaccinium macrocarpon", detail: "Native; flowers April to June for bees; a host plant.", helps: ["pol", "lh"], src: ["p2-algonquin"] }
+					]
+				},
+				flowers: {
+					rec: ["fireweed-onn", "bergamot-onn", "neaster-onn"],
+					note: "Not for eating. From Pollinator Partnership Canada's Algonquin–Lake Nipissing guide (Sault Ste. Marie, Sudbury, North Bay, Parry Sound, Muskoka, the Ottawa Valley). Thunder Bay and the northwest aren't in that ecoregion.",
+					noteSrc: ["p2-algonquin"],
+					options: [
+						{ id: "chokeberry-onn", name: "Black chokeberry", latin: "Aronia melanocarpa", group: "Shrubs", detail: "May to June; bees, beetles and flies; a host plant.", helps: ["pol", "lh"], src: ["p2-algonquin"] },
+						{ id: "bushhoney-onn", name: "Northern bush honeysuckle", latin: "Diervilla lonicera", group: "Shrubs", detail: "June to July; bees and moths; a host plant.", helps: ["pol", "lh"], src: ["p2-algonquin"] },
+						{ id: "fireweed-onn", name: "Fireweed", latin: "Chamerion angustifolium", group: "Flowers", detail: "July to September; hummingbirds, butterflies and bees; a host plant.", helps: ["pol", "lh"], src: ["p2-algonquin"] },
+						{ id: "bergamot-onn", name: "Wild bergamot", latin: "Monarda fistulosa", group: "Flowers", detail: "July to September; butterflies, hummingbirds, bees and wasps; a host plant.", helps: ["pol", "lh"], src: ["p2-algonquin"] },
+						{ id: "blackeyed-onn", name: "Black-eyed Susan", latin: "Rudbeckia hirta", group: "Flowers", detail: "June to September; bees, butterflies, beetles and wasps; a host plant.", helps: ["pol", "lh"], src: ["p2-algonquin"] },
+						{ id: "goldenrod-onn", name: "Canada goldenrod", latin: "Solidago canadensis", group: "Flowers", detail: "July to October; butterflies and bees.", helps: ["pol"], src: ["p2-algonquin"] },
+						{ id: "neaster-onn", name: "New England aster", latin: "Symphyotrichum novae-angliae", group: "Flowers", detail: "September to October; bees, butterflies and flies.", helps: ["pol"], src: ["p2-algonquin"] },
+						{ id: "swampmilkweed-onn", name: "Swamp milkweed", latin: "Asclepias incarnata", group: "Flowers", detail: "June to August; butterflies and bees; a host plant.", helps: ["lh", "pol"], src: ["p2-algonquin"], caution: "The whole plant is poisonous to people and pets, with severe nervous-system effects, and NC State lists milkweed as toxic to poultry. Keep it away from small children and out of the flock's run.", cautionSrc: ["ucanr-8560", "ncsu-poultry-toxic"] }
+					]
+				}
+			},
+			beds: {
+				a: {
+					label: "Bed A: cool season",
+					rec: "spring-onn",
+					recipes: [
+						{ id: "spring-onn", name: "Peas, greens, roots and brassicas", when: "Zone E: April 25 to May 10 for peas, spinach, lettuce, onions, radishes, broccoli and cabbage; beets and carrots May 5 to 15. Later in zones F to I.", plants: [
+							{ plant: "Peas", count: "1 row", note: "North edge, on a trellis." },
+							{ plant: "Spinach", count: "1 row" },
+							{ plant: "Lettuce", count: "1 row" },
+							{ plant: "Radishes", count: "1 row" },
+							{ plant: "Cabbage", count: 2 },
+							{ plant: "Beets or carrots", count: "1 row" }
+						], src: ["omafra-vegzones"] }
+					]
+				},
+				b: {
+					label: "Bed B: warm season",
+					rec: "summer-onn",
+					recipes: [
+						{ id: "summer-onn", name: "Potatoes, beans and tomatoes", when: "Early potatoes with the hardy crops; snap beans and tomatoes May 25 to June 5 in zone E, later in zones F to I.", plants: [
+							{ plant: "Early potatoes", count: "1 row" },
+							{ plant: "Snap beans", count: "1 row" },
+							{ plant: "Tomato", count: 2, note: "North edge." },
+							{ plant: "Basil", count: 3, note: "Between the tomatoes (thrips)." }
+						], src: ["omafra-vegzones", "umn-companion"] }
+					]
+				}
+			},
+			pests: [
+				{ pest: "Birds on haskaps and saskatoons", what: "Birds strongly favour haskaps and can strip a bush, unripe berries included.", do: ["Net before the berries colour, with mesh no bigger than 1.25 cm (1/2\").", "Prop the net on poles and weigh the bottom edge down so birds can't get under."], src: ["usask-haskap", "usask-saskatoon"] },
+				{ pest: "Rabbits, mice and sunscald", what: "Rabbit damage can girdle a young tree's trunk and kill it; guards also stop mice and winter sunscald.", do: ["Put spiral guards on in fall, before damage starts.", "Or paint the lower trunk with diluted white latex paint against sunscald."], src: ["usask-apples"] },
+				{ pest: "Spotted wing drosophila", what: "Found in all of Ontario's fruit-growing regions; lays eggs in healthy, ripening berries and cherries.", do: ["Pick often and get rid of fruit you won't use.", "Check a handful of ripe fruit in salt water: larvae inside float out."], src: ["omafra-swd", "omafra-swd-monitor", "omafra-swd-baggie"] },
+				{ pest: "Apple maggot", what: "Flies move into apple trees from early July through harvest.", do: ["Get rid of culled and fallen fruit (destroy or bury it).", "Hang red sphere traps by mid to late June."], src: ["omafra-applemaggot"] }
+			],
+			companions: [
+				{ pair: "Basil and French marigold with tomatoes", effect: "Fewer thrips on the tomatoes.", evidence: "Research-backed", src: ["umn-companion"] }
+			],
+			medicine: []
+		},
+		quebecsouth: {
+			name: "Southern Quebec",
+			country: "CA",
+			zones: "Canadian 4b to 5b",
+			where: "Quebec at Canadian zone 4b and up: Montréal, Laval, Longueuil, Gatineau, Québec City, Lévis, Trois-Rivières, Sherbrooke, Saint-Hyacinthe, Granby, Drummondville, Rimouski, Rivière-du-Loup",
+			summary: "Quebec's urban farming guide: the warmer south is better for pears and European cherries, and the higher the zone, the wider the choice. McIntosh is Quebec's most-grown apple (more than a third of the crop), then Spartan, Cortland and Empire. Quebec's crop-protection law asks owners to control harmful organisms on their trees and not spread them to commercial crops.",
+			src: ["qc-fruittrees", "qc-apples"],
+			places: [
+				{ place: "Montréal, Laval, Longueuil, Saint-Jean-sur-Richelieu, Saint-Hyacinthe, Granby", zone: "5b" },
+				{ place: "Québec City, Lévis, Trois-Rivières, Sherbrooke, Gatineau, Drummondville, Saint-Jérôme, Joliette", zone: "5a" },
+				{ place: "Rimouski, Rivière-du-Loup, Victoriaville, Thetford Mines, Shawinigan, La Malbaie", zone: "4b" }
+			],
+			placesSrc: ["nrcan-municipality"],
+			timing: "Espace pour la vie's calendar for the Montréal area: onions, leeks, parsley and potatoes go out in early May; peas, spinach, carrots, beets and turnips are sown outdoors in mid-May; broccoli and cabbage (started indoors mid-April) go out in May; beans are sown from late May to late June; tomatoes (started late March to mid-April), peppers and eggplant go out in early June. Shift the dates later in colder zones. Quebec's guide: start tomatoes, peppers, ground cherries and eggplant indoors; sow root crops, peas, corn and lettuce straight into the garden; buy cold-tolerant transplants (lettuce, cabbage, kale) first and heat-lovers (tomatoes, peppers, squash) on a second trip.",
+			timingSrc: ["epv-semis", "qc-veg"],
+			tiers: {
+				trees: {
+					rec: ["mcintosh-qcs", "spartan-qcs", "sourcherry-qcs"],
+					note: "Most fruit trees need plenty of sun and well-drained soil; partial shade means smaller crops and more disease. Stake a new tree for two years (dwarfs for good). Guard the trunk base from rodents as high as the winter snow. Expect first fruit in 3 to 5 years; pick off earlier fruit so the tree builds roots.",
+					noteSrc: ["qc-fruittrees"],
+					options: [
+						{ id: "mcintosh-qcs", name: "McIntosh apple", group: "Apples", kind: "apple", needs: "apple", detail: "Quebec's most-grown apple: more than a third of the province's crop.", pollination: "Needs a different apple variety nearby; or buy a tree grafted with two compatible varieties.", src: ["qc-apples", "qc-fruittrees"] },
+						{ id: "spartan-qcs", name: "Spartan apple", group: "Apples", kind: "apple", needs: "apple", detail: "Quebec's second most-grown apple.", pollination: "Needs a different apple variety nearby; or buy a tree grafted with two compatible varieties.", src: ["qc-apples", "qc-fruittrees"] },
+						{ id: "cortland-qcs", name: "Cortland apple", group: "Apples", kind: "apple", needs: "apple", detail: "Third among Quebec's apples.", pollination: "Needs a different apple variety nearby; or buy a tree grafted with two compatible varieties.", src: ["qc-apples", "qc-fruittrees"] },
+						{ id: "empire-qcs", name: "Empire apple", group: "Apples", kind: "apple", needs: "apple", detail: "Fourth among Quebec's apples.", pollination: "Needs a different apple variety nearby; or buy a tree grafted with two compatible varieties.", src: ["qc-apples", "qc-fruittrees"] },
+						{ id: "primevere-qcs", name: "Primevère apple", group: "Apples", kind: "apple", needs: "apple", detail: "Scab resistant; bred at Agriculture and Agri-Food Canada in Saint-Jean, Quebec (1997).", pollination: "Needs a different apple variety nearby; or buy a tree grafted with two compatible varieties.", src: ["omafra-disease-apples", "qc-fruittrees"] },
+						{ id: "pear-qcs", name: "Pear", group: "Pears", kind: "pear", needs: "pear", detail: "Quebec's guide puts pears in the warmer southern zones.", pollination: "Many need a different tree of the same species nearby; some cultivars are self-fertile.", src: ["qc-fruittrees"] },
+						{ id: "sourcherry-qcs", name: "Dwarf sour cherry (Carmine Jewel, Juliet or Crimson Passion)", group: "Cherries", detail: "U of S shrub cherries about 1.75 to 2 m (6 to 7 ft) tall, ripening in August. Grow them as shrubs: tree forms are less cold hardy. Space 1.5 to 2 m (5 to 7 ft).", pollination: "Self-compatible: one plant sets fruit.", src: ["usask-sourcherry"] },
+						{ id: "pincherry-qcs", name: "Pin cherry", latin: "Prunus pensylvanica", group: "Cherries", detail: "Native, 7.5 to 12 m (25 to 40 ft); blooms May to June for bees; a host plant.", helps: ["pol", "lh"], src: ["p2-stlawrence"] }
+					]
+				},
+				mid: {
+					rec: ["haskap-qcs", "haskap2-qcs", "raspberry-qcs"],
+					note: "Short on space? Quebec's guide suggests self-fertile, dwarf or shrub fruit such as kiwi, blueberry, raspberry or elderberry.",
+					noteSrc: ["qc-fruittrees"],
+					options: [
+						{ id: "haskap-qcs", name: "Haskap (two of Tundra, Borealis, Indigo Gem, Aurora or Honeybee)", group: "Shrubs", kind: "haskap", needs: "haskap", detail: "Rated for Canadian zones 1 to 4, no winter protection needed. The first shrub to bloom and the first fruit to ripen (late June to early July). 1.2 to 2 m (4 to 6.5 ft) tall; space at least 1 m (3 ft). Net before the berries colour: birds strip them.", pollination: "Needs a different, compatible haskap blooming at the same time; both bear fruit.", src: ["usask-haskap"] },
+						{ id: "haskap2-qcs", name: "Second haskap (a compatible partner variety)", group: "Shrubs", kind: "haskap", needs: "haskap", detail: "Pick a variety listed as compatible with your first one; some nurseries sell matched pairs in one pot.", pollination: "Needs a different, compatible haskap blooming at the same time; both bear fruit.", src: ["usask-haskap"] },
+						{ id: "raspberry-qcs", name: "Raspberries", group: "Canes", detail: "Easy to grow, even in a pot on the balcony.", src: ["qc-veg", "qc-fruittrees"] },
+						{ id: "blueberry-qcs", name: "Blueberry", group: "Shrubs", detail: "A shrub fruit for small spaces.", src: ["qc-fruittrees"] },
+						{ id: "elder-qcs", name: "Elderberry", group: "Shrubs", detail: "A shrub fruit for small spaces.", src: ["qc-fruittrees"] },
+						{ id: "kiwif-qcs", name: "Hardy kiwi (female)", group: "Vines", kind: "kiwi-f", needs: "kiwi-m", detail: "A climbing fruit for small spaces. Grape-sized fruit that tastes like kiwi; the vine reaches about 5 m (16 ft).", pollination: "Needs a male plant to fruit.", src: ["qc-fruittrees", "mun-fruit"] },
+						{ id: "kiwim-qcs", name: "Hardy kiwi (male)", group: "Vines", kind: "kiwi-m", needs: "kiwi-f", detail: "Pollinator only: no fruit.", pollination: "Plant with a female kiwi.", src: ["mun-fruit"] },
+						{ id: "chokeberry-qcs", name: "Black chokeberry", latin: "Aronia melanocarpa", group: "Shrubs", detail: "Native, about 2 m (6.5 ft); blooms May to June for bees, beetles and flies; a host plant.", helps: ["pol", "lh"], src: ["p2-stlawrence"] }
+					]
+				},
+				ground: {
+					rec: ["strawberry-qcs", "mint-qcs", "nasturtium-qcs"],
+					options: [
+						{ id: "strawberry-qcs", name: "Strawberries", detail: "Easy to grow, even in pots on the balcony. Quebec's guide pairs them with basil and tomatoes.", src: ["qc-veg"] },
+						{ id: "mint-qcs", name: "Mint (in a pot)", detail: "Easy in a pot; Quebec's guide grows it that way.", src: ["qc-veg"] },
+						{ id: "sage-qcs", name: "Sage", detail: "Deters slugs.", src: ["qc-veg"] },
+						{ id: "nasturtium-qcs", name: "Nasturtium", detail: "Draws aphids and keeps stink bugs off zucchini and pumpkins; its flowers also draw pest predators.", src: ["qc-veg"] },
+						{ id: "marigold-qcs", name: "Marigold", detail: "Helps control nematodes, aphids and flea beetles.", src: ["qc-veg"] },
+						{ id: "dwarfbramble-qcs", name: "Dwarf red blackberry", latin: "Rubus pubescens", detail: "Native, 10 to 40 cm (4 to 16\"); blooms May to July for butterflies and bees.", helps: ["pol"], src: ["p2-stlawrence"] }
+					]
+				},
+				flowers: {
+					rec: ["bergamot-qcs", "neaster-qcs", "alexanders-qcs"],
+					note: "Not for eating. From Pollinator Partnership Canada's St. Lawrence Lowlands guide (Québec City, Montréal, Trois-Rivières, Saint-Hyacinthe, Gatineau).",
+					noteSrc: ["p2-stlawrence"],
+					options: [
+						{ id: "njtea-qcs", name: "New Jersey tea", latin: "Ceanothus americanus", group: "Shrubs", detail: "June to August; bees, flies, beetles and butterflies; a host plant.", helps: ["pol", "lh"], src: ["p2-stlawrence"] },
+						{ id: "bergamot-qcs", name: "Wild bergamot", latin: "Monarda fistulosa", group: "Flowers", detail: "July to September; butterflies, hummingbirds, bees and wasps; a host plant.", helps: ["pol", "lh"], src: ["p2-stlawrence"] },
+						{ id: "neaster-qcs", name: "New England aster", latin: "Symphyotrichum novae-angliae", group: "Flowers", detail: "September to October; bees, butterflies and flies.", helps: ["pol"], src: ["p2-stlawrence"] },
+						{ id: "alexanders-qcs", name: "Golden Alexanders", latin: "Zizia aurea", group: "Flowers", detail: "May to July; flies and bees; a host plant.", helps: ["pol", "lh"], src: ["p2-stlawrence"] },
+						{ id: "blazingstar-qcs", name: "Blazing star", latin: "Liatris spicata", group: "Flowers", detail: "June to July; bees, butterflies and hummingbirds; a host plant.", helps: ["pol", "lh"], src: ["p2-stlawrence"] },
+						{ id: "joepye-qcs", name: "Joe-pye weed", latin: "Eupatorium maculatum", group: "Flowers", detail: "July to September; butterflies and bees.", helps: ["pol"], src: ["p2-stlawrence"] },
+						{ id: "sneezeweed-qcs", name: "Sneezeweed", latin: "Helenium autumnale", group: "Flowers", detail: "July to September; bees, wasps, flies and butterflies; a host plant.", helps: ["pol", "lh"], src: ["p2-stlawrence"] },
+						{ id: "goldenrod-qcs", name: "Canada goldenrod", latin: "Solidago canadensis", group: "Flowers", detail: "July to October; butterflies and bees.", helps: ["pol"], src: ["p2-stlawrence"] },
+						{ id: "swampmilkweed-qcs", name: "Swamp milkweed", latin: "Asclepias incarnata", group: "Flowers", detail: "June to October; flies, butterflies and hummingbirds; a host plant.", helps: ["pol", "lh"], src: ["p2-stlawrence"], caution: "The whole plant is poisonous to people and pets, with severe nervous-system effects, and NC State lists milkweed as toxic to poultry. Keep it away from small children and out of the flock's run.", cautionSrc: ["ucanr-8560", "ncsu-poultry-toxic"] },
+						{ id: "butterflyweed-qcs", name: "Butterfly weed", latin: "Asclepias tuberosa", group: "Flowers", detail: "May to August; bees, butterflies and flies; a host plant.", helps: ["pol", "lh"], src: ["p2-stlawrence"], caution: "The whole plant is poisonous to people and pets, with severe nervous-system effects, and NC State lists milkweed as toxic to poultry. Keep it away from small children and out of the flock's run.", cautionSrc: ["ucanr-8560", "ncsu-poultry-toxic"] }
+					]
+				}
+			},
+			beds: {
+				a: {
+					label: "Bed A: cool season",
+					rec: "spring-qcs",
+					recipes: [
+						{
+							id: "spring-qcs",
+							name: "Peas, greens, roots and brassicas",
+							when: "Montréal area: onions out in early May; peas, spinach, carrots and beets sown outdoors in mid-May; lettuce sown outdoors from early May; cabbage (started indoors mid-April) out in May; radishes May to June. Later in colder zones.",
+							plants: [
+								{ plant: "Peas", count: "1 row", note: "North edge, on a trellis." },
+								{ plant: "Spinach", count: "1 row" },
+								{ plant: "Lettuce", count: "1 row" },
+								{ plant: "Radishes", count: "1 row" },
+								{ plant: "Beets or carrots", count: "1 row" },
+								{ plant: "Cabbage", count: 2 }
+							],
+							src: ["epv-semis"]
+						}
+					]
+				},
+				b: {
+					label: "Bed B: warm season",
+					rec: "summer-qcs",
+					recipes: [
+						{
+							id: "summer-qcs",
+							name: "Tomatoes, peppers, beans and cucumbers",
+							when: "Montréal area: tomatoes (started late March to mid-April) and peppers (started late March) out in early June; beans sown late May to late June; cucumbers sown outdoors in late May.",
+							plants: [
+								{ plant: "Tomato", count: 2, note: "North edge." },
+								{ plant: "Pepper", count: 2 },
+								{ plant: "Bush beans", count: "1 row" },
+								{ plant: "Cucumber", count: 1 },
+								{ plant: "Basil", count: 3, note: "Between the tomatoes (thrips)." }
+							],
+							src: ["epv-semis", "umn-companion"]
+						}
+					]
+				}
+			},
+			pests: [
+				{ pest: "Fire blight and apple scab", what: "The two diseases Quebec's guide names for city fruit trees. Fire blight can mean taking the tree out if the trunk is infected.", do: ["Cut fire-blighted branches 30 to 45 cm (12 to 18\") below the symptoms.", "Sterilize tools after pruning and burn the cut branches.", "For apples, a scab-resistant variety such as Primevère avoids most of the scab trouble."], src: ["qc-fruittrees", "omafra-disease-apples"] },
+				{ pest: "Apple maggot and apple borer", what: "The two insects Quebec's guide names for city apple trees.", do: ["Count them with bait traps.", "Weed and mow, shred fallen leaves, mulch the base of the tree and prune every year."], src: ["qc-fruittrees"] },
+				{ pest: "Rodents on young trunks", what: "Mice and voles gnaw young trunks under the snow.", do: ["Put a guard around the trunk base for the first years, as high as the winter snow gets."], src: ["qc-fruittrees"] },
+				{ pest: "Squirrels, skunks and woodchucks", what: "Raid vegetable beds.", do: ["Animal-repellent plants or herbs, or a motion-activated light."], src: ["qc-veg"] },
+				{ pest: "Birds on haskaps and saskatoons", what: "Birds strongly favour haskaps and can strip a bush, unripe berries included.", do: ["Net before the berries colour, with mesh no bigger than 1.25 cm (1/2\").", "Prop the net on poles and weigh the bottom edge down so birds can't get under."], src: ["usask-haskap", "usask-saskatoon"] }
+			],
+			companions: [
+				{ pair: "Nasturtiums near zucchini and pumpkins", effect: "They draw aphids and keep stink bugs off the squash.", evidence: "Extension advice", src: ["qc-veg"] },
+				{ pair: "Marigolds through the beds", effect: "Help control nematodes, aphids and flea beetles.", evidence: "Extension advice", src: ["qc-veg"] },
+				{ pair: "Sage at the bed edge", effect: "Deters slugs.", evidence: "Extension advice", src: ["qc-veg"] },
+				{ pair: "Squash, corn and beans; or basil, strawberries and tomatoes", effect: "Quebec's guide pairs these.", evidence: "Extension advice", src: ["qc-veg"] },
+				{ pair: "Basil and French marigold with tomatoes", effect: "Fewer thrips on the tomatoes.", evidence: "Research-backed", src: ["umn-companion"] }
+			],
+			medicine: []
+		},
+		quebecnorth: {
+			name: "Northern Quebec",
+			country: "CA",
+			zones: "Canadian 2a to 4a",
+			where: "Quebec from Canadian zone 2a to 4a: Saguenay, Alma, Roberval, Sept-Îles, Baie-Comeau, Rouyn-Noranda, Val-d'Or, Amos, Chibougamau, La Tuque, Mont-Tremblant, Mont-Laurier, Matane, Amqui, Saint-Georges",
+			summary: "Quebec's urban farming guide puts the hardier species here: northern towns suit apples and plums better than pears and European cherries. Shrub fruit bred for cold carries the load: haskap is rated for Canadian zones 1 to 4, and the U of S dwarf sour cherries are grown as shrubs because tree forms are less hardy.",
+			src: ["qc-fruittrees", "usask-haskap", "usask-sourcherry"],
+			places: [
+				{ place: "Saint-Georges, Matane, Mont-Tremblant, Mont-Laurier, Sainte-Agathe-des-Monts", zone: "4a" },
+				{ place: "Saguenay, Sept-Îles, Baie-Comeau, La Tuque, Amqui", zone: "3b" },
+				{ place: "Alma, Roberval, Saint-Félicien, Rouyn-Noranda", zone: "3a" },
+				{ place: "Val-d'Or, La Sarre, Normandin", zone: "2b" },
+				{ place: "Chibougamau, Amos", zone: "2a" }
+			],
+			placesSrc: ["nrcan-municipality"],
+			timing: "Espace pour la vie's sowing calendar is for the Montréal area (peas, spinach and carrots outdoors mid-May; tomatoes out early June) and says to shift later in colder zones. Count indoor starts from your last frost: onions and celery 12 weeks before it, peppers 10, tomatoes 8, cabbage, broccoli and cauliflower 6, squash and melons 4. Quebec's guide: sow root crops, peas and lettuce straight into the garden; buy cold-tolerant transplants (lettuce, cabbage, kale) first and heat-lovers (tomatoes, peppers, squash) on a second trip.",
+			timingSrc: ["epv-semis", "usask-timeline", "qc-veg"],
+			tiers: {
+				trees: {
+					rec: ["prairiesensation-qcn", "norkent-qcn", "sourcherry-qcn"],
+					note: "Northern towns suit the hardier species. Guard the trunk base from rodents as high as the winter snow; stake a new tree for two years (dwarfs for good).",
+					noteSrc: ["qc-fruittrees"],
+					options: [
+						{ id: "prairiesensation-qcn", name: "Prairie Sensation apple", group: "Apples", kind: "apple", needs: "apple", detail: "Bred for cold by the U of S; mid season, about 7.5 cm, sweet.", pollination: "Apples need pollen from a different apple or crabapple (not the double-flowering kinds); bloom times overlap.", src: ["usask-apples"] },
+						{ id: "norkent-qcn", name: "Norkent apple", group: "Apples", kind: "apple", needs: "apple", detail: "Mid season; juicy, sweet and aromatic. Don't pick early.", pollination: "Apples need pollen from a different apple or crabapple (not the double-flowering kinds); bloom times overlap.", src: ["usask-apples"] },
+						{ id: "norland-qcn", name: "Norland apple", group: "Apples", kind: "apple", needs: "apple", detail: "Early; slightly tart; falls when ripe. Short falls can be too short for October apples, so early ones are safer.", pollination: "Apples need pollen from a different apple or crabapple (not the double-flowering kinds); bloom times overlap.", src: ["usask-apples"] },
+						{ id: "rescue-qcn", name: "Rescue crabapple", group: "Apples", kind: "apple", detail: "Early; tart but sweet and crisp. Pollinates apples.", src: ["usask-apples"] },
+						{ id: "dolgo-qcn", name: "Dolgo crabapple", group: "Apples", kind: "apple", detail: "Tiny fruit, excellent for jelly. Pollinates apples.", src: ["usask-apples"] },
+						{ id: "sourcherry-qcn", name: "Dwarf sour cherry (Carmine Jewel, Juliet or Crimson Passion)", group: "Cherries", detail: "U of S shrub cherries about 1.75 to 2 m (6 to 7 ft) tall, ripening in August. Grow them as shrubs: tree forms are less cold hardy. Space 1.5 to 2 m (5 to 7 ft).", pollination: "Self-compatible: one plant sets fruit.", src: ["usask-sourcherry"] },
+						{ id: "pincherry-qcn", name: "Pin cherry", latin: "Prunus pensylvanica", group: "Cherries", detail: "Native, 7.5 to 12 m (25 to 40 ft); blooms May to June for bees; a host plant.", helps: ["pol", "lh"], src: ["p2-centrallaurentians"] }
+					]
+				},
+				mid: {
+					rec: ["haskap-qcn", "haskap2-qcn", "saskatoon-qcn"],
+					options: [
+						{ id: "haskap-qcn", name: "Haskap (two of Tundra, Borealis, Indigo Gem, Aurora or Honeybee)", group: "Shrubs", kind: "haskap", needs: "haskap", detail: "Rated for Canadian zones 1 to 4, no winter protection needed. The first shrub to bloom and the first fruit to ripen (late June to early July). 1.2 to 2 m (4 to 6.5 ft) tall; space at least 1 m (3 ft). Net before the berries colour: birds strip them.", pollination: "Needs a different, compatible haskap blooming at the same time; both bear fruit.", src: ["usask-haskap"] },
+						{ id: "haskap2-qcn", name: "Second haskap (a compatible partner variety)", group: "Shrubs", kind: "haskap", needs: "haskap", detail: "Pick a variety listed as compatible with your first one; some nurseries sell matched pairs in one pot.", pollination: "Needs a different, compatible haskap blooming at the same time; both bear fruit.", src: ["usask-haskap"] },
+						{ id: "saskatoon-qcn", name: "Saskatoon (Thiessen, Honeywood, Smoky or Northline)", group: "Shrubs", detail: "Ripens mid to late July; bears from 3 to 5 years. Space 1 to 1.5 m (3 to 5 ft). Keep it at least 2 km from native junipers (juniper rust).", pollination: "Self-fruitful; bees give more fruit.", src: ["usask-saskatoon"] },
+						{ id: "cutiepie-qcn", name: "Cutie Pie dwarf sour cherry", group: "Shrubs", detail: "About 1.2 m (4 ft), very compact and extremely hardy; suckers a lot, so good as a hedge.", pollination: "Self-compatible.", src: ["usask-sourcherry"] },
+						{ id: "chokeberry-qcn", name: "Black chokeberry", latin: "Aronia melanocarpa", group: "Shrubs", detail: "Native, about 2 m (6.5 ft); blooms May to June for bees, beetles and flies; a host plant.", helps: ["pol", "lh"], src: ["p2-centrallaurentians"] },
+						{ id: "redcurrant-qcn", name: "Red currant", latin: "Ribes triste", group: "Shrubs", detail: "Native, 1 to 3 m (3 to 10 ft); blooms March to June for flies, beetles and bees.", helps: ["pol"], src: ["p2-centrallaurentians"] }
+					]
+				},
+				ground: {
+					rec: ["strawberry-qcn", "strawberrydn-qcn", "dwarfbramble-qcn"],
+					options: [
+						{ id: "strawberry-qcn", name: "June-bearing strawberries (Annapolis, Cavendish, Kent or Bounty)", detail: "Fruit late June to early July for about 3 weeks. Plants 45 cm (18\") apart; a thick, loose layer of straw over the patch in late fall.", src: ["usask-strawberry"] },
+						{ id: "strawberrydn-qcn", name: "Day-neutral strawberries (Tristar, Seascape or Fern)", detail: "Two crops: late June to early July, then August to freeze-up. Straw over them for winter.", src: ["usask-strawberry"] },
+						{ id: "dwarfbramble-qcn", name: "Dwarf red blackberry", latin: "Rubus pubescens", detail: "Native, 10 to 40 cm (4 to 16\"); blooms May to July for butterflies and bees.", helps: ["pol"], src: ["p2-centrallaurentians"] },
+						{ id: "bunchberry-qcn", name: "Bunchberry", latin: "Cornus canadensis", detail: "Native, 5 to 20 cm (2 to 8\"); blooms May to September for bees, flies, beetles and butterflies; a host plant.", helps: ["pol", "lh"], src: ["p2-centrallaurentians"] }
+					]
+				},
+				flowers: {
+					rec: ["fireweed-qcn", "pearly-qcn", "purplestem-qcn"],
+					note: "Not for eating. From Pollinator Partnership Canada's Central Laurentians guide (Chicoutimi, Jonquière, Sept-Îles, Baie-Comeau). Abitibi and the Laurentides north of Montréal aren't in that ecoregion.",
+					noteSrc: ["p2-centrallaurentians"],
+					options: [
+						{ id: "bushhoney-qcn", name: "Northern bush honeysuckle", latin: "Diervilla lonicera", group: "Shrubs", detail: "June to July; bees and moths; a host plant.", helps: ["pol", "lh"], src: ["p2-centrallaurentians"] },
+						{ id: "fireweed-qcn", name: "Fireweed", latin: "Chamerion angustifolium", group: "Flowers", detail: "July to September; hummingbirds, butterflies and bees; a host plant.", helps: ["pol", "lh"], src: ["p2-centrallaurentians"] },
+						{ id: "pearly-qcn", name: "Pearly everlasting", latin: "Anaphalis margaritacea", group: "Flowers", detail: "July to September; butterflies and bees; a host plant.", helps: ["pol", "lh"], src: ["p2-centrallaurentians"] },
+						{ id: "purplestem-qcn", name: "Purplestem aster", latin: "Symphyotrichum puniceum", group: "Flowers", detail: "August to September; butterflies and bees; a host plant.", helps: ["pol", "lh"], src: ["p2-centrallaurentians"] },
+						{ id: "goldenrod-qcn", name: "Canada goldenrod", latin: "Solidago canadensis", group: "Flowers", detail: "July to October; butterflies and bees.", helps: ["pol"], src: ["p2-centrallaurentians"] },
+						{ id: "harebell-qcn", name: "Bluebell bellflower", latin: "Campanula rotundifolia", group: "Flowers", detail: "June to September; hummingbirds.", helps: ["pol"], src: ["p2-centrallaurentians"] },
+						{ id: "blueeyed-qcn", name: "Blue-eyed grass", latin: "Sisyrinchium montanum", group: "Flowers", detail: "May to July; bees.", helps: ["pol"], src: ["p2-centrallaurentians"] }
+					]
+				}
+			},
+			beds: {
+				a: {
+					label: "Bed A: cool season",
+					rec: "spring-qcn",
+					recipes: [
+						{
+							id: "spring-qcn",
+							name: "Peas, greens and roots",
+							when: "Sown straight into the garden (Quebec's guide); later than Montréal's mid-May. Cabbage goes out as a transplant started 6 weeks before the last frost.",
+							plants: [
+								{ plant: "Peas", count: "1 row", note: "North edge, on a trellis." },
+								{ plant: "Lettuce", count: "1 row" },
+								{ plant: "Spinach", count: "1 row" },
+								{ plant: "Radishes", count: "1 row" },
+								{ plant: "Beets or carrots", count: "1 row" },
+								{ plant: "Cabbage", count: 2 }
+							],
+							src: ["qc-veg", "epv-semis", "usask-timeline"]
+						}
+					]
+				},
+				b: {
+					label: "Bed B: warm season",
+					rec: "summer-qcn",
+					recipes: [
+						{
+							id: "summer-qcn",
+							name: "Tomatoes, peppers and zucchini",
+							when: "Transplants out once frost danger is over: tomatoes started 8 weeks before the last frost, peppers 10, zucchini 4.",
+							plants: [
+								{ plant: "Tomato", count: 2, note: "North edge." },
+								{ plant: "Pepper", count: 2 },
+								{ plant: "Zucchini", count: 1 },
+								{ plant: "Basil", count: 3, note: "Between the tomatoes (thrips)." }
+							],
+							src: ["usask-timeline", "umn-companion"]
+						}
+					]
+				}
+			},
+			pests: [
+				{ pest: "Birds on haskaps and saskatoons", what: "Birds strongly favour haskaps and can strip a bush, unripe berries included.", do: ["Net before the berries colour, with mesh no bigger than 1.25 cm (1/2\").", "Prop the net on poles and weigh the bottom edge down so birds can't get under."], src: ["usask-haskap", "usask-saskatoon"] },
+				{ pest: "Rabbits, mice and sunscald", what: "Rabbit damage can girdle a young tree's trunk and kill it; guards also stop mice and winter sunscald.", do: ["Put spiral guards on in fall, before damage starts.", "Or paint the lower trunk with diluted white latex paint against sunscald."], src: ["usask-apples"] },
+				{ pest: "Rodents under the snow", what: "Mice and voles gnaw young trunks under the snow.", do: ["Keep a trunk guard on for the first years, as high as the winter snow gets."], src: ["qc-fruittrees"] },
+				{ pest: "Saskatoon pests and juniper rust", what: "Saskatoon bud moth, saskatoon sawfly and woolly elm aphid; diseases include entomosporium leaf spot, fire blight and saskatoon-juniper rust. Deer and rabbits eat the bark.", do: ["Plant at least 2 km from native junipers.", "Use netting and wildlife fencing."], src: ["usask-saskatoon"] }
+			],
+			companions: [
+				{ pair: "Nasturtiums near zucchini and pumpkins", effect: "They draw aphids and keep stink bugs off the squash.", evidence: "Extension advice", src: ["qc-veg"] },
+				{ pair: "Marigolds through the beds", effect: "Help control nematodes, aphids and flea beetles.", evidence: "Extension advice", src: ["qc-veg"] },
+				{ pair: "Sage at the bed edge", effect: "Deters slugs.", evidence: "Extension advice", src: ["qc-veg"] },
+				{ pair: "Squash, corn and beans; or basil, strawberries and tomatoes", effect: "Quebec's guide pairs these.", evidence: "Extension advice", src: ["qc-veg"] },
+				{ pair: "Basil and French marigold with tomatoes", effect: "Fewer thrips on the tomatoes.", evidence: "Research-backed", src: ["umn-companion"] }
+			],
+			medicine: []
+		},
+		maritimes: {
+			name: "The Maritimes",
+			country: "CA",
+			zones: "Canadian 3b to 7a",
+			where: "Nova Scotia, New Brunswick and Prince Edward Island: Halifax, Truro, Kentville, Sydney, Yarmouth, Moncton, Fredericton, Saint John, Miramichi, Bathurst, Edmundston, Charlottetown, Summerside",
+			summary: "Nova Scotia's tree fruit is mostly apples, with small amounts of peach, pear, plum and sweet cherry; growers there fight fire blight, apple scab and apple maggot. Agriculture Canada's Kentville station bred scab-resistant apples for the region (Nova Easygro, Novamac, Novaspy). Haskap has caught on in Nova Scotia over the last ten years, and native berries (lowbush blueberry, cranberry, wild strawberry, raspberry) grow wild here.",
+			src: ["perennia-treefruit", "omafra-disease-apples", "perennia-haskap", "p2-pei"],
+			places: [
+				{ place: "Yarmouth", zone: "7a" },
+				{ place: "Halifax, Lunenburg, Liverpool", zone: "6b" },
+				{ place: "Kentville, Digby, Sydney, Antigonish, New Glasgow, St. Stephen, Saint Andrews, Montague", zone: "6a" },
+				{ place: "Truro, Amherst, Charlottetown, Saint John, Sussex, Sackville", zone: "5b" },
+				{ place: "Moncton, Dieppe, Fredericton, Miramichi, Caraquet", zone: "5a" },
+				{ place: "Bathurst, Woodstock, Dalhousie", zone: "4b" },
+				{ place: "Edmundston, Grand Falls, Campbellton", zone: "4a" },
+				{ place: "Saint-Quentin", zone: "3b" }
+			],
+			placesSrc: ["nrcan-municipality"],
+			timing: "New Brunswick's crop-insurance list gives the earliest field dates. Region A (Moncton, Fredericton, Sussex, St. Andrews and St. Stephen parishes): carrots, beets and early potatoes from April 15, onions April 25, peas May 1, broccoli and cabbage May 15, cucumbers May 25, beans May 30, squash June 1, tomato transplants June 5. Region B (the rest of the province): beets, peas and onions May 1, early potatoes April 30, carrots May 20, cucumbers and squash June 1, tomatoes June 10. It's the only official Maritime list Haven Food has; Nova Scotia and PEI gardeners can match it by zone.",
+			timingSrc: ["nb-vegdates"],
+			tiers: {
+				trees: {
+					rec: ["novaeasygro-mar", "novamac-mar", "sourcherry-mar"],
+					options: [
+						{ id: "novaeasygro-mar", name: "Nova Easygro apple", group: "Apples", kind: "apple", needs: "apple", detail: "Scab resistant; bred at Kentville, NS (1971). Medium, red over green-yellow; firm, crisp flesh.", pollination: "Apples need a second, cross-compatible variety blooming at the same time; crabapples can pollinate apples.", src: ["omafra-disease-apples", "omafra-homefruit"] },
+						{ id: "novamac-mar", name: "Novamac apple", group: "Apples", kind: "apple", needs: "apple", detail: "Scab resistant; bred at Kentville, NS (1978).", pollination: "Apples need a second, cross-compatible variety blooming at the same time; crabapples can pollinate apples.", src: ["omafra-disease-apples", "omafra-homefruit"] },
+						{ id: "novaspy-mar", name: "Novaspy apple", group: "Apples", kind: "apple", needs: "apple", detail: "Scab resistant; bred at Kentville, NS (1986).", pollination: "Apples need a second, cross-compatible variety blooming at the same time; crabapples can pollinate apples.", src: ["omafra-disease-apples", "omafra-homefruit"] },
+						{ id: "sourcherry-mar", name: "Dwarf sour cherry (Carmine Jewel, Juliet or Crimson Passion)", group: "Cherries", detail: "U of S shrub cherries about 1.75 to 2 m (6 to 7 ft) tall, ripening in August. Grow them as shrubs: tree forms are less cold hardy. Space 1.5 to 2 m (5 to 7 ft).", pollination: "Self-compatible: one plant sets fruit.", src: ["usask-sourcherry"] },
+						{ id: "serviceberry-mar", name: "Inland serviceberry", latin: "Amelanchier interior", group: "Native trees", detail: "Native, up to 9 m (30 ft); blooms May to June for bees and flies.", helps: ["pol"], src: ["p2-pei"] },
+						{ id: "pincherry-mar", name: "Pin cherry", latin: "Prunus pensylvanica", group: "Native trees", detail: "Native; blooms March to June for bees.", helps: ["pol"], src: ["p2-pei"] }
+					]
+				},
+				mid: {
+					rec: ["haskap-mar", "haskap2-mar", "raspberry-mar"],
+					options: [
+						{ id: "haskap-mar", name: "Haskap (two of Tundra, Borealis, Indigo Gem, Aurora or Honeybee)", group: "Shrubs", kind: "haskap", needs: "haskap", detail: "Rated for Canadian zones 1 to 4, no winter protection needed. The first shrub to bloom and the first fruit to ripen (late June to early July). 1.2 to 2 m (4 to 6.5 ft) tall; space at least 1 m (3 ft). Net before the berries colour: birds strip them.", pollination: "Needs a different, compatible haskap blooming at the same time; both bear fruit.", src: ["usask-haskap", "perennia-haskap"] },
+						{ id: "haskap2-mar", name: "Second haskap (a compatible partner variety)", group: "Shrubs", kind: "haskap", needs: "haskap", detail: "Pick a variety listed as compatible with your first one; some nurseries sell matched pairs in one pot.", pollination: "Needs a different, compatible haskap blooming at the same time; both bear fruit.", src: ["usask-haskap"] },
+						{ id: "raspberry-mar", name: "Wild red raspberry", latin: "Rubus idaeus", group: "Canes", detail: "Native, up to 2 m (6.5 ft); blooms June to July for bees and butterflies.", helps: ["pol"], src: ["p2-pei"] },
+						{ id: "gooseberry-mar", name: "Smooth gooseberry", latin: "Ribes hirtellum", group: "Shrubs", detail: "Native, up to 1 m (3 ft); blooms May to June for bees.", helps: ["pol"], src: ["p2-pei"] },
+						{ id: "redcurrant-mar", name: "Swamp red currant", latin: "Ribes triste", group: "Shrubs", detail: "Native, up to 1 m (3 ft); blooms May to June for bees.", helps: ["pol"], src: ["p2-pei"] },
+						{ id: "blackberry-mar", name: "Smooth blackberry", latin: "Rubus canadensis", group: "Canes", detail: "Native, up to 2 m (6.5 ft); blooms June to July for bees.", helps: ["pol"], src: ["p2-pei"] },
+						{ id: "wildraisin-mar", name: "Northern wild raisin", latin: "Viburnum nudum", group: "Shrubs", detail: "Native, up to 5 m (16 ft); blooms in June for bees and butterflies.", helps: ["pol"], src: ["p2-pei"] }
+					]
+				},
+				ground: {
+					rec: ["blueberry-mar", "wildstraw-mar", "cranberry-mar"],
+					options: [
+						{ id: "blueberry-mar", name: "Lowbush blueberry", latin: "Vaccinium angustifolium", detail: "Native, 20 to 60 cm (8 to 24\"); blooms May to June for bees and butterflies.", helps: ["pol"], src: ["p2-pei"] },
+						{ id: "wildstraw-mar", name: "Wild strawberry", latin: "Fragaria virginiana", detail: "Native; blooms May to July for bees and butterflies.", helps: ["pol"], src: ["p2-pei"] },
+						{ id: "cranberry-mar", name: "Large cranberry", latin: "Vaccinium macrocarpon", detail: "Native; blooms May to July for bees and butterflies.", helps: ["pol"], src: ["p2-pei"] },
+						{ id: "strawberry-mar", name: "June-bearing strawberries (Annapolis, Cavendish, Kent or Bounty)", detail: "Fruit late June to early July for about 3 weeks. Plants 45 cm (18\") apart; straw over the patch in late fall.", src: ["usask-strawberry"] },
+						{ id: "wildmint-mar", name: "Wild mint", latin: "Mentha arvensis", detail: "Native; blooms July to September for bees, butterflies and flies. Mints spread, so give it its own corner.", helps: ["pol"], src: ["p2-pei", "nmsu-h221"] }
+					]
+				},
+				flowers: {
+					rec: ["fireweed-mar", "nyaster-mar", "joepye-mar"],
+					note: "Not for eating. From Pollinator Partnership Canada's Prince Edward Island guide; it doesn't say which plants host caterpillars. Nova Scotia has its own guides that Haven Food doesn't carry yet.",
+					noteSrc: ["p2-pei"],
+					options: [
+						{ id: "fireweed-mar", name: "Fireweed", latin: "Chamerion angustifolium", group: "Flowers", detail: "July to September; hummingbirds, butterflies and bees.", helps: ["pol"], src: ["p2-pei"] },
+						{ id: "nyaster-mar", name: "New York aster", latin: "Symphyotrichum novi-belgii", group: "Flowers", detail: "June to September; bees, butterflies and flies.", helps: ["pol"], src: ["p2-pei"] },
+						{ id: "joepye-mar", name: "Joe-pye-weed", latin: "Eupatorium maculatum", group: "Flowers", detail: "July to September; bees and butterflies.", helps: ["pol"], src: ["p2-pei"] },
+						{ id: "goldenrod-mar", name: "Canada goldenrod", latin: "Solidago canadensis", group: "Flowers", detail: "August to November; bees and butterflies.", helps: ["pol"], src: ["p2-pei"] },
+						{ id: "pearly-mar", name: "Pearly everlasting", latin: "Anaphalis margaritacea", group: "Flowers", detail: "July to September; butterflies and moths.", helps: ["pol"], src: ["p2-pei"] },
+						{ id: "yarrow-mar", name: "Western yarrow", latin: "Achillea millefolium var. occidentalis", group: "Flowers", detail: "June to August; bees, butterflies and flies.", helps: ["pol"], src: ["p2-pei"] },
+						{ id: "coneflower-mar", name: "Green-headed coneflower", latin: "Rudbeckia laciniata", group: "Flowers", detail: "July to September; bees and butterflies.", helps: ["pol"], src: ["p2-pei"] },
+						{ id: "swampmilkweed-mar", name: "Swamp milkweed", latin: "Asclepias incarnata", group: "Flowers", detail: "June to August; bees and butterflies.", helps: ["pol"], src: ["p2-pei"], caution: "The whole plant is poisonous to people and pets, with severe nervous-system effects, and NC State lists milkweed as toxic to poultry. Keep it away from small children and out of the flock's run.", cautionSrc: ["ucanr-8560", "ncsu-poultry-toxic"] }
+					]
+				}
+			},
+			beds: {
+				a: {
+					label: "Bed A: cool season",
+					rec: "spring-mar",
+					recipes: [
+						{
+							id: "spring-mar",
+							name: "Peas, roots, onions and brassicas",
+							when: "NB Region A: carrots and beets from April 15, onions April 25, peas May 1, cabbage and broccoli May 15. Region B: beets, peas and onions May 1, carrots May 20, brassicas May 15.",
+							plants: [
+								{ plant: "Peas", count: "1 row", note: "North edge, on a trellis." },
+								{ plant: "Carrots", count: "1 row" },
+								{ plant: "Beets", count: "1 row" },
+								{ plant: "Onion sets", count: "1 row" },
+								{ plant: "Cabbage", count: 2 },
+								{ plant: "Broccoli", count: 2 }
+							],
+							src: ["nb-vegdates"]
+						}
+					]
+				},
+				b: {
+					label: "Bed B: warm season",
+					rec: "summer-mar",
+					recipes: [
+						{
+							id: "summer-mar",
+							name: "Potatoes, beans, cucumbers and tomatoes",
+							when: "NB Region A: early potatoes from April 15, cucumbers May 25, beans May 30, tomato transplants June 5. Region B: potatoes April 30, cucumbers June 1, beans May 30, tomatoes June 10.",
+							plants: [
+								{ plant: "Early potatoes", count: "1 row" },
+								{ plant: "Bush beans", count: "1 row" },
+								{ plant: "Cucumber", count: 1 },
+								{ plant: "Tomato", count: 2, note: "North edge." },
+								{ plant: "Basil", count: 3, note: "Between the tomatoes (thrips)." }
+							],
+							src: ["nb-vegdates", "umn-companion"]
+						}
+					]
+				}
+			},
+			pests: [
+				{ pest: "Fire blight, apple scab and apple maggot", what: "The three that hold Nova Scotia's apple growers back.", do: ["Plant a scab-resistant Kentville apple (Nova Easygro, Novamac or Novaspy).", "Get rid of fallen and culled apples (destroy or bury them) and hang red sphere traps before the maggot flies arrive in early summer."], src: ["perennia-treefruit", "omafra-disease-apples", "omafra-applemaggot"] },
+				{ pest: "Birds on haskaps and saskatoons", what: "Birds strongly favour haskaps and can strip a bush, unripe berries included.", do: ["Net before the berries colour, with mesh no bigger than 1.25 cm (1/2\").", "Prop the net on poles and weigh the bottom edge down so birds can't get under."], src: ["usask-haskap", "usask-saskatoon"] },
+				{ pest: "Rabbits, mice and sunscald", what: "Rabbit damage can girdle a young tree's trunk and kill it; guards also stop mice and winter sunscald.", do: ["Put spiral guards on in fall, before damage starts.", "Or paint the lower trunk with diluted white latex paint against sunscald."], src: ["usask-apples"] }
+			],
+			companions: [
+				{ pair: "Basil and French marigold with tomatoes", effect: "Fewer thrips on the tomatoes.", evidence: "Research-backed", src: ["umn-companion"] }
+			],
+			medicine: []
+		},
+		newfoundland: {
+			name: "Newfoundland",
+			country: "CA",
+			zones: "Canadian 3b to 6a",
+			where: "The island of Newfoundland: St. John's, Mount Pearl, Conception Bay South, Torbay, Bay Roberts, Placentia, Marystown, Gander, Grand Falls-Windsor, Corner Brook, Deer Lake, Stephenville, Channel-Port aux Basques, St. Anthony (Labrador goes with the North)",
+			summary: "Memorial University's Botanical Garden leads here. Scab is a serious local disease, so grow scab-resistant apples, which ripen around October locally. Pick late strawberries to dodge late spring frost. In rural areas hares and moose browse bark: plastic tree guards help, and tying fruit shrubs with soft twine in late fall stops heavy snow splaying them.",
+			src: ["mun-fruit", "mun-fruitlist"],
+			places: [
+				{ place: "St. John's, Channel-Port aux Basques", zone: "6a" },
+				{ place: "Mount Pearl, Torbay, Conception Bay South, Bay Roberts, Placentia, Marystown", zone: "5b" },
+				{ place: "Gander, Corner Brook, Stephenville", zone: "5a" },
+				{ place: "Deer Lake, Bishop's Falls", zone: "4b" },
+				{ place: "Grand Falls-Windsor, Springdale", zone: "4a" },
+				{ place: "St. Anthony", zone: "3b" }
+			],
+			placesSrc: ["nrcan-municipality"],
+			timing: "There's no official planting calendar for the island; the province's farm guide says when local crops are usually ready: peas from July; lettuce, spinach, kale, broccoli, cauliflower and baby carrots from mid-July; cabbage, cucumbers, zucchini and potatoes from late July; beans and onions mid-August; tomatoes, squash and corn early September. Warm-season transplants (tomato, pepper, eggplant, squash and cucumber) can be hurt by long spells above freezing but below 10 °C (50 °F), and shouldn't be hardened off below 13 °C (55 °F). Cabbage-family crops can bolt or button after long spells below 10 °C.",
+			timingSrc: ["nl-seasonality", "bc-vegplanting"],
+			bedBuild: "Lazy beds suit Newfoundland: raised beds with ditches between, for places short on warmth, deep soil and drainage. They're drier than flat ground, warm faster in the morning, hold heat longer and drain cold night air into the ditches, which double as paths so the soil isn't packed down.",
+			bedBuildSrc: ["mun-raisedbed"],
+			tiers: {
+				trees: {
+					rec: ["prima-nl", "novamac-nl", "sourcherry-nl"],
+					note: "Full sun and a well-drained site. Space standard trees 8 m (26 ft), semi-dwarf (M26) 6 m (20 ft), dwarf 3 m (10 ft).",
+					noteSrc: ["mun-fruit"],
+					options: [
+						{ id: "prima-nl", name: "Prima apple", group: "Apples", kind: "apple", needs: "apple", detail: "Scab resistant; early (ripens around October here).", pollination: "Not self-pollinating: plant two varieties. A crabapple can pollinate an apple.", src: ["mun-fruit"] },
+						{ id: "novamac-nl", name: "Novamac apple", group: "Apples", kind: "apple", needs: "apple", detail: "Scab resistant; early (ripens around October here).", pollination: "Not self-pollinating: plant two varieties. A crabapple can pollinate an apple.", src: ["mun-fruit"] },
+						{ id: "redfree-nl", name: "Redfree apple", group: "Apples", kind: "apple", needs: "apple", detail: "Scab resistant; early (ripens around October here).", pollination: "Not self-pollinating: plant two varieties. A crabapple can pollinate an apple.", src: ["mun-fruit"] },
+						{ id: "liberty-nl", name: "Liberty or Freedom apple", group: "Apples", kind: "apple", needs: "apple", detail: "Scab resistant; early (ripens around October here).", pollination: "Not self-pollinating: plant two varieties. A crabapple can pollinate an apple.", src: ["mun-fruit"] },
+						{ id: "dolgo-nl", name: "Dolgo crabapple", group: "Apples", kind: "apple", detail: "Tart, tasty fruit (most other crabapples are ornamental). Pollinates apples.", src: ["mun-fruit"] },
+						{ id: "pear-nl", name: "Pear (Earlibrite, Clapp's Favorite or Bartlett)", group: "Pears", kind: "pear", needs: "pear", detail: "The early pears on MUN's list.", pollination: "Not self-pollinating: plant two selections.", src: ["mun-fruit"] },
+						{ id: "plum-nl", name: "European plum (Voyageur or Iroquois)", group: "Plums", detail: "Early, larger fruit. Plums here are prone to black knot.", pollination: "Self-pollinating. European plums won't pollinate Japanese ones.", src: ["mun-fruit"] },
+						{ id: "sourcherry-nl", name: "Sour cherry (North Star or Meteor)", group: "Cherries", detail: "Semi-dwarf. Black knot is more common on sour cherries than sweet.", pollination: "Self-pollinating.", src: ["mun-fruit"] },
+						{ id: "sweetcherry-nl", name: "Sweet cherry (Stella, Tehranivee or Vandalay)", group: "Cherries", detail: "Prone to canker.", pollination: "Self-pollinating sweet cherries; a sour cherry won't pollinate a sweet one.", src: ["mun-fruit"] },
+						{ id: "peach-nl", name: "Reliance peach", group: "Peaches", detail: "The best peach for Newfoundland. Blooms early, so late frost can catch it.", pollination: "Self-pollinating.", src: ["mun-fruit"] }
+					]
+				},
+				mid: {
+					rec: ["blueberry-nl", "redcurrant-nl", "raspberry-nl"],
+					options: [
+						{ id: "blueberry-nl", name: "Highbush blueberry (Bluecrop, Blueray, Northland, Northblue, Northcountry or Patriot)", group: "Shrubs", detail: "Acid, well-drained, organic-rich soil; lime doesn't help. Space 1 m (3 ft). No flowers the first two years. Keep 6 to 10 stems; remove canes over 5 years old.", pollination: "Self-pollinating, but two cultivars nearby seem to give more fruit.", src: ["mun-fruit"] },
+						{ id: "redcurrant-nl", name: "Red currant (Red Lake, Stanza or Cascade)", group: "Shrubs", detail: "Likes cool, moist soil that isn't soggy. Space 1 to 1.2 m (3 to 4 ft). Fruits best on 2- and 3-year-old stems; keep no more than 12.", pollination: "Self-pollinating: one plant fruits.", src: ["mun-fruit"] },
+						{ id: "blackcurrant-nl", name: "Black currant (Ben Alder, Ben Sarek or Titania)", group: "Shrubs", detail: "Same care as red currants. Avoid Consort, which is prone to disease.", pollination: "Self-pollinating.", src: ["mun-fruit"] },
+						{ id: "gooseberry-nl", name: "Gooseberry (Pixwell, Clark, Fredonia, Hinnimaki or Invicta)", group: "Shrubs", detail: "Spiny. Same care as currants.", pollination: "Self-pollinating.", src: ["mun-fruit"] },
+						{ id: "raspberry-nl", name: "Red raspberry (Boyne, Festival or Nova)", group: "Canes", detail: "Suckers, so new canes pop up some distance away. Canes fruit in their second year, then die: cut them out. Space 60 cm (2 ft) in the row; no fruit the first year.", src: ["mun-fruit"] },
+						{ id: "saskatoon-nl", name: "Saskatoon (Smoky, Pembina, Northline, Thiessen or Honeywood)", group: "Shrubs", detail: "4 to 6 m (13 to 20 ft); space 2 m (6.5 ft). Local chuckleypears are less productive than true saskatoons.", pollination: "One shrub fruits; two or more give more.", src: ["mun-fruit"] },
+						{ id: "elder-nl", name: "Elderberry (Johns, York, Adams or Victoria)", group: "Shrubs", detail: "Well suited to the local climate; 3 to 4 m (10 to 13 ft), space 2 m (6.5 ft). Cut out stems older than 5 years. Elderberry borer can be a problem.", pollination: "Plant two cultivars for the best fruit set.", src: ["mun-fruit"] },
+						{ id: "kiwif-nl", name: "Hardy kiwi (Ananasnaja, Geneva or Meader), female", group: "Vines", kind: "kiwi-f", needs: "kiwi-m", detail: "Twining vine up to 5 m (16 ft); needs a long season and a warm site. Grape-sized fruit that tastes like kiwi.", pollination: "Needs a male plant to fruit.", src: ["mun-fruit"] },
+						{ id: "kiwim-nl", name: "Hardy kiwi (male)", group: "Vines", kind: "kiwi-m", needs: "kiwi-f", detail: "Pollinator only: no fruit.", pollination: "Plant with a female kiwi.", src: ["mun-fruit"] }
+					]
+				},
+				ground: {
+					rec: ["strawberry-nl", "strawberryeb-nl", "asparagus-nl"],
+					options: [
+						{ id: "strawberry-nl", name: "June-bearing strawberries (Sparkle, Bounty, Kent or Micmac)", detail: "Late varieties dodge late spring frost; they fruit in July here. Crown midpoint level with the soil, at least 30 cm (12\") apart; no flowers the first year; replace after 3 to 4 years.", src: ["mun-fruit"] },
+						{ id: "strawberryeb-nl", name: "Everbearing strawberries", detail: "MUN rates June-bearers best here, but everbearers work too.", src: ["mun-fruit"] },
+						{ id: "asparagus-nl", name: "Asparagus", detail: "A perennial bed; local asparagus is ready in early June.", src: ["nl-seasonality"] }
+					]
+				},
+				flowers: { rec: [], note: "Not for eating. Pollinator Partnership Canada has no guide for the island yet, so nothing is sourced here.", options: [] }
+			},
+			beds: {
+				a: {
+					label: "Bed A: cool season",
+					rec: "spring-nl",
+					recipes: [
+						{
+							id: "spring-nl",
+							name: "Peas, greens and brassicas",
+							when: "Ready from July (peas) and mid-July (lettuce, spinach, broccoli, baby carrots), cabbage from late July.",
+							plants: [
+								{ plant: "Peas", count: "1 row", note: "North edge, on a trellis." },
+								{ plant: "Lettuce", count: "1 row" },
+								{ plant: "Spinach", count: "1 row" },
+								{ plant: "Carrots", count: "1 row" },
+								{ plant: "Broccoli", count: 2 },
+								{ plant: "Cabbage", count: 2 }
+							],
+							src: ["nl-seasonality"]
+						}
+					]
+				},
+				b: {
+					label: "Bed B: main season",
+					rec: "summer-nl",
+					recipes: [
+						{
+							id: "summer-nl",
+							name: "Potatoes, beans, zucchini and onions",
+							when: "Potatoes and zucchini ready from late July, beans and onions mid-August. Keep the zucchini out until nights stay above about 10 °C (50 °F).",
+							plants: [
+								{ plant: "Potatoes", count: "1 row" },
+								{ plant: "Bush beans", count: "1 row" },
+								{ plant: "Onions", count: "1 row" },
+								{ plant: "Zucchini", count: 1 }
+							],
+							src: ["nl-seasonality", "bc-vegplanting"]
+						}
+					]
+				}
+			},
+			pests: [
+				{ pest: "Apple scab", what: "A serious local disease.", do: ["Plant scab-resistant apples: Redfree, Prima, Novamac, Liberty or Freedom."], src: ["mun-fruit"] },
+				{ pest: "Caterpillars on apples", what: "Often attack apples as the leaves unfurl.", do: ["Dormant oil with lime sulphur works if applied in April or early May before the leaf buds swell: a calm, dry day above freezing, and not if overnight frost is forecast. Follow the product label."], src: ["mun-fruit"] },
+				{ pest: "Black knot", what: "European and Japanese plums are both prone to it; it's more common on sour cherries than sweet.", do: ["Shiro is the Japanese plum most resistant to it."], src: ["mun-fruit"] },
+				{ pest: "Hares, moose and heavy snow", what: "In rural areas hares and moose browse fruit-tree bark; heavy snow splays fruit shrubs.", do: ["Plastic tree guards.", "Tie shrubs together with soft twine in late fall."], src: ["mun-fruit"] }
+			],
+			companions: [],
+			medicine: []
+		},
+		prairies: {
+			name: "The Prairies",
+			country: "CA",
+			zones: "Canadian 2a to 4b",
+			where: "Manitoba, Saskatchewan and Alberta south of Canadian zone 2: Winnipeg, Brandon, Regina, Saskatoon, Prince Albert, Calgary, Edmonton, Red Deer, Lethbridge, Medicine Hat",
+			summary: "Fruit bred for the prairies carries the load here: the U of S apples, dwarf sour cherries, haskaps and saskatoons. Watch ripening dates: some years the fall isn't long enough to harvest an apple that ripens in October.",
+			src: ["usask-apples", "usask-sourcherry", "usask-haskap"],
+			places: [
+				{ place: "Lethbridge, Medicine Hat", zone: "4b" },
+				{ place: "Calgary, Edmonton, Taber", zone: "4a" },
+				{ place: "Winnipeg, Red Deer, Estevan, Weyburn, Moose Jaw", zone: "3b" },
+				{ place: "Regina, Saskatoon, Brandon, Dauphin, Grande Prairie", zone: "3a" },
+				{ place: "Prince Albert, Creighton", zone: "2b" }
+			],
+			placesSrc: ["nrcan-municipality"],
+			timing: "Count from your last average frost. Start indoors: onions and celery 12 weeks before it, peppers 10, tomatoes 8, cabbage, broccoli and cauliflower 6, squash and melons 4 (they dislike transplanting, so use soil blocks or grow extras). Harden transplants off from early May and set them out once frost danger is over. Sow cool-season crops directly once the soil reaches 5 °C (41 °F), warming it early with row cover; resow lettuce, kale and spinach in June and radish and beets in July. Watch August frost warnings and pick green tomatoes when frost threatens.",
+			timingSrc: ["usask-timeline"],
+			tiers: {
+				trees: {
+					rec: ["prairiesensation-pr", "norkent-pr", "sourcherry-pr"],
+					note: "Full sun, in well-drained loam or sandy loam. Rootstock sets the height: Ottawa 3 gives a tree about 3 to 3.6 m (10 to 12 ft), Siberian crabapple 6 to 9 m (20 to 30 ft). Keep grass and weeds back 1 m (3 ft) from a new tree and don't fertilize it; later, compost is usually enough, and granular fertilizer goes on once, in early spring (late-summer nitrogen makes growth that won't harden off). Expect fruit in 4 to 5 years.",
+					noteSrc: ["usask-apples"],
+					options: [
+						{ id: "prairiesensation-pr", name: "Prairie Sensation apple", group: "Apples", kind: "apple", needs: "apple", detail: "U of S; mid season, about 7.5 cm, sweet with great flavour; needs very little thinning.", pollination: "Apples need pollen from a different apple or crabapple (not the double-flowering kinds); bloom times overlap. In town, neighbours' trees usually cover it; in the country, plant two.", src: ["usask-apples"] },
+						{ id: "norkent-pr", name: "Norkent apple", group: "Apples", kind: "apple", needs: "apple", detail: "Mid season; juicy, sweet and aromatic. Don't pick early: it needs time to develop full flavour.", pollination: "Apples need pollen from a different apple or crabapple (not the double-flowering kinds); bloom times overlap.", src: ["usask-apples"] },
+						{ id: "september-pr", name: "September Ruby apple", group: "Apples", kind: "apple", needs: "apple", detail: "Mid season; a bit tart, a great eating apple; stores up to 16 weeks.", pollination: "Apples need pollen from a different apple or crabapple (not the double-flowering kinds); bloom times overlap.", src: ["usask-apples"] },
+						{ id: "norland-pr", name: "Norland apple", group: "Apples", kind: "apple", needs: "apple", detail: "Early; slightly tart; falls when ripe.", pollination: "Apples need pollen from a different apple or crabapple (not the double-flowering kinds); bloom times overlap.", src: ["usask-apples"] },
+						{ id: "autumndelight-pr", name: "Autumn Delight apple", group: "Apples", kind: "apple", needs: "apple", detail: "U of S; late, very juicy and sweet; can be picked after frost, which makes it sweeter.", pollination: "Apples need pollen from a different apple or crabapple (not the double-flowering kinds); bloom times overlap.", src: ["usask-apples"] },
+						{ id: "treasurred-pr", name: "TreasurRed apple", group: "Apples", kind: "apple", needs: "apple", detail: "U of S; late, similar to McIntosh; a columnar tree for small yards.", pollination: "Apples need pollen from a different apple or crabapple (not the double-flowering kinds); bloom times overlap.", src: ["usask-apples"] },
+						{ id: "rescue-pr", name: "Rescue crabapple", group: "Apples", kind: "apple", detail: "Early, about 3.5 cm; tart but sweet and crisp. Pollinates apples.", src: ["usask-apples"] },
+						{ id: "dolgo-pr", name: "Dolgo crabapple", group: "Apples", kind: "apple", detail: "Tiny fruit, excellent for jelly. Pollinates apples.", src: ["usask-apples"] },
+						{ id: "sourcherry-pr", name: "Dwarf sour cherry (Carmine Jewel, Juliet or Crimson Passion)", group: "Cherries", detail: "U of S shrub cherries about 1.75 to 2 m (6 to 7 ft) tall, ripening in August. Grow them as shrubs: tree forms are less cold hardy. Space 1.5 to 2 m (5 to 7 ft).", pollination: "Self-compatible: one plant sets fruit.", src: ["usask-sourcherry"] },
+						{ id: "evans-pr", name: "Evans cherry", group: "Cherries", detail: "University of Alberta tree-form cherry, 3.7 to 4.3 m (12 to 14 ft), bright red fruit in August; suckers when roots are disturbed.", pollination: "Self-fruitful.", src: ["usask-sourcherry"] }
+					]
+				},
+				mid: {
+					rec: ["haskap-pr", "haskap2-pr", "saskatoon-pr"],
+					options: [
+						{ id: "haskap-pr", name: "Haskap (Tundra, Borealis, Indigo Gem, Aurora or Honeybee)", group: "Shrubs", kind: "haskap", needs: "haskap", detail: "Rated for Canadian zones 1 to 4. The first shrub to bloom (early May) and the first fruit (late June to early July); 1.2 to 2 m (4 to 6.5 ft) tall; space at least 1 m (3 ft). A grown shrub yields 3 to 4.5 kg (7 to 10 lb) a year.", pollination: "Needs a different, compatible haskap blooming at the same time; both bear fruit.", src: ["usask-haskap"] },
+						{ id: "haskap2-pr", name: "Second haskap (a compatible partner variety)", group: "Shrubs", kind: "haskap", needs: "haskap", detail: "Pick a variety listed as compatible with your first; some nurseries sell matched pairs in one pot.", pollination: "Needs a different, compatible haskap blooming at the same time.", src: ["usask-haskap"] },
+						{ id: "saskatoon-pr", name: "Saskatoon (Thiessen, Honeywood, Smoky or Northline)", group: "Shrubs", detail: "Ripens mid to late July; bears from 3 to 5 years, best at 6 to 8. Space 1 to 1.5 m (3 to 5 ft); fills in to a hedge in five years. Keep it at least 2 km from native junipers (juniper rust).", pollination: "Self-fruitful; bees give more fruit.", src: ["usask-saskatoon"] },
+						{ id: "saskatoon-small-pr", name: "Compact saskatoon (Pembina or Regent)", group: "Shrubs", detail: "Very little suckering; suits small urban gardens.", pollination: "Self-fruitful.", src: ["usask-saskatoon"] },
+						{ id: "cutiepie-pr", name: "Cutie Pie dwarf sour cherry", group: "Shrubs", detail: "About 1.2 m (4 ft), very compact and extremely hardy; suckers a lot, good for a hedge.", pollination: "Self-compatible.", src: ["usask-sourcherry"] }
+					]
+				},
+				ground: {
+					rec: ["strawberry-pr", "strawberry-dn-pr", "strawberry-eb-pr"],
+					options: [
+						{ id: "strawberry-pr", name: "June-bearing strawberries (Annapolis, Cavendish, Kent or Bounty)", detail: "Fruit late June to early July for about 3 weeks. Plants 45 cm (18\") apart; straw mulch 10 cm (4\") around them, and a thick, loose layer of straw over the patch in late fall.", src: ["usask-strawberry"] },
+						{ id: "strawberry-dn-pr", name: "Day-neutral strawberries (Tristar, Seascape or Fern)", detail: "Two crops: late June to early July, then August to freeze-up. Straw over them for winter.", src: ["usask-strawberry"] },
+						{ id: "strawberry-eb-pr", name: "Ever-bearing strawberries (Ogallala or Fort Laramie)", detail: "Fruit from late June or early July until fall; smaller berries. Good in containers.", src: ["usask-strawberry"] }
+					]
+				},
+				flowers: {
+					rec: ["hyssop-pr", "bergamot-pr", "neaster-pr"],
+					note: "Not for eating. From Pollinator Partnership Canada's Aspen Parkland guide (Red Deer, Edmonton, parts of Calgary, Lloydminster, North Battleford, Humboldt, Yorkton, Brandon). Winnipeg and the southern grasslands (Regina, Lethbridge, Medicine Hat) have their own guides.",
+					noteSrc: ["p2-aspen"],
+					options: [
+						{ id: "hyssop-pr", name: "Lavender hyssop", latin: "Agastache foeniculum", group: "Flowers", detail: "July to August; bees, butterflies and hummingbirds.", helps: ["pol"], src: ["p2-aspen"] },
+						{ id: "bergamot-pr", name: "Wild bergamot", latin: "Monarda fistulosa", group: "Flowers", detail: "May to August; bees, butterflies and hummingbirds.", helps: ["pol"], src: ["p2-aspen"] },
+						{ id: "neaster-pr", name: "New England aster", latin: "Symphyotrichum novae-angliae", group: "Flowers", detail: "August to October; bees and butterflies; a host plant.", helps: ["pol", "lh"], src: ["p2-aspen"] },
+						{ id: "blackeyed-pr", name: "Black-eyed Susan", latin: "Rudbeckia hirta", group: "Flowers", detail: "June to September; bees and butterflies; a host plant.", helps: ["pol", "lh"], src: ["p2-aspen"] },
+						{ id: "alexanders-pr", name: "Golden Alexander", latin: "Zizia aurea", group: "Flowers", detail: "April to June; butterflies and bees; a host plant.", helps: ["pol", "lh"], src: ["p2-aspen"] },
+						{ id: "prairieclover-pr", name: "Purple prairie clover", latin: "Dalea purpurea", group: "Flowers", detail: "June to September; butterflies.", helps: ["pol"], src: ["p2-aspen"] },
+						{ id: "blanket-pr", name: "Blanket flower", latin: "Gaillardia aristata", group: "Flowers", detail: "July to August; butterflies.", helps: ["pol"], src: ["p2-aspen"] },
+						{ id: "coneflower-pr", name: "Narrow-leaved purple coneflower", latin: "Echinacea angustifolia", group: "Flowers", detail: "June to July; butterflies.", helps: ["pol"], src: ["p2-aspen"] },
+						{ id: "showymilkweed-pr", name: "Showy milkweed", latin: "Asclepias speciosa", group: "Flowers", detail: "June to August; bees and butterflies; a host plant.", helps: ["pol", "lh"], src: ["p2-aspen"], caution: "The whole plant is poisonous to people and pets, with severe nervous-system effects, and NC State lists milkweed as toxic to poultry. Keep it away from small children and out of the flock's run.", cautionSrc: ["ucanr-8560", "ncsu-poultry-toxic"] }
+					]
+				}
+			},
+			beds: {
+				a: {
+					label: "Bed A: cool season",
+					rec: "spring-pr",
+					recipes: [
+						{ id: "spring-pr", name: "Peas, greens and roots", when: "Sow directly once the soil reaches 5 °C (41 °F); warm it first with row cover. Cabbage goes out as a transplant started 6 weeks before the last frost. Resow greens in June, radish and beets in July.", plants: [
+							{ plant: "Peas", count: "1 row", note: "North edge, on a trellis." },
+							{ plant: "Lettuce", count: "1 row" },
+							{ plant: "Spinach", count: "1 row" },
+							{ plant: "Radishes", count: "1 row" },
+							{ plant: "Beets or carrots", count: "1 row" },
+							{ plant: "Cabbage", count: 2 }
+						], src: ["usask-timeline"] }
+					]
+				},
+				b: {
+					label: "Bed B: warm season",
+					rec: "summer-pr",
+					recipes: [
+						{ id: "summer-pr", name: "Tomatoes, peppers and zucchini", when: "Transplants out once frost danger is over: tomatoes started 8 weeks before the last frost, peppers 10, zucchini 4.", plants: [
+							{ plant: "Tomato", count: 2, note: "North edge." },
+							{ plant: "Pepper", count: 2 },
+							{ plant: "Zucchini", count: 1 },
+							{ plant: "Basil", count: 3, note: "Between the tomatoes (thrips)." }
+						], src: ["usask-timeline", "umn-companion"] }
+					]
+				}
+			},
+			pests: [
+				{ pest: "Birds", what: "Birds strongly favour haskaps and can strip a bush, unripe berries included; they go after saskatoons too.", do: ["Net before the berries colour, with mesh no bigger than 1.25 cm (1/2\").", "Prop the net on poles and weigh the bottom edge down."], src: ["usask-haskap", "usask-saskatoon"] },
+				{ pest: "Rabbits, mice and sunscald", what: "Rabbit damage can girdle a young tree's trunk and kill it; guards also stop mice and winter sunscald.", do: ["Put spiral guards on in fall, before damage starts; take sunscald guards off in spring.", "Or paint the lower trunk with diluted white latex paint against sunscald."], src: ["usask-apples"] },
+				{ pest: "Saskatoon pests and juniper rust", what: "Saskatoon bud moth, saskatoon sawfly and woolly elm aphid; diseases include entomosporium leaf spot, fire blight and saskatoon-juniper rust. Deer and rabbits eat the bark.", do: ["Plant at least 2 km from native junipers.", "Use netting and wildlife fencing."], src: ["usask-saskatoon"] }
+			],
+			companions: [
+				{ pair: "Basil and French marigold with tomatoes", effect: "Fewer thrips on the tomatoes.", evidence: "Research-backed", src: ["umn-companion"] }
+			],
+			medicine: []
+		},
+		bccoast: {
+			name: "BC coast",
+			country: "CA",
+			zones: "Canadian 7a to 9a",
+			where: "Coastal British Columbia: Vancouver, Burnaby, Surrey, Richmond, Delta, Langley, Abbotsford, Chilliwack, Mission, Squamish, Whistler, Victoria, Saanich, Nanaimo, Courtenay, Campbell River, Powell River, Prince Rupert, Kitimat, Terrace",
+			summary: "BC's berry guide does the heavy lifting: every raspberry it recommends is for well-drained soil only, and Heritage, a fall raspberry, is recommended for mild coastal areas. Puget Reliance, Totem and Shuksan strawberries are recommended in all areas, and Seascape does best on Vancouver Island. The Lower Mainland's native fruit includes Pacific crabapple, salmonberry, red huckleberry and highbush blueberry.",
+			src: ["bc-raspberry", "bc-strawberry", "p2-lowermainland"],
+			places: [
+				{ place: "Vancouver, Richmond, Delta, Victoria, Saanich, Oak Bay, Nanaimo", zone: "9a" },
+				{ place: "Burnaby, Surrey, Coquitlam, New Westminster, Langley, Abbotsford, Chilliwack, Mission, Maple Ridge, White Rock, West Vancouver, Sooke", zone: "8b" },
+				{ place: "Campbell River, Courtenay, Port Alberni, Powell River, Prince Rupert", zone: "8a" },
+				{ place: "North Vancouver, Kitimat", zone: "7b" },
+				{ place: "Whistler, Terrace", zone: "7a" }
+			],
+			placesSrc: ["nrcan-municipality"],
+			timing: "Plant strawberries early in spring once the soil can be worked, usually mid-April to mid-May, and not into wet soil. Warm-season transplants (tomato, pepper, eggplant, squash and cucumber) can be hurt by long spells above freezing but below 10 °C (50 °F), and shouldn't be hardened off below 13 °C (55 °F). Cabbage-family crops can bolt or button after long spells below 10 °C.",
+			timingSrc: ["bc-strawberry", "bc-vegplanting"],
+			tiers: {
+				trees: {
+					rec: ["spartan-bcc", "golden-bcc", "lapins-bcc"],
+					options: [
+						{ id: "spartan-bcc", name: "Spartan apple", group: "Apples", kind: "apple", needs: "apple", detail: "BC grows it to very high quality, and it stores a long time.", pollination: "Needs a pollinizer: a different apple blooming at the same time. Triploid apples have sterile pollen and can't pollinate others.", src: ["bctfpg-apple", "bctfpg-pollination"] },
+						{ id: "golden-bcc", name: "Golden Delicious apple", group: "Apples", kind: "apple", needs: "apple", detail: "A common pollinizer for other apples.", pollination: "Needs a pollinizer: a different apple blooming at the same time. Triploid apples have sterile pollen and can't pollinate others.", src: ["bctfpg-apple", "bctfpg-pollination"] },
+						{ id: "mcintosh-bcc", name: "McIntosh apple", group: "Apples", kind: "apple", needs: "apple", detail: "On BC's variety list.", pollination: "Needs a pollinizer: a different apple blooming at the same time. Triploid apples have sterile pollen and can't pollinate others.", src: ["bctfpg-apple", "bctfpg-pollination"] },
+						{ id: "lapins-bcc", name: "Lapins or Sweetheart sweet cherry", group: "Cherries", detail: "Self-fertile sweet cherries on BC's list.", pollination: "Self-fertile, but bees still matter.", src: ["bctfpg-cherry", "bctfpg-pollination"] },
+						{ id: "pacificcrab-bcc", name: "Pacific crabapple", latin: "Malus fusca", group: "Native trees", kind: "apple", detail: "Native, 6 to 10 m (20 to 33 ft); blooms April to June for bees, flies and moths; a host plant.", helps: ["pol", "lh"], src: ["p2-lowermainland"] },
+						{ id: "bittercherry-bcc", name: "Bitter cherry", latin: "Prunus emarginata", group: "Native trees", detail: "Native, 1 to 15 m (3 to 50 ft); blooms April to June for bees; a host plant. Not for eating: grown for pollinators.", helps: ["pol", "lh"], src: ["p2-lowermainland"] }
+					]
+				},
+				mid: {
+					rec: ["raspsummer-bcc", "raspfall-bcc", "blueberry-bcc"],
+					options: [
+						{ id: "raspsummer-bcc", name: "Summer raspberry (Cascade Delight, Rudi or Saanich)", group: "Canes", detail: "Every raspberry BC recommends is for well-drained soil only. Cascade Delight: good winter hardiness and good field resistance to root rot. Rudi: good hardiness, aphid resistant. Saanich: spineless canes, good hardiness.", src: ["bc-raspberry"] },
+						{ id: "raspfall-bcc", name: "Fall raspberry (Heritage or Autumn Britten)", group: "Canes", detail: "Every raspberry BC recommends is for well-drained soil only. Heritage is recommended for mild coastal areas; it's late and may need a tunnel. Autumn Britten is aphid resistant.", src: ["bc-raspberry"] },
+						{ id: "blueberry-bcc", name: "Highbush blueberry", latin: "Vaccinium corymbosum", group: "Shrubs", detail: "2 to 3 m (6.5 to 10 ft); blooms May to June for bees.", helps: ["pol"], src: ["p2-lowermainland"] },
+						{ id: "salmonberry-bcc", name: "Salmonberry", latin: "Rubus spectabilis", group: "Canes", detail: "Native, 1 to 3 m (3 to 10 ft); blooms March to June for bees and butterflies.", helps: ["pol"], src: ["p2-lowermainland"] },
+						{ id: "huckleberry-bcc", name: "Red huckleberry", latin: "Vaccinium parvifolium", group: "Shrubs", detail: "Native, up to 6 m (20 ft); blooms April to June for bees and butterflies.", helps: ["pol"], src: ["p2-lowermainland"] },
+						{ id: "redcurrant-bcc", name: "Redflower currant", latin: "Ribes sanguineum", group: "Shrubs", detail: "Native, 1 to 3 m (3 to 10 ft); blooms April to June for bees, hummingbirds and butterflies; a host plant.", helps: ["pol", "lh"], src: ["p2-lowermainland"] },
+						{ id: "saskatoon-bcc", name: "Saskatoon serviceberry", latin: "Amelanchier alnifolia", group: "Shrubs", detail: "Native, 1 to 5 m (3 to 16 ft); blooms April to July for bees and flies; a host plant.", helps: ["pol", "lh"], src: ["p2-lowermainland"] }
+					]
+				},
+				ground: {
+					rec: ["strawberry-bcc", "strawberrydn-bcc", "wildstraw-bcc"],
+					options: [
+						{ id: "strawberry-bcc", name: "June-bearing strawberries (Puget Reliance, Totem or Shuksan)", detail: "Recommended in all areas. Shuksan is winter hardy and resists red stele; Puget Reliance is highly susceptible to leaf spot. About 30 cm (12\") between plants.", src: ["bc-strawberry"] },
+						{ id: "strawberrydn-bcc", name: "Day-neutral strawberries (Seascape or Albion)", detail: "Seascape does best on Vancouver Island and can be a little seedy in the Fraser Valley; Albion gives high yields of firm fruit.", src: ["bc-strawberry"] },
+						{ id: "wildstraw-bcc", name: "Virginia strawberry", latin: "Fragaria virginiana", detail: "Native; blooms May to August for bees, flies and butterflies; a host plant.", helps: ["pol", "lh"], src: ["p2-lowermainland"] }
+					]
+				},
+				flowers: {
+					rec: ["yarrow-bcc", "bergamot-bcc", "goldenrod-bcc"],
+					note: "Not for eating. From Pollinator Partnership's Lower Mainland guide (Greater Vancouver, Abbotsford, Chilliwack, Powell River). Vancouver Island and the Gulf Islands have their own guides.",
+					noteSrc: ["p2-lowermainland"],
+					options: [
+						{ id: "oceanspray-bcc", name: "Oceanspray", latin: "Holodiscus discolor", group: "Shrubs", detail: "June to August; bees, butterflies and flies; a host plant.", helps: ["pol", "lh"], src: ["p2-lowermainland"] },
+						{ id: "yarrow-bcc", name: "Western yarrow", latin: "Achillea millefolium var. occidentalis", group: "Flowers", detail: "April to October; bees, flies and moths; a host plant.", helps: ["pol", "lh"], src: ["p2-lowermainland"] },
+						{ id: "bergamot-bcc", name: "Wild bergamot", latin: "Monarda fistulosa", group: "Flowers", detail: "May to August; bees, butterflies and hummingbirds.", helps: ["pol"], src: ["p2-lowermainland"] },
+						{ id: "blackeyed-bcc", name: "Black-eyed Susan", latin: "Rudbeckia hirta", group: "Flowers", detail: "June to September; bees and butterflies; a host plant.", helps: ["pol", "lh"], src: ["p2-lowermainland"] },
+						{ id: "goldenrod-bcc", name: "Canada goldenrod", latin: "Solidago canadensis", group: "Flowers", detail: "September to October; bees, butterflies, moths, beetles and flies; a host plant.", helps: ["pol", "lh"], src: ["p2-lowermainland"] },
+						{ id: "geranium-bcc", name: "Woolly geranium", latin: "Geranium erianthum", group: "Flowers", detail: "May to July; bees, flies and butterflies; a host plant.", helps: ["pol", "lh"], src: ["p2-lowermainland"] },
+						{ id: "sunflower-bcc", name: "Maximilian sunflower", latin: "Helianthus maximiliani", group: "Flowers", detail: "August to September; bees, flies and butterflies; a host plant.", helps: ["pol", "lh"], src: ["p2-lowermainland"] },
+						{ id: "fireweed-bcc", name: "Fireweed", latin: "Chamerion angustifolium", group: "Flowers", detail: "June to September; bees, butterflies and moths.", helps: ["pol"], src: ["p2-lowermainland"] },
+						{ id: "showymilkweed-bcc", name: "Showy milkweed", latin: "Asclepias speciosa", group: "Flowers", detail: "June to August; bees and butterflies; a host plant.", helps: ["pol", "lh"], src: ["p2-lowermainland"], caution: "The whole plant is poisonous to people and pets, with severe nervous-system effects, and NC State lists milkweed as toxic to poultry. Keep it away from small children and out of the flock's run.", cautionSrc: ["ucanr-8560", "ncsu-poultry-toxic"] }
+					]
+				}
+			},
+			beds: {
+				a: {
+					label: "Bed A: cool season",
+					rec: "spring-bcc",
+					recipes: [
+						{
+							id: "spring-bcc",
+							name: "Peas, greens and brassicas",
+							when: "Early spring once the soil can be worked and isn't wet. Cabbage-family transplants can bolt or button after long spells below 10 °C (50 °F), so don't rush them out.",
+							plants: [
+								{ plant: "Peas", count: "1 row", note: "North edge, on a trellis." },
+								{ plant: "Lettuce", count: "1 row" },
+								{ plant: "Spinach", count: "1 row" },
+								{ plant: "Radishes", count: "1 row" },
+								{ plant: "Beets or carrots", count: "1 row" },
+								{ plant: "Cabbage", count: 2 }
+							],
+							src: ["bc-strawberry", "bc-vegplanting"]
+						}
+					]
+				},
+				b: {
+					label: "Bed B: warm season",
+					rec: "summer-bcc",
+					recipes: [
+						{
+							id: "summer-bcc",
+							name: "Tomatoes, peppers and zucchini",
+							when: "Wait for steady weather above 10 °C (50 °F): long cool spells hurt tomato, pepper and squash transplants, and they shouldn't be hardened off below 13 °C (55 °F).",
+							plants: [
+								{ plant: "Tomato", count: 2, note: "North edge." },
+								{ plant: "Pepper", count: 2 },
+								{ plant: "Zucchini", count: 1 },
+								{ plant: "Basil", count: 3, note: "Between the tomatoes (thrips)." }
+							],
+							src: ["bc-vegplanting", "umn-companion"]
+						}
+					]
+				}
+			},
+			pests: [
+				{ pest: "Aphids and strawberry viruses", what: "Aphids spread strawberry viruses even after a short feed.", do: ["Check weekly from early April, including the undersides of new folded leaves."], src: ["bc-strawberry"] },
+				{ pest: "Verticillium wilt", what: "A soil disease that builds up where strawberries, raspberries, potatoes, peppers or tomatoes grew in the last four or five years.", do: ["Put new strawberries where none of those crops has grown for at least five years."], src: ["bc-strawberry"] },
+				{ pest: "Lygus bugs", what: "BC's guide calls them the most serious cause of misshapen strawberries.", do: ["Watch the patch from bloom on."], src: ["bc-strawberry"] },
+				{ pest: "Raspberry root rot", what: "Wet soil kills raspberry roots.", do: ["Plant only in well-drained soil.", "Cascade Delight has good field resistance."], src: ["bc-raspberry"] }
+			],
+			companions: [
+				{ pair: "Basil and French marigold with tomatoes", effect: "Fewer thrips on the tomatoes.", evidence: "Research-backed", src: ["umn-companion"] }
+			],
+			medicine: []
+		},
+		bcinterior: {
+			name: "BC interior",
+			country: "CA",
+			zones: "Canadian 3a to 7b",
+			where: "Interior British Columbia south of 57° N: Kelowna, Vernon, Penticton, Kamloops, Salmon Arm, Nelson, Castlegar, Rossland, Cranbrook, Kimberley, Golden, Merritt, Princeton, Williams Lake, Quesnel, Prince George, Fort St. John",
+			summary: "BC's tree fruit heartland. The BC Tree Fruit Production Guide: Spartan grows to very high quality here and stores long; Lapins and Sweetheart are self-fertile sweet cherries; Redhaven is the standard peach; Japanese plums need a Japanese pollinizer and European plums a European one. Further north (Prince George, Fort St. John) it's zone 3 to 4: lean on haskaps, saskatoons and the U of S cherries.",
+			src: ["bctfpg-apple", "bctfpg-cherry", "bctfpg-peach", "bctfpg-pollination", "usask-haskap"],
+			places: [
+				{ place: "Nelson, Castlegar, Nakusp", zone: "7b" },
+				{ place: "Kelowna, Vernon, Penticton", zone: "7a" },
+				{ place: "Kamloops, Salmon Arm", zone: "6b" },
+				{ place: "Rossland", zone: "6a" },
+				{ place: "Merritt, Princeton", zone: "5b" },
+				{ place: "Cranbrook, Kimberley, Golden", zone: "5a" },
+				{ place: "Prince George, Quesnel, Williams Lake, Sparwood", zone: "4b" },
+				{ place: "Fort St. John", zone: "3a" }
+			],
+			placesSrc: ["nrcan-municipality"],
+			timing: "Plant strawberries early in spring once the soil can be worked, usually mid-April to mid-May. Warm-season transplants (tomato, pepper, eggplant, squash and cucumber) can be hurt by long spells above freezing but below 10 °C (50 °F), and shouldn't be hardened off below 13 °C (55 °F). Cabbage-family crops can bolt or button after long spells below 10 °C. Count indoor starts from your last frost: onions and celery 12 weeks before it, peppers 10, tomatoes 8, cabbage, broccoli and cauliflower 6, squash and melons 4.",
+			timingSrc: ["bc-strawberry", "bc-vegplanting", "usask-timeline"],
+			tiers: {
+				trees: {
+					rec: ["spartan-bci", "golden-bci", "lapins-bci"],
+					options: [
+						{ id: "spartan-bci", name: "Spartan apple", group: "Apples", kind: "apple", needs: "apple", detail: "BC grows it to very high quality, and it stores a long time.", pollination: "Needs a pollinizer: a different apple blooming at the same time. Triploid apples have sterile pollen and can't pollinate others.", src: ["bctfpg-apple", "bctfpg-pollination"] },
+						{ id: "golden-bci", name: "Golden Delicious apple", group: "Apples", kind: "apple", needs: "apple", detail: "A common pollinizer for other apples.", pollination: "Needs a pollinizer: a different apple blooming at the same time. Triploid apples have sterile pollen and can't pollinate others.", src: ["bctfpg-apple", "bctfpg-pollination"] },
+						{ id: "mcintosh-bci", name: "McIntosh apple", group: "Apples", kind: "apple", needs: "apple", detail: "On BC's variety list.", pollination: "Needs a pollinizer: a different apple blooming at the same time. Triploid apples have sterile pollen and can't pollinate others.", src: ["bctfpg-apple", "bctfpg-pollination"] },
+						{ id: "gala-bci", name: "Gala apple", group: "Apples", kind: "apple", needs: "apple", detail: "Fruit can be small; susceptible to powdery mildew, apple scab and fire blight.", pollination: "Needs a pollinizer: a different apple blooming at the same time. Triploid apples have sterile pollen and can't pollinate others.", src: ["bctfpg-apple", "bctfpg-pollination"] },
+						{ id: "lapins-bci", name: "Lapins or Sweetheart sweet cherry", group: "Cherries", detail: "Self-fertile sweet cherries on BC's list.", pollination: "Self-fertile, but bees still matter.", src: ["bctfpg-cherry", "bctfpg-pollination"] },
+						{ id: "redhaven-bci", name: "Redhaven peach", group: "Peaches", detail: "The standard peach in BC.", src: ["bctfpg-peach"] },
+						{ id: "tomcot-bci", name: "Tomcot apricot", group: "Apricots and plums", detail: "Partly self-fruitful; not very winter hardy.", pollination: "Partly self-fruitful.", src: ["bctfpg-apricot"] },
+						{ id: "plums-bci", name: "Santa Rosa and Shiro plums (plant both)", group: "Apricots and plums", detail: "BC's guide plants these Japanese plums together.", pollination: "Japanese plums need a Japanese pollinizer.", src: ["bctfpg-plum", "bctfpg-pollination"] },
+						{ id: "pear-bci", name: "Bartlett or Bosc pear", group: "Pears", kind: "pear", needs: "pear", detail: "Both are susceptible to fire blight.", pollination: "Most pears need a pollinizer variety.", src: ["bctfpg-pear", "bctfpg-pollination"] },
+						{ id: "sourcherry-bci", name: "Dwarf sour cherry (Carmine Jewel, Juliet or Crimson Passion)", group: "Cherries", detail: "U of S shrub cherries about 1.75 to 2 m (6 to 7 ft) tall, ripening in August. Grow them as shrubs: tree forms are less cold hardy. Space 1.5 to 2 m (5 to 7 ft).", pollination: "Self-compatible: one plant sets fruit.", src: ["usask-sourcherry"] }
+					]
+				},
+				mid: {
+					rec: ["saskatoon-bci", "haskap-bci", "haskap2-bci"],
+					options: [
+						{ id: "saskatoon-bci", name: "Saskatoon (Thiessen, Honeywood, Smoky or Northline)", group: "Shrubs", detail: "Ripens mid to late July; bears from 3 to 5 years. Space 1 to 1.5 m (3 to 5 ft). Keep it at least 2 km from native junipers (juniper rust).", pollination: "Self-fruitful; bees give more fruit.", src: ["usask-saskatoon"] },
+						{ id: "haskap-bci", name: "Haskap (two of Tundra, Borealis, Indigo Gem, Aurora or Honeybee)", group: "Shrubs", kind: "haskap", needs: "haskap", detail: "Rated for Canadian zones 1 to 4, no winter protection needed. The first shrub to bloom and the first fruit to ripen (late June to early July). 1.2 to 2 m (4 to 6.5 ft) tall; space at least 1 m (3 ft). Net before the berries colour: birds strip them.", pollination: "Needs a different, compatible haskap blooming at the same time; both bear fruit.", src: ["usask-haskap"] },
+						{ id: "haskap2-bci", name: "Second haskap (a compatible partner variety)", group: "Shrubs", kind: "haskap", needs: "haskap", detail: "Pick a variety listed as compatible with your first one; some nurseries sell matched pairs in one pot.", pollination: "Needs a different, compatible haskap blooming at the same time; both bear fruit.", src: ["usask-haskap"] },
+						{ id: "raspberry-bci", name: "Summer raspberry (Cascade Delight or Rudi)", group: "Canes", detail: "Every raspberry BC recommends is for well-drained soil only. Both have good hardiness; Rudi is aphid resistant.", src: ["bc-raspberry"] },
+						{ id: "chokecherry-bci", name: "Chokecherry", latin: "Prunus virginiana", group: "Shrubs", detail: "Native, 6 to 10 m (20 to 33 ft); blooms March to May for bees, butterflies and moths; a host plant.", helps: ["pol", "lh"], src: ["p2-thompson"] },
+						{ id: "waxcurrant-bci", name: "Wax currant", latin: "Ribes cereum", group: "Shrubs", detail: "Native, 0.5 to 1.5 m (1.5 to 5 ft); blooms February to March for bees and flies; a host plant.", helps: ["pol", "lh"], src: ["p2-thompson"] },
+						{ id: "oregongrape-bci", name: "Tall Oregon-grape", latin: "Mahonia aquifolium", group: "Shrubs", detail: "Native, 0.5 to 2.5 m (1.5 to 8 ft); blooms March to April for bees and butterflies.", helps: ["pol"], src: ["p2-thompson"] }
+					]
+				},
+				ground: {
+					rec: ["honeoye-bci", "strawberry-bci", "strawberrydn-bci"],
+					options: [
+						{ id: "honeoye-bci", name: "Honeoye strawberry", detail: "Has done well in the Okanagan.", src: ["bc-strawberry"] },
+						{ id: "strawberry-bci", name: "June-bearing strawberries (Puget Reliance, Totem or Shuksan)", detail: "Recommended in all areas of BC. About 30 cm (12\") between plants.", src: ["bc-strawberry"] },
+						{ id: "strawberrydn-bci", name: "Albion day-neutral strawberry", detail: "High yields of firm fruit.", src: ["bc-strawberry"] },
+						{ id: "kinnikinnick-bci", name: "Kinnikinnick", latin: "Arctostaphylos uva-ursi", detail: "Native, 5 to 15 cm (2 to 6\"); blooms March to May for bees and butterflies; a host plant. Grown for pollinators.", helps: ["pol", "lh"], src: ["p2-thompson"] }
+					]
+				},
+				flowers: {
+					rec: ["blanket-bci", "beebalm-bci", "yarrow-bci"],
+					note: "Not for eating. From Pollinator Partnership Canada's Thompson-Okanagan Plateau guide (Penticton, Kelowna, Vernon, Kamloops). The Kootenays and the Cariboo have their own guides.",
+					noteSrc: ["p2-thompson"],
+					options: [
+						{ id: "blanket-bci", name: "Blanketflower", latin: "Gaillardia aristata", group: "Flowers", detail: "May to October; bees, beetles and butterflies.", helps: ["pol"], src: ["p2-thompson"] },
+						{ id: "beebalm-bci", name: "Wild bee balm", latin: "Monarda fistulosa", group: "Flowers", detail: "July to August; bees and other insects.", helps: ["pol"], src: ["p2-thompson"] },
+						{ id: "yarrow-bci", name: "Common yarrow", latin: "Achillea millefolium", group: "Flowers", detail: "April to July; bees, beetles and butterflies; a host plant.", helps: ["pol", "lh"], src: ["p2-thompson"] },
+						{ id: "showyaster-bci", name: "Showy aster", latin: "Eurybia conspicua", group: "Flowers", detail: "August to September; bees and butterflies; a host plant.", helps: ["pol", "lh"], src: ["p2-thompson"] },
+						{ id: "flax-bci", name: "Lewis blue flax", latin: "Linum lewisii", group: "Flowers", detail: "June to August; bees and flies.", helps: ["pol"], src: ["p2-thompson"] },
+						{ id: "fireweed-bci", name: "Fireweed", latin: "Chamaenerion angustifolium", group: "Flowers", detail: "June to August; bees and hummingbirds.", helps: ["pol"], src: ["p2-thompson"] },
+						{ id: "goldenrod-bci", name: "Canada goldenrod", latin: "Solidago canadensis", group: "Flowers", detail: "August to October; bees and other insects.", helps: ["pol"], src: ["p2-thompson"] },
+						{ id: "balsamroot-bci", name: "Arrow-leaved balsamroot", latin: "Balsamorhiza sagittata", group: "Flowers", detail: "March to April; bees and flies.", helps: ["pol"], src: ["p2-thompson"] },
+						{ id: "milkweed-bci", name: "Showy milkweed", latin: "Asclepias speciosa", group: "Flowers", detail: "May to June; butterflies and hummingbirds; a host plant.", helps: ["pol", "lh"], src: ["p2-thompson"], caution: "The whole plant is poisonous to people and pets, with severe nervous-system effects, and NC State lists milkweed as toxic to poultry. Keep it away from small children and out of the flock's run.", cautionSrc: ["ucanr-8560", "ncsu-poultry-toxic"] }
+					]
+				}
+			},
+			beds: {
+				a: {
+					label: "Bed A: cool season",
+					rec: "spring-bci",
+					recipes: [
+						{
+							id: "spring-bci",
+							name: "Peas, greens and brassicas",
+							when: "Early spring once the soil can be worked. Cabbage-family transplants can bolt or button after long spells below 10 °C (50 °F), and cabbage starts go in 6 weeks before the last frost.",
+							plants: [
+								{ plant: "Peas", count: "1 row", note: "North edge, on a trellis." },
+								{ plant: "Lettuce", count: "1 row" },
+								{ plant: "Spinach", count: "1 row" },
+								{ plant: "Radishes", count: "1 row" },
+								{ plant: "Beets or carrots", count: "1 row" },
+								{ plant: "Cabbage", count: 2 }
+							],
+							src: ["bc-strawberry", "bc-vegplanting", "usask-timeline"]
+						}
+					]
+				},
+				b: {
+					label: "Bed B: warm season",
+					rec: "summer-bci",
+					recipes: [
+						{
+							id: "summer-bci",
+							name: "Tomatoes, peppers and zucchini",
+							when: "Out once frost danger is over and nights stay above about 10 °C (50 °F); tomatoes started 8 weeks before the last frost, peppers 10, zucchini 4.",
+							plants: [
+								{ plant: "Tomato", count: 2, note: "North edge." },
+								{ plant: "Pepper", count: 2 },
+								{ plant: "Zucchini", count: 1 },
+								{ plant: "Basil", count: 3, note: "Between the tomatoes (thrips)." }
+							],
+							src: ["bc-vegplanting", "usask-timeline", "umn-companion"]
+						}
+					]
+				}
+			},
+			pests: [
+				{ pest: "Fire blight, scab and powdery mildew", what: "Gala is susceptible to all three; Bartlett and Bosc pears to fire blight.", do: ["Pick Spartan or another less susceptible apple over Gala for a low-spray garden."], src: ["bctfpg-apple", "bctfpg-pear"] },
+				{ pest: "Aphids and strawberry viruses", what: "Aphids spread strawberry viruses even after a short feed.", do: ["Check weekly from early April, including the undersides of new folded leaves."], src: ["bc-strawberry"] },
+				{ pest: "Birds on haskaps and saskatoons", what: "Birds strongly favour haskaps and can strip a bush, unripe berries included.", do: ["Net before the berries colour, with mesh no bigger than 1.25 cm (1/2\").", "Prop the net on poles and weigh the bottom edge down so birds can't get under."], src: ["usask-haskap", "usask-saskatoon"] },
+				{ pest: "Rabbits, mice and sunscald", what: "Rabbit damage can girdle a young tree's trunk and kill it; guards also stop mice and winter sunscald.", do: ["Put spiral guards on in fall, before damage starts.", "Or paint the lower trunk with diluted white latex paint against sunscald."], src: ["usask-apples"] },
+				{ pest: "Saskatoon pests and juniper rust", what: "Saskatoon bud moth, saskatoon sawfly and woolly elm aphid; diseases include entomosporium leaf spot, fire blight and saskatoon-juniper rust. Deer and rabbits eat the bark.", do: ["Plant at least 2 km from native junipers.", "Use netting and wildlife fencing."], src: ["usask-saskatoon"] }
+			],
+			companions: [
+				{ pair: "Basil and French marigold with tomatoes", effect: "Fewer thrips on the tomatoes.", evidence: "Research-backed", src: ["umn-companion"] }
+			],
+			medicine: []
+		},
+		north: {
+			name: "The North",
+			country: "CA",
+			zones: "Canadian 0a to 2a",
+			where: "Yukon, the Northwest Territories, Nunavut, Labrador (A0P, A0R) and the parts of the western provinces colder than Canadian zone 2: Whitehorse, Dawson, Yellowknife, Hay River, Inuvik, Iqaluit, Labrador City",
+			summary: "The NWT gardening manual sorts crops into frost-tolerant (cabbage, cauliflower, beets, carrots, turnips, lettuce, radishes, onions, potatoes, Brussels sprouts) and frost-sensitive (tomatoes, cucumbers, peppers, cantaloupes, beans, peas). A garden near water can gain up to three weeks of season. For fruit: the hardiest apples from Yukon trials, and haskaps.",
+			src: ["nwt-northernlights", "usask-apples", "usask-haskap"],
+			places: [
+				{ place: "Fort Liard", zone: "2a" },
+				{ place: "Whitehorse, Yellowknife, Hay River", zone: "1b" },
+				{ place: "Dawson", zone: "0b" },
+				{ place: "Labrador City, Thompson", zone: "1a" },
+				{ place: "Chisasibi", zone: "1b" }
+			],
+			placesSrc: ["nrcan-municipality"],
+			timing: "Set out frost-sensitive crops (tomatoes, cucumbers, peppers, beans) after frost danger has passed and the soil has warmed; cabbage goes out as a transplant around late May or early June. Sow radishes weekly to mid-August and beans every 2 to 4 weeks to late August. Long days make lettuce bolt, so plant it later in summer. Pick all mature green tomatoes the day before the first expected frost.",
+			timingSrc: ["nwt-northernlights"],
+			bedBuild: "Warm the soil with clear plastic mulch (black also stops weeds). Hotcaps give about 2 to 3 degrees of frost protection (water first, cut vents, take them off by mid-June); a clear plastic tunnel on wire hoops over plastic mulch gives about one degree, more with a blanket thrown over on frosty nights. Put windbreaks at least 6 m (20 ft) from the garden edge.",
+			bedBuildSrc: ["nwt-northernlights"],
+			tiers: {
+				trees: {
+					rec: ["noret-no", "trailman-no", "rescue-no"],
+					note: "In the far north, expect to protect blooms from frost and wrap trees for winter; prune to a multi-stemmed shrub for hardiness. Plant two different apples no more than 30 m (100 ft) apart.",
+					noteSrc: ["usask-apples"],
+					options: [
+						{ id: "noret-no", name: "Noret apple", group: "Apples", kind: "apple", needs: "apple", detail: "Ultra hardy in Yukon trials (Klondike Valley Nursery): should survive and fruit most years without winter protection in sheltered sites such as downtown Whitehorse; wrap it in colder, exposed spots.", pollination: "Needs a different apple or crabapple within 30 m (100 ft).", src: ["usask-apples"] },
+						{ id: "trailman-no", name: "Trailman crabapple", group: "Apples", kind: "apple", needs: "apple", detail: "Ultra hardy in Yukon trials; same notes as Noret.", pollination: "Needs a different apple or crabapple within 30 m (100 ft).", src: ["usask-apples"] },
+						{ id: "rescue-no", name: "Rescue crabapple", group: "Apples", kind: "apple", needs: "apple", detail: "Ultra hardy in Yukon trials; tart but sweet and crisp.", pollination: "Needs a different apple or crabapple within 30 m (100 ft).", src: ["usask-apples"] },
+						{ id: "hardy-no", name: "Norland, Parkland, Michelin, PF12 or Prairie Sun apple", group: "Apples", kind: "apple", needs: "apple", detail: "Hardy in Yukon trials: grow and bear in warm, sheltered southern and central sites with winter protection.", pollination: "Needs a different apple or crabapple within 30 m (100 ft).", src: ["usask-apples"] }
+					]
+				},
+				mid: {
+					rec: ["haskap-no", "haskap2-no", "cutiepie-no"],
+					options: [
+						{ id: "haskap-no", name: "Haskap (Tundra, Borealis, Indigo Gem, Aurora or Honeybee)", group: "Shrubs", kind: "haskap", needs: "haskap", detail: "Rated for Canadian zones 1 to 4, no winter protection needed; the first fruit of the year. Net it: birds strip the bushes.", pollination: "Needs a different, compatible haskap blooming at the same time.", src: ["usask-haskap"] },
+						{ id: "haskap2-no", name: "Second haskap (a compatible partner variety)", group: "Shrubs", kind: "haskap", needs: "haskap", detail: "Pick a variety listed as compatible with your first.", pollination: "Needs a different, compatible haskap blooming at the same time.", src: ["usask-haskap"] },
+						{ id: "cutiepie-no", name: "Cutie Pie dwarf sour cherry", group: "Shrubs", detail: "About 1.2 m (4 ft), very compact and extremely hardy; may be worth trying in zone 1, though it needs more trials.", pollination: "Self-compatible.", src: ["usask-sourcherry"] }
+					]
+				},
+				ground: {
+					rec: ["strawberry-no", "potato-no", "turnip-no"],
+					options: [
+						{ id: "strawberry-no", name: "June-bearing strawberries (Annapolis, Cavendish, Kent or Bounty)", detail: "Recommended for the far north. Straw over the patch for winter.", src: ["usask-strawberry"] },
+						{ id: "potato-no", name: "Potato patch (Norland, Warba or Norgold Russet)", detail: "Frost-tolerant crop; plants 25 to 30 cm (10 to 12\") apart in rows 60 to 90 cm (24 to 36\") apart.", src: ["nwt-northernlights"] },
+						{ id: "turnip-no", name: "Turnips", detail: "Frost tolerant; plant in spring, late summer or fall.", src: ["nwt-northernlights"] }
+					]
+				},
+				flowers: {
+					rec: [],
+					note: "Not for eating. No pollinator plant guide for the North yet.",
+					options: []
+				}
+			},
+			beds: {
+				a: {
+					label: "Bed A: hardy crops",
+					rec: "hardy-no",
+					recipes: [
+						{ id: "hardy-no", name: "Peas, roots, radishes and cabbage", when: "Cabbage transplants around late May or early June; radishes weekly until mid-August.", plants: [
+							{ plant: "Peas (Sugar Sprint, Little Marvel or Laxton's Progress)", count: "1 row", spacing: "2.5 cm (1\")", note: "North edge." },
+							{ plant: "Carrots", count: "1 row" },
+							{ plant: "Beets", count: "1 row", spacing: "10 cm (4\") after thinning" },
+							{ plant: "Radishes (Cherry Belle, French Breakfast or Saxa)", count: "1 row", spacing: "5 to 8 cm (2 to 3\")" },
+							{ plant: "Cabbage", count: 2, spacing: "45 cm (18\")" }
+						], src: ["nwt-northernlights"] }
+					]
+				},
+				b: {
+					label: "Bed B: protected warm crops",
+					rec: "tunnel-no",
+					recipes: [
+						{ id: "tunnel-no", name: "Tunnel tomatoes, beans and squash", when: "After frost danger, under a plastic tunnel over clear plastic mulch. Pick mature green tomatoes the day before the first expected frost.", plants: [
+							{ plant: "Tomato (Early Sub-Arctic, Sub-Arctic Plenty or Swift)", count: 2, note: "North edge." },
+							{ plant: "Bush beans", count: "1 row", spacing: "5 to 10 cm (2 to 4\")" },
+							{ plant: "Summer squash", count: 1, note: "Plant by about mid-July." }
+						], src: ["nwt-northernlights"] }
+					]
+				}
+			},
+			pests: [
+				{ pest: "Root maggots", what: "Attack turnips and other roots and brassicas.", do: ["Keep the garden clean and the plants healthy.", "Pull and destroy turnip plants after harvest."], src: ["nwt-northernlights"] },
+				{ pest: "Flea beetles", what: "Chew small holes in brassica leaves.", do: ["Clear plant debris in fall.", "Keep plants watered; a mild soapy-water spray helps."], src: ["nwt-northernlights"] },
+				{ pest: "Cutworms", what: "Cut transplants off at the soil.", do: ["Put a paper-cup collar around each transplant."], src: ["nwt-northernlights"] },
+				{ pest: "Slugs", what: "Worse in damp, mulched spots.", do: ["Lay boards between the rows overnight and collect the slugs in the morning.", "A barrier of coarse sand or crushed eggshells deters them."], src: ["nwt-northernlights"] },
+				{ pest: "Birds on haskaps", what: "Birds strongly favour haskaps.", do: ["Net before the berries colour, with mesh no bigger than 1.25 cm (1/2\")."], src: ["usask-haskap"] }
+			],
+			companions: [],
 			medicine: []
 		}
 	}

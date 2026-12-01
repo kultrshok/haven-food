@@ -1,0 +1,911 @@
+# Haven Food: Canadian postal area (FSA) -> Canadian plant hardiness zone. Built November 30, 2026.
+# Format: codes|zone|place[|lon|lat for BC][|province for X]. Codes: two characters then the third characters
+# (A1ABC = A1A A1B A1C). place: the NRCan municipality whose zone is used; "~" means near it, not in it.
+# How it was built (see build-fsas.py): Statistics Canada 2021 Census FSA boundaries -> an interior point of
+# each FSA's largest polygon -> the census subdivision (municipality) at that point -> its 1991-2020 zone in
+# NRCan's Plant Hardiness Zone by Municipality. Where NRCan doesn't list that municipality, the population
+# centre containing or nearest the point (or, for large rural FSAs, the largest population centre inside it)
+# was used; where none matched, the nearest FSA that did match, in the same province, within 40 km. Name
+# clashes (a township named like a city) and the big multi-city population centres were replaced the same way.
+A0A|6a|~St. John's
+A0B|5b|~Placentia
+A0C|5a|~Gander
+A0E|5b|~Marystown
+A0G|5a|~Gander
+A0H|4b|~Bishop's Falls
+A0J|4a|~Springdale
+A0K|3b|~St. Anthony
+A0L|5a|~Corner Brook
+A0M|6a|~Channel-Port aux Basques
+A0N|5a|~Stephenville
+A0P|2b|~Happy Valley-Goose Bay
+A0R|1a|~Labrador City
+A1ABCEGH|6a|St. John's
+A1K|5b|Torbay
+A1L|6a|~St. John's
+A1M|5b|Portugal Cove-St. Philip's
+A1N|5b|Mount Pearl
+A1S|6a|St. John's
+A1V|5a|Gander
+A1WX|5b|Conception Bay South
+A1Y|5b|~Bay Roberts
+A2AB|4a|Grand Falls-Windsor
+A2H|5a|~Corner Brook
+A2N|5a|Stephenville
+A2V|1a|Labrador City
+A5A|5b|~Bay Roberts
+A8A|4b|Deer Lake
+B0C|6a|~Cape Breton
+B0E|6a|~Inverness
+B0H|6b|Guysborough
+B0J|6b|Halifax
+B0K|6a|~New Glasgow
+B0L|5b|~Amherst
+B0M|5a|~Springhill
+B0N|6b|~Halifax
+B0P|6a|~Kentville
+B0R|6b|Lunenburg
+B0S|6a|~Middleton
+B0T|6b|Queens
+B0V|6a|Digby
+B0W|7a|~Yarmouth
+B1ABCEGHJKLMNPRSTV|6a|Cape Breton
+B1WX|6a|~Cape Breton
+B1Y B2A|6a|Cape Breton
+B2C|6a|~Inverness
+B2E|6a|~Cape Breton
+B2G|6a|~Antigonish
+B2H|6a|~New Glasgow
+B2J|6a|~Cape Breton
+B2N|5b|Truro
+B2R|6b|Halifax
+B2S|6b|~Halifax
+B2TVWXYZ B3ABEGHJKLMNPRSTVZ B4ABCEG|6b|Halifax
+B4H|5b|~Amherst
+B4NPR|6a|~Kentville
+B4V|6b|Lunenburg
+B5A|7a|Yarmouth
+B6L|5b|~Truro
+B9A|6a|~Port Hawkesbury
+C0A|6a|~Montague
+C0B|5b|O'Leary
+C1A|5b|Charlottetown
+C1BCE|5b|~Charlottetown
+C1N|5b|~Kensington
+E1A|5a|Dieppe
+E1B|5a|Riverview
+E1CE|5a|Moncton
+E1G|5a|~Moncton
+E1H|5a|~Dieppe
+E1J|5a|~Moncton
+E1NV|5a|~Chatham
+E1W|5a|Caraquet
+E1X|5a|~Tracadie-Sheila
+E2A|4b|Bathurst
+E2EG|5b|Quispamsis
+E2HJKLMNP|5b|Saint John
+E2S|5b|~Saint John
+E2V|5a|~Fredericton
+E3A|5a|Maugerville
+E3BC|5a|New Maryland
+E3E|5a|~Fredericton
+E3G|5a|Douglas
+E3L|6a|~St. Stephen
+E3N|4a|~Campbellton
+E3V|4a|Edmundston
+E3Y|4a|Drummond
+E3Z|4a|Grand Falls
+E4A|5a|Chipman
+E4B|5a|~Fredericton
+E4C|5a|Cambridge-Narrows
+E4EG|5b|~Sussex
+E4H|5a|Harvey
+E4J|5a|Salisbury
+E4K|5b|Memramcook
+E4L|5b|Sackville
+E4MN|5b|~Shediac
+E4PR|5a|~Moncton
+E4S|5b|~Shediac
+E4T|4b|Harcourt
+E4V|5a|Saint-Antoine
+E4W|5a|Richibucto
+E4X|5a|~Acadieville
+E4Y|5a|Acadieville
+E4Z|5a|Havelock
+E5AB|6a|~St. Stephen
+E5CEGH|6a|~Saint Andrews
+E5JK|5b|~Saint John
+E5L|5a|~New Maryland
+E5M|5b|Hampstead
+E5N|5b|Hampton
+E5PR|5b|~Sussex
+E5S|5b|Kingston
+E5T|5b|~Quispamsis
+E5V|6a|~Saint Andrews
+E6A|4b|Stanley
+E6B|5a|Douglas
+E6CEG|5a|~Fredericton
+E6H|4b|Canterbury
+E6J|5a|McAdam
+E6K|5a|Manners Sutton
+E6L|5a|~Fredericton
+E7AB|4a|~Edmundston
+E7C|4a|Rivière-Verte
+E7E|4a|~Edmundston
+E7G|4b|Lorne
+E7H|4a|~Grand Falls
+E7J|4b|~Hartland
+E7K|4b|~Woodstock
+E7L|4b|~Hartland
+E7M|4b|~Woodstock
+E7N|4b|Northampton
+E7P|4b|Hartland
+E8A|3b|Saint-Quentin
+E8B|3b|~Saint-Quentin
+E8C|4b|Dalhousie
+E8E|4a|Balmoral
+E8G|4b|~Beresford
+E8JK|4b|Beresford
+E8L|4b|Allardville
+E8M|5a|Saint-Isidore
+E8N|5a|Grande-Anse
+E8P|5a|Inkerman
+E8R|5a|Paquetville
+E8S|5a|Shippagan
+E8T|5a|~Shippagan
+E9A|5a|~Chatham
+E9B|4b|Blackville
+E9C|4b|Doaktown
+E9EG|5a|~Chatham
+E9H|5a|~Tracadie-Sheila
+G0A|4b|~Baie-Saint-Paul
+G0CEG|4b|~Gaspé
+G0H|3b|Port-Cartier
+G0J|3b|~Amqui
+G0K|4b|~Rimouski
+G0L|3b|Saint-Honoré-de-Témiscouata
+G0M|4b|Saint-Martin
+G0N|4a|~Saint-Georges
+G0P|4b|~Victoriaville
+G0R|3b|Saint-Paul-de-Montminy
+G0S|5a|~Lévis
+G0T|4b|~Les Escoumins
+G0V|3a|~Alma
+G0W|2a|~Chibougamau
+G0X|3b|La Tuque
+G0Y|4a|~Lac-Mégantic
+G0Z|4b|Daveluyville
+G1BCEGHJKLMNPRSTVWXY G2ABC|5a|Québec
+G2E|5a|~Québec
+G2GJKLMN|5a|Québec
+G3ABC|5a|~Québec
+G3EG|5a|Québec
+G3H|4b|Pont-Rouge
+G3JK|5a|Québec
+G3L|4b|Saint-Raymond
+G3M|4b|Donnacona
+G3N|4b|~Pont-Rouge
+G3S|4b|~Saint-Raymond
+G3Z|4b|Baie-Saint-Paul
+G4A|4b|Clermont
+G4R|3b|~Sept-Îles
+G4S|3b|Sept-Îles
+G4T|5b|~Cap-aux-Meules
+G4V|4b|~Gaspé
+G4W|4a|Matane
+G4X|4b|~Gaspé
+G4Z|3b|~Baie-Comeau
+G5A|4b|La Malbaie
+G5B|3b|Port-Cartier
+G5C|3b|Baie-Comeau
+G5H|4b|~Rimouski
+G5J|3b|Amqui
+G5LMN|4b|Rimouski
+G5R|4b|Rivière-du-Loup
+G5T|4a|Dégelis
+G5V|4b|Montmagny
+G5X|4a|Beauceville
+G5YZ G6A|4a|Saint-Georges
+G6B|4a|~Lac-Mégantic
+G6C|5a|Lévis
+G6E|4b|Sainte-Marie
+G6G|4b|Thetford Mines
+G6H|4b|~Thetford Mines
+G6JK|5a|Lévis
+G6L|4b|Princeville
+G6P|4b|Victoriaville
+G6RS|4b|~Victoriaville
+G6T|4b|Victoriaville
+G6VWXYZ G7A|5a|Lévis
+G7BGHJK|3b|Saguenay
+G7N|3b|~Chicoutimi
+G7P|3a|Saint-Ambroise
+G7STXYZ G8A|3b|Saguenay
+G8BCE|3a|Alma
+G8G|3a|~Alma
+G8H|3a|Roberval
+G8J|2b|~Normandin
+G8K|3a|Saint-Félicien
+G8L|2b|~Normandin
+G8M|2b|Normandin
+G8N|3a|~Alma
+G8P|2a|Chibougamau
+G8TVWYZ G9ABC|5a|Trois-Rivières
+G9H|5a|Bécancour
+G9NPRT|4b|Shawinigan
+G9X|3b|La Tuque
+H1A|5b|Montréal
+H1B|5b|~Montréal
+H1CEGHJKLMNPRSTVWXYZ H2ABCEGHJKLMNPRSTVWXYZ H3ABCEGHJKLMN|5b|Montréal
+H3PR|5b|~Montréal
+H3STVW|5b|Montréal
+H3XYZ|5b|~Montréal
+H4ABCEGHJKLMN|5b|Montréal
+H4P|5b|~Montréal
+H4RSTV|5b|Montréal
+H4WX|5b|~Montréal
+H7ABCEGHJKLMNPRSTVWXY|5b|Laval
+H8NPRSTYZ|5b|Montréal
+H9AB|5b|~Montréal
+H9CE|5b|Montréal
+H9GHJ|5b|~Montréal
+H9K|5b|Montréal
+H9PRSWX|5b|~Montréal
+J0A|4b|Tingwick
+J0B|5a|~Sherbrooke
+J0C|5a|Notre-Dame-du-Bon-Conseil
+J0E|5a|Lac-Brome
+J0G|5a|~Drummondville
+J0H|5b|Saint-Liboire
+J0J|5b|~Saint-Jean-sur-Richelieu
+J0K|3a|Saint-Michel-des-Saints
+J0L|5b|Saint-Michel
+J0M|1b|Chisasibi
+J0N|5b|Oka
+J0P|5b|~Salaberry-de-Valleyfield
+J0R|5a|~Saint-Jérôme
+J0S|5b|Ormstown
+J0T|4a|Mont-Tremblant
+J0V|4b|~Saint-André-Avellin
+J0W|3b|Ferme-Neuve
+J0X|4a|~Maniwaki
+J0Y|1b|~Chisasibi
+J0Z|4a|~Ville-Marie
+J1A|5a|Coaticook
+J1CEGHJKLMNR|5a|Sherbrooke
+J1S|5a|~Sherbrooke
+J1T|4b|~Asbestos
+J1X|5a|Magog
+J1Z|5a|Saint-Cyrille-de-Wendover
+J2A|5a|Drummondville
+J2B|5a|~Drummondville
+J2CE|5a|Drummondville
+J2GHJ|5b|Granby
+J2K|5b|~Granby
+J2L|5b|Bromont
+J2M|5b|~Granby
+J2N|5b|Farnham
+J2RST|5b|Saint-Hyacinthe
+J2WXY J3AB|5b|Saint-Jean-sur-Richelieu
+J3E|5b|Sainte-Julie
+J3GH|5b|~Sainte-Julie
+J3L|5b|Chambly
+J3M|5b|Marieville
+J3N|5b|~Chambly
+J3PR|5b|Sorel-Tracy
+J3T|5a|Nicolet
+J3V|5b|~Longueuil
+J3X|5b|Varennes
+J3YZ|5b|Longueuil
+J4B|5b|Boucherville
+J4GHJKLMN|5b|Longueuil
+J4PRS|5b|~Longueuil
+J4TV|5b|Longueuil
+J4W|5b|~Longueuil
+J4X|5b|~Montréal
+J4YZ|5b|~Longueuil
+J5A|5b|~Châteauguay
+J5B|5b|~La Prairie
+J5C|5b|~Montréal
+J5JK|5a|~Saint-Jérôme
+J5L|5a|Saint-Jérôme
+J5M|5a|Saint-Lin--Laurentides
+J5R|5b|La Prairie
+J5T|5b|Lavaltrie
+J5V|5a|Louiseville
+J5W|5b|L'Assomption
+J5X|5b|~L'Assomption
+J5YZ J6A|5b|Repentigny
+J6E|5a|Joliette
+J6JK|5b|Châteauguay
+J6N|5b|Beauharnois
+J6R|5b|~Châteauguay
+J6ST|5b|Salaberry-de-Valleyfield
+J6VWXY|5b|Terrebonne
+J6Z J7A|5b|~Blainville
+J7BC|5b|Blainville
+J7E|5b|~Blainville
+J7G|5b|~Laval
+J7H|5b|~Saint-Eustache
+J7J|5b|Mirabel
+J7KL|5b|~Terrebonne
+J7M|5b|Terrebonne
+J7N|5b|Mirabel
+J7PR|5b|Saint-Eustache
+J7T|5b|~Vaudreuil-Dorion
+J7V|5b|Vaudreuil-Dorion
+J7W|5b|~Vaudreuil-Dorion
+J7X|5b|~Salaberry-de-Valleyfield
+J7YZ|5a|Saint-Jérôme
+J8A|4b|~Sainte-Adèle
+J8B|4b|Sainte-Adèle
+J8C|4a|Sainte-Agathe-des-Monts
+J8E|4a|Mont-Tremblant
+J8G|5a|~Saint-Jérôme
+J8H|5a|Lachute
+J8L|5a|~Gatineau
+J8M|5a|Gatineau
+J8N|5a|~Gatineau
+J8PRT|5a|Gatineau
+J8V|5a|~Gatineau
+J8XYZ J9A|5a|Gatineau
+J9B|5a|~Gatineau
+J9E|4a|~Maniwaki
+J9HJ|5a|Gatineau
+J9L|4a|Mont-Laurier
+J9P|2b|Val-d'Or
+J9T|2a|Amos
+J9V|4a|~Ville-Marie
+J9XY|3a|Rouyn-Noranda
+J9Z|2b|La Sarre
+K0A|5a|Ottawa
+K0B|5a|~Hawkesbury
+K0C|5b|~Cornwall
+K0E|5b|Athens
+K0G|5b|~Brockville
+K0H|5b|~Carleton Place
+K0J|4b|~Eganville
+K0K|6a|~Belleville
+K0L|5b|~Peterborough
+K0M|5a|~Bracebridge
+K1ABCEGHJKLMNPRSTVWXYZ K2ABCEGHJKLMPRSTVW K4ABC|5a|Ottawa
+K4K|5a|Clarence-Rockland
+K4MP|5a|Ottawa
+K4R|5b|Russell
+K6A|5a|~Hawkesbury
+K6H|5b|~Cornwall
+K6JK|5b|Cornwall
+K6TV|5b|~Brockville
+K7A|5b|~Carleton Place
+K7C|5b|~Kanata
+K7G|6a|~Kingston
+K7H|5b|~Carleton Place
+K7KLM|6a|Kingston
+K7N|6a|~Kingston
+K7P|6a|Kingston
+K7R|6a|Greater Napanee
+K7SV|5a|~Renfrew
+K8AB|4b|~Pembroke
+K8H|4b|Petawawa
+K8NP|6a|Belleville
+K8RV|6a|Quinte West
+K9A|6a|~Port Hope
+K9HJK|5b|Peterborough
+K9L|5b|~Peterborough
+K9V|5b|Kawartha Lakes
+L0A|5b|~Peterborough
+L0B|6b|~Oshawa
+L0C|6a|~Uxbridge
+L0E|5b|Georgina
+L0G|6a|New Tecumseth
+L0H|6b|Pickering
+L0J|6b|Vaughan
+L0K|6a|~Midland
+L0LM|5b|~Barrie
+L0N|6a|~Bolton
+L0P|6b|Milton
+L0R|7a|~Grimsby
+L0S|7a|Pelham
+L1A|6a|Port Hope
+L1BCE|6a|Clarington
+L1GHJKL|6b|Oshawa
+L1MNPR|6b|Whitby
+L1ST|6b|Ajax
+L1VWXY|6b|Pickering
+L1Z|6b|Ajax
+L2A|7a|Fort Erie
+L2EGHJ|7a|Niagara Falls
+L2MNP|7a|St. Catharines
+L2R|7a|Lincoln
+L2ST|7a|St. Catharines
+L2V|7a|Thorold
+L2W|7a|St. Catharines
+L3BC|7a|Welland
+L3K|7a|Port Colborne
+L3L|6b|Vaughan
+L3M|7a|Grimsby
+L3PRST|6b|Markham
+L3V|5b|~Innisfil
+L3X|6a|Newmarket
+L3Y|6a|~East Gwillimbury
+L3Z|6a|Bradford West Gwillimbury
+L4A|6a|Whitchurch-Stouffville
+L4BCE|6b|Richmond Hill
+L4G|6a|Aurora
+L4HJKL|6b|Vaughan
+L4M|5b|~Barrie
+L4N|5b|Barrie
+L4P|5b|Georgina
+L4R|6a|~Wasaga Beach
+L4S|6b|Richmond Hill
+L4TVWXYZ L5ABCEGHJKLMNRSTVW|7a|Mississauga
+L6A|6b|Vaughan
+L6BCEG|6b|Markham
+L6HJKLM|7a|Oakville
+L6PRSTVWXYZ L7A|6b|Brampton
+L7B|6a|~Aurora
+L7CE|6a|Caledon
+L7GJ|6a|Halton Hills
+L7K|6a|Caledon
+L7LMNPRST|7a|Burlington
+L8BEGHJKLMNPRSTVW L9ABC|7a|Hamilton
+L9E|6b|Milton
+L9GH|7a|Hamilton
+L9J|5b|Barrie
+L9K|7a|Hamilton
+L9L|6a|~Uxbridge
+L9M|6a|~Wasaga Beach
+L9N|6a|East Gwillimbury
+L9P|6a|Uxbridge
+L9R|6a|~New Tecumseth
+L9S|5b|Innisfil
+L9T|6b|Milton
+L9VW|5b|~Orangeville
+L9X|5b|~Barrie
+L9Y|6a|~Wasaga Beach
+L9Z|6a|Wasaga Beach
+M1BCEGHJKLMNPRSTVWX M2HJKLMNPR M3ABCHJKLMN M4ABCEGHJKL|7a|Toronto
+M4M|7a|~Toronto
+M4NPRSTVWXY M5ABCEGHJMNPRSTV M6ABCEGHJKLMNPRS M8VWXYZ M9ABCLMNPRVW|7a|Toronto
+N0A|7a|~Hamilton
+N0B|6a|~Waterloo
+N0C|5b|~Durham
+N0E|6a|Brant
+N0G|5b|~Hanover
+N0H|6a|South Bruce Peninsula
+N0J|6b|Norwich
+N0K|6a|~Stratford
+N0L|6b|~London
+N0M|6a|~St. Marys
+N0N|6b|~Sarnia
+N0P|7a|Chatham-Kent
+N0R|7a|Kingsville
+N1A|7a|~Pelham
+N1C|6a|Guelph
+N1E|6a|~Guelph
+N1G|6a|Guelph
+N1H|6a|~Guelph
+N1KL|6a|Guelph
+N1M|6a|~Guelph
+N1PRST|6a|Cambridge
+N2ABCEGH|6a|Kitchener
+N2J|6a|~Waterloo
+N2KL|6a|Waterloo
+N2MNPR|6a|Kitchener
+N2TV|6a|Waterloo
+N2Z|6a|Kincardine
+N3A|6a|~New Hamburg
+N3B|6a|~Waterloo
+N3C|6a|~Cambridge
+N3EH|6a|Cambridge
+N3L|6a|Brant
+N3PRSTV|6b|Brantford
+N3W|7a|~Hamilton
+N3Y|6b|~Simcoe
+N4B|6b|~Tillsonburg
+N4G|6b|Norwich
+N4KL|6a|Meaford
+N4N|5b|~Hanover
+N4STV|6a|Woodstock
+N4W|6a|North Perth
+N4X|6a|~Stratford
+N4Z|6a|Stratford
+N5A|6a|~Stratford
+N5C|6b|Ingersoll
+N5HLP|6b|~St. Thomas
+N5R|6b|St. Thomas
+N5VWXYZ N6ABCEGHJKLMN|6b|London
+N6P|6b|~London
+N7A|6a|~Goderich
+N7G|6b|~London
+N7LM|7a|Chatham-Kent
+N7STVWX|6b|Sarnia
+N8A|7a|Chatham-Kent
+N8H|7a|Leamington
+N8M|7a|Essex
+N8N|7a|~Lakeshore
+N8PRSTWXY N9ABCEG|7b|Windsor
+N9HJ|7a|LaSalle
+N9K|7a|Lakeshore
+N9V|7a|Amherstburg
+N9Y|7a|Kingsville
+P0A|4b|Magnetawan
+P0B|5a|~Bracebridge
+P0C|5a|~Parry Sound
+P0E|5b|~Orillia
+P0G|4b|~Sudbury
+P0H|4b|~North Bay
+P0J|3b|~New Liskeard
+P0K|3a|~Kirkland Lake
+P0L|2a|~Hearst
+P0M|4b|~Sudbury
+P0N|2b|Timmins
+P0P|4b|~Espanola
+P0R|5a|~Blind River
+P0S|3a|~Wawa
+P0T|3a|~Marathon
+P0V|3a|~Sioux Lookout
+P0W|3a|~Fort Frances
+P0XY|3b|~Kenora
+P1A|4b|North Bay
+P1B|4b|~North Bay
+P1C|4b|North Bay
+P1H|4b|Huntsville
+P1L|5a|Bracebridge
+P1P|5a|Gravenhurst
+P2A|5a|~Parry Sound
+P2B|4b|~West Nipissing
+P2N|3a|Kirkland Lake
+P3ABC|4b|~Greater Sudbury
+P3EG|4b|~Sudbury
+P3LNPY|4b|~Greater Sudbury
+P4NPR|2b|Timmins
+P5A|4b|Elliot Lake
+P5E|4b|Espanola
+P5N|2a|Kapuskasing
+P6ABC|5a|Sault Ste. Marie
+P7A|3b|~Thunder Bay
+P7BCE|3b|Thunder Bay
+P7G|3b|~Thunder Bay
+P7J|3b|Thunder Bay
+P7KL|3b|~Thunder Bay
+P8N|3b|~Dryden
+P8T|3a|Sioux Lookout
+P9A|3a|~Fort Frances
+P9N|3b|Kenora
+R0A|3b|~La Broquerie
+R0B|2b|~The Pas
+R0C|3b|~Stonewall
+R0E|3a|Whitemouth
+R0G|3b|Roland
+R0H|3a|Alonsa
+R0J|3a|~Dauphin
+R0K|3a|~Brandon
+R0L|2b|~Swan River
+R0M|3b|Pipestone
+R1ABC|3b|~Winnipeg
+R1N|3b|Portage la Prairie
+R2C|3b|Winnipeg
+R2E|3b|~Winnipeg
+R2GHJKLMNPRVWXY R3AB|3b|Winnipeg
+R3C|3b|~Winnipeg
+R3EGHJKLMNPRSTVWXY|3b|Winnipeg
+R4AGHJKL R5A|3b|~Winnipeg
+R5G|3b|~Steinbach
+R5H|3b|Ste. Anne
+R5J|3b|~Steinbach
+R5K|3b|~Ste. Anne
+R5L|3b|~Oakbank
+R5MNPRT|3b|~Winnipeg
+R6MW|3b|~Winkler
+R7A|3a|~Brandon
+R7BC|3a|Brandon
+R7N|3a|Dauphin
+R8A|2b|~Flin Flon
+R8N|1a|Thompson
+R9A|2b|~The Pas
+S0A|3a|~Melville
+S0C|3a|~Carlyle
+S0E|2b|~Arborfield
+S0G|3a|~White City
+S0H|3b|~Assiniboia
+S0J|2b|~La Ronge
+S0K|3a|~Saskatoon
+S0L|3b|~Outlook
+S0M|3a|~North Battleford
+S0N|4a|~Shaunavon
+S0P|2b|Creighton
+S2V|3a|~Lumsden
+S3N|3a|~Yorkton
+S4A|3b|Estevan
+S4H|3b|Weyburn
+S4K|3a|~Regina
+S4L|3a|~Edenwold
+S4NPRSTVWXYZ|3a|Regina
+S6H|3b|~Moose Jaw
+S6JK|3b|Moose Jaw
+S6VWX|2b|Prince Albert
+S7A|3a|~Aberdeen
+S7B|3a|~Saskatoon
+S7C|3a|~Dundurn
+S7HJ|3a|Saskatoon
+S7K|3a|~Saskatoon
+S7LMN|3a|Saskatoon
+S7P|3a|~Saskatoon
+S7RS|3a|Saskatoon
+S7T|3a|~Saskatoon
+S7VW|3a|Saskatoon
+S9A|3a|~North Battleford
+S9H|4a|~Swift Current
+S9V|3a|~Lloydminster
+S9X|2a|~Meadow Lake
+T0A|3a|~Lac La Biche
+T0B|3a|~Vermilion
+T0C|3b|~Devon
+T0E|3a|~Hinton
+T0G|3a|~Slave Lake
+T0H|3a|~Peace River
+T0J|2b|~Drumheller
+T0K|4a|~Raymond
+T0L|3b|~Turner Valley
+T0M|3b|~Rocky Mountain House
+T0P|2b|~Fort McMurray
+T1AB|4b|~Medicine Hat
+T1C|4b|Medicine Hat
+T1G|4a|Taber
+T1H|4b|Lethbridge
+T1JK|4b|~Lethbridge
+T1L|3a|Banff
+T1M|4b|~Lethbridge
+T1P|3b|~Strathmore
+T1R|3b|~Brooks
+T1SV|4a|~Calgary
+T1W|3a|~Canmore
+T1X|4a|~Calgary
+T1Y|4a|Calgary
+T1Z|4a|~Calgary
+T2ABCEGHJKLMN|4a|Calgary
+T2P|4a|~Calgary
+T2RSTVWX|4a|Calgary
+T2Y|4a|~Calgary
+T2Z T3ABCEGHJK|4a|Calgary
+T3L|4a|~Calgary
+T3MNP|4a|Calgary
+T3R|4a|~Calgary
+T3S|4a|Calgary
+T3Z T4ABC|4a|~Calgary
+T4EG|3b|~Red Deer
+T4H|3b|~Olds
+T4J|3b|~Lacombe
+T4L|3b|Lacombe
+T4M|3b|Blackfalds
+T4NPRS|3b|Red Deer
+T4T|3b|~Rocky Mountain House
+T4V|3a|~Camrose
+T4X|3b|Leduc
+T5ABCEGHJKLMNPRSTVWXYZ T6ABCEGHJKLMNPRSTVWXY|4a|Edmonton
+T7A|3b|~Drayton Valley
+T7E|3a|~Edson
+T7N|3a|~Barrhead
+T7P|3b|~Westlock
+T7S|3b|~Whitecourt
+T7V|3a|~Hinton
+T7X|4a|Spruce Grove
+T7Y|4a|~Stony Plain
+T7Z|4a|Stony Plain
+T8ABCEGHL|4a|~Edmonton
+T8N|4a|St. Albert
+T8R|4a|~St. Albert
+T8S|3a|Peace River
+T8T|4a|~St. Albert
+T8V|3a|Grande Prairie
+T8WX|3a|~Grande Prairie
+T9A|3b|~Wetaskiwin
+T9C|3a|Vegreville
+T9E|3b|Leduc
+T9G|3b|Devon
+T9HJK|2b|~Fort McMurray
+T9MN|2b|~Bonnyville
+T9S|3a|~Athabasca
+T9V|3a|~Lloydminster
+T9W|3a|~Wainwright
+T9X|3a|~Vermilion
+V0A|5a|~Golden|-116.9|51.3
+V0B|4b|~Sparwood|-115.2|49.8
+V0C|3a|~Fort St. John|-126.3|58.2
+V0E|6b|~Salmon Arm|-119.1|51.5
+V0G|7b|~Nakusp|-117.4|50.2
+V0H|7a|~Penticton|-119|49.4
+V0J|7a|~Terrace|-126.4|55.2
+V0K|6b|~Kamloops|-121.6|51.1
+V0L|4b|~Williams Lake|-124.2|52
+V0M|8b|~Mission|-122.1|49.7
+V0N|8b|~Squamish|-123.6|50.3
+V0P|8a|~Campbell River|-124.9|51.1
+V0R|9a|~Nanaimo|-124.5|48.8
+V0S|8b|~Sooke|-124.1|48.6
+V0T|7b|~Kitimat|-129.7|53.3
+V0V|7b|~Kitimat|-129.6|53.9
+V0W|8a|~Prince Rupert|-133.5|59.6
+V0X|5b|~Princeton|-120.7|49.4
+V1A|5a|~Kimberley|-116.3|49.7
+V1B|7a|~Vernon|-119.1|50.3
+V1C|5a|~Cranbrook|-115.8|49.3
+V1E|6b|Salmon Arm|-119.3|50.7
+V1G|3a|~Fort St. John|-120.4|54.9
+V1H|7a|~Kelowna|-119.5|50.2
+V1J|3a|~Fort St. John|-120.7|56.3
+V1K|5b|~Merritt|-120.7|50.1
+V1L|7b|Nelson|-117.3|49.5
+V1M|8b|Langley|-122.6|49.2
+V1N|7b|~Castlegar|-117.9|49.4
+V1P|7a|~Kelowna|-119.2|49.9
+V1R|6a|Rossland|-117.9|49.1
+V1S|6b|~Kamloops|-120.6|50.7
+V1T|7a|Vernon|-119.3|50.3
+V1V|7a|Kelowna|-119.4|50
+V1W|7a|Kelowna|-119.5|49.8
+V1X|7a|~Kelowna|-119.3|50
+V1Y|7a|Kelowna|-119.5|49.9
+V1Z|7a|~Kelowna|-119.8|49.9
+V2A|7a|~Penticton|-119.7|49.5
+V2B|6b|Kamloops|-120.4|50.8
+V2C|6b|~Kamloops|-120.1|50.6
+V2E|6b|Kamloops|-120.2|50.6
+V2G|4b|~Williams Lake|-122.1|52
+V2H|6b|~Kamloops|-120.2|50.7
+V2J|4b|~Quesnel|-122.8|53
+V2K|4b|~Prince George|-123|54.1
+V2L|4b|Prince George|-122.7|53.9
+V2M|4b|~Prince George|-122.9|53.9
+V2N|4b|~Prince George|-122.9|53.6
+V2P|8b|Chilliwack|-121.9|49.2
+V2R|8b|~Abbotsford|-122|49.1
+V2S|8b|Abbotsford|-122.3|49
+V2T|8b|Abbotsford|-122.4|49
+V2V|8b|~Maple Ridge|-122.5|49.6
+V2W|8b|Maple Ridge|-122.5|49.2
+V2X|8b|Maple Ridge|-122.6|49.2
+V2Y|8b|Langley|-122.6|49.1
+V2Z|8b|Langley|-122.6|49
+V3A|8b|Langley|-122.7|49.1
+V3B|8b|Port Coquitlam|-122.7|49.3
+V3C|8b|Port Coquitlam|-122.8|49.2
+V3E|8b|Coquitlam|-122.8|49.3
+V3G|8b|Abbotsford|-122.2|49.1
+V3H|8b|~Coquitlam|-122.9|49.3
+V3J|8b|Coquitlam|-122.9|49.3
+V3K|8b|Coquitlam|-122.9|49.2
+V3L|8b|New Westminster|-122.9|49.2
+V3M|8b|~New Westminster|-122.9|49.2
+V3N|8b|Burnaby|-122.9|49.2
+V3R|8b|Surrey|-122.8|49.2
+V3S|8b|Surrey|-122.8|49.1
+V3T|8b|Surrey|-122.9|49.2
+V3V|8b|Surrey|-122.9|49.2
+V3W|8b|Surrey|-122.9|49.1
+V3X|8b|Surrey|-122.9|49.1
+V3Y|8b|Pitt Meadows|-122.7|49.3
+V3Z|8b|Surrey|-122.8|49.1
+V4A|8b|Surrey|-122.8|49
+V4B|8b|White Rock|-122.8|49
+V4C|9a|Delta|-122.9|49.2
+V4E|9a|Delta|-122.9|49.1
+V4G|9a|Delta|-123|49.2
+V4K|9a|Delta|-123|49.1
+V4L|9a|Delta|-123.1|49
+V4M|9a|Tsawwassen|-123.1|49
+V4N|8b|Surrey|-122.7|49.2
+V4P|8b|Surrey|-122.8|49.1
+V4R|8b|Maple Ridge|-122.5|49.3
+V4S|8b|Mission|-122.3|49.3
+V4T|7a|~Kelowna|-119.6|49.8
+V4V|7a|~Kelowna|-119.4|50.1
+V4W|8b|Langley|-122.5|49.1
+V4X|8b|Abbotsford|-122.4|49.1
+V4Z|8b|~Chilliwack|-121.6|49.1
+V5A|8b|Burnaby|-122.9|49.3
+V5B|8b|Burnaby|-123|49.3
+V5C|8b|Burnaby|-123|49.3
+V5E|8b|Burnaby|-123|49.2
+V5G|8b|Burnaby|-123|49.2
+V5H|8b|Burnaby|-123|49.2
+V5J|8b|Burnaby|-123|49.2
+V5K|9a|Vancouver|-123|49.3
+V5L|9a|Vancouver|-123.1|49.3
+V5M|9a|Vancouver|-123|49.3
+V5N|9a|Vancouver|-123.1|49.3
+V5P|9a|Vancouver|-123.1|49.2
+V5R|9a|Vancouver|-123|49.2
+V5S|9a|Vancouver|-123|49.2
+V5T|9a|Vancouver|-123.1|49.3
+V5V|9a|Vancouver|-123.1|49.2
+V5W|9a|Vancouver|-123.1|49.2
+V5X|9a|Vancouver|-123.1|49.2
+V5Y|9a|Vancouver|-123.1|49.3
+V5Z|9a|Vancouver|-123.1|49.2
+V6A|9a|Vancouver|-123.1|49.3
+V6B|9a|Vancouver|-123.1|49.3
+V6C|9a|Vancouver|-123.1|49.3
+V6E|9a|Vancouver|-123.1|49.3
+V6G|9a|Vancouver|-123.1|49.3
+V6H|9a|Vancouver|-123.1|49.3
+V6J|9a|Vancouver|-123.1|49.3
+V6K|9a|Vancouver|-123.2|49.3
+V6L|9a|Vancouver|-123.2|49.3
+V6M|9a|Vancouver|-123.1|49.2
+V6N|9a|Vancouver|-123.2|49.2
+V6P|9a|Vancouver|-123.1|49.2
+V6R|9a|Vancouver|-123.2|49.3
+V6S|9a|Vancouver|-123.2|49.2
+V6T|9a|~Vancouver|-123.2|49.3
+V6V|9a|Richmond|-123|49.2
+V6W|9a|Richmond|-123|49.2
+V6X|9a|Richmond|-123.1|49.2
+V6Y|9a|Richmond|-123.1|49.2
+V6Z|9a|Vancouver|-123.1|49.3
+V7A|9a|Richmond|-123.1|49.1
+V7B|9a|~Vancouver|-123.2|49.2
+V7C|9a|Richmond|-123.2|49.2
+V7E|9a|Richmond|-123.1|49.1
+V7G|7b|North Vancouver|-122.9|49.4
+V7H|7b|North Vancouver|-123|49.4
+V7J|7b|North Vancouver|-123|49.4
+V7K|7b|North Vancouver|-123|49.4
+V7L|7b|North Vancouver|-123.1|49.3
+V7M|7b|~North Vancouver|-123.1|49.3
+V7N|7b|North Vancouver|-123.1|49.4
+V7P|7b|North Vancouver|-123.1|49.3
+V7R|7b|North Vancouver|-123.1|49.4
+V7S|8b|West Vancouver|-123.2|49.4
+V7T|8b|West Vancouver|-123.1|49.3
+V7V|8b|~West Vancouver|-123.2|49.3
+V7W|7b|~North Vancouver|-123.1|49.5
+V7Z|9a|~Nanaimo|-124|49.5
+V8A|8a|~Powell River|-124.3|49.9
+V8B|8b|~Squamish|-123.2|49.9
+V8C|7b|Kitimat|-128.7|54
+V8E|7a|Whistler|-123|50.1
+V8G|7a|~Terrace|-128.6|54.6
+V8J|8a|~Prince Rupert|-129.9|54.5
+V8K|9a|~North Saanich|-123.5|48.8
+V8L|9a|North Saanich|-123.4|48.7
+V8M|9a|Central Saanich|-123.4|48.6
+V8N|9a|Saanich|-123.3|48.5
+V8P|9a|Saanich|-123.3|48.5
+V8R|9a|Oak Bay|-123.3|48.4
+V8S|9a|Victoria|-123.3|48.4
+V8T|9a|Victoria|-123.3|48.4
+V8V|9a|Victoria|-123.4|48.4
+V8W|9a|Victoria|-123.4|48.4
+V8X|9a|Saanich|-123.4|48.5
+V8Y|9a|Saanich|-123.4|48.5
+V8Z|9a|Saanich|-123.4|48.5
+V9A|9a|Esquimalt|-123.4|48.4
+V9B|9a|~Saanich|-123.5|48.5
+V9C|8b|~Sooke|-123.6|48.4
+V9E|8b|~Sooke|-123.6|48.5
+V9G|9a|~Nanaimo|-123.9|49
+V9H|8a|~Campbell River|-125.6|50
+V9J|8a|~Courtenay|-125.1|49.8
+V9K|8a|~Port Alberni|-124.6|49.3
+V9L|9a|~North Saanich|-123.8|48.8
+V9M|8a|~Courtenay|-124.9|49.7
+V9N|8a|~Courtenay|-125.1|49.6
+V9P|9a|~Nanaimo|-124.2|49.3
+V9R|9a|Nanaimo|-124|49.2
+V9S|9a|Nanaimo|-124|49.2
+V9T|9a|Nanaimo|-124|49.2
+V9V|9a|Nanaimo|-124|49.2
+V9W|8a|Campbell River|-125.3|50
+V9X|9a|~Nanaimo|-124.2|49.1
+V9Y|8a|~Port Alberni|-125.1|49.3
+V9Z|8b|Sooke|-123.7|48.4
+X0AB|||NU
+X0C|0a|~Baker Lake|NU
+X0E|1b|~Hay River|NT
+X0G|2a|Fort Liard|NT
+X1A|1b|~Yellowknife|NT
+Y0A|1b|~Whitehorse
+Y0B|0b|~Dawson
+Y1A|1b|~Whitehorse

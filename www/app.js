@@ -3,7 +3,8 @@
 // plus a bed planner that sizes beds from who's eating (people and poultry) in any mix of sizes and keyholes.
 // Data lives in data.js (window.HF). The ZIP table, zips.js (window.HF_ZIPS), is built by install.sh
 // from the 2023 USDA PHZM listing; without it, ZIP lookup still guesses the state and asks for a zone.
-// Canadian postal codes (2.0) read only the first letter, from HF.canada, and show Canada's own zone.
+// Canadian postal codes (2.0) are looked up by their first three characters in fsas.js (window.HF_FSAS),
+// built from Statistics Canada postal areas and Natural Resources Canada zones, and show Canada's own zone.
 // Author: kultrshok × Twig
 
 (function () {
@@ -11,6 +12,8 @@
 
 	const hf = window.HF;
 	const zipTable = window.HF_ZIPS || null;
+	// Canadian postal area -> [Canadian zone, place, province code, longitude, latitude]
+	const fsaTable = window.HF_FSAS || null;
 	const iconPath = "img/";
 
 	// 3-digit ZIP prefixes for the states this release covers
@@ -140,8 +143,66 @@
 		return String(text == null ? "" : text).toUpperCase().replace(/\s+/g, "");
 	}
 
-	// the area a Canadian postal code's first letter covers in this release, or null
+	// Canadian zones as numbers: "6b" -> 6.5, "0a" -> 0
+	function zoneValue(zone) {
+		const hit = /^(\d{1,2})([ab])$/.exec(String(zone || ""));
+		return hit ? parseInt(hit[1], 10) + (hit[2] === "b" ? 0.5 : 0) : -1;
+	}
+
+	// Canadian region rules (2.0), by province, postal area and Canada's zone:
+	// Ontario: P codes are northern Ontario (and Muskoka); elsewhere zone 6b and up is southern Ontario, the rest
+	// central and eastern Ontario. Quebec: zone 4b and up is the south (St. Lawrence and southern Laurentians),
+	// below zone 2 (James Bay, Nunavik) or with no zone listed goes north, the rest is northern Quebec.
+	// NS, NB and PEI: Maritimes. Newfoundland: the island; Labrador (A0P, A0R) goes north. Prairie provinces
+	// and BC below zone 2 go north, like the territories, and so does BC from 57° N (Fort Nelson, Atlin).
+	// BC: west of about 121.3° W and south of 51° N (Lower Mainland, the Fraser Valley, Vancouver Island, the
+	// Sunshine Coast), or west of 127° W and south of 56° N (the north coast), is the coast; the rest is the interior.
+	function canadaRegionFor(fsa, prov, zone, lon, lat) {
+		const num = zoneValue(zone);
+		if (prov === "ON") {
+			if (fsa.charAt(0) === "P") {
+				return "ontarionorth";
+			}
+			return num >= 6.5 ? "goldenhorseshoe" : "ontariocentral";
+		}
+		if (prov === "QC") {
+			if (num >= 4.5) {
+				return "quebecsouth";
+			}
+			return num >= 2 ? "quebecnorth" : "north";
+		}
+		if (prov === "NS" || prov === "NB" || prov === "PE") {
+			return "maritimes";
+		}
+		if (prov === "NL") {
+			return fsa === "A0P" || fsa === "A0R" ? "north" : "newfoundland";
+		}
+		if (prov === "YT" || prov === "NT" || prov === "NU") {
+			return "north";
+		}
+		if (num >= 0 && num < 2) {
+			return "north";
+		}
+		if (prov === "BC") {
+			if (lat >= 57) {
+				return "north";
+			}
+			const coast = (lon < -121.3 && lat < 51) || (lon < -127 && lat < 56);
+			return coast ? "bccoast" : "bcinterior";
+		}
+		return "prairies";
+	}
+
+	const provinceNames = { NL: "Newfoundland and Labrador", PE: "Prince Edward Island", NS: "Nova Scotia", NB: "New Brunswick", QC: "Quebec", ON: "Ontario", MB: "Manitoba", SK: "Saskatchewan", AB: "Alberta", BC: "British Columbia", YT: "Yukon", NT: "Northwest Territories", NU: "Nunavut" };
+
+	// what a Canadian postal area maps to: { area, zone, region }, or null
 	function canadaArea(fsa) {
+		const row = fsaTable ? fsaTable[fsa] : null;
+		if (Array.isArray(row) && row.length >= 3) {
+			const region = canadaRegionFor(fsa, String(row[2]), String(row[0] || ""), Number(row[3]), Number(row[4]));
+			// region is null where that part of Canada has no region written yet: the zone still shows
+			return { area: (row[1] ? row[1] + ", " : "") + (provinceNames[row[2]] || String(row[2])), zone: String(row[0] || ""), region: hf.regions[region] ? region : null };
+		}
 		const info = hf.canada ? hf.canada[fsa.charAt(0)] : null;
 		return info && hf.regions[info.region] ? info : null;
 	}
@@ -694,6 +755,10 @@
 		const region = hf.regions[regionKey];
 		const info = tierInfo[tier];
 		const list = picksFor(regionKey)[tier];
+		// a tier with no sourced options yet (some northern regions): say so instead of offering empty slots
+		if (!region.tiers[tier].options.length) {
+			return card(info.title, info.icon, "<p class=\"small muted\">" + esc(region.tiers[tier].note || "Nothing sourced for this region yet.") + cite(region.tiers[tier].noteSrc) + "</p>");
+		}
 		let countOptions = "";
 		for (let n = info.min; n <= info.max; n++) {
 			countOptions += "<option value=\"" + n + "\"" + (n === list.length ? " selected" : "") + ">" + n + "</option>";
@@ -1170,14 +1235,20 @@
 		const info = canadaArea(fsa);
 		if (!info) {
 			canadaZone = "";
-			setFound("Canadian postal code " + fsa + ". This release covers Toronto (postal codes starting with M) so far: pick the region by hand. Natural Resources Canada's Plant Hardiness Zone by Municipality lists your zone on Canada's scale.");
+			setFound("Canadian postal code " + fsa + ". That postal area isn't in the table" + (fsaTable ? "" : " (fsas.js isn't installed)") + ": pick the region by hand. Natural Resources Canada's Plant Hardiness Zone by Municipality lists your zone on Canada's scale.");
 			elRegion.focus();
 			return;
 		}
-		canadaZone = info.zone;
+		canadaZone = info.zone || "";
 		elZone.value = "";
+		if (!info.region) {
+			setFound(fsa + ": " + info.area + ", Canadian zone " + (info.zone || "not listed") + " (Natural Resources Canada, 1991–2020; Canada's scale, not USDA). Haven Food has no region for this part of Canada yet: pick the closest one by hand.");
+			elRegion.focus();
+			show();
+			return;
+		}
 		elRegion.value = info.region;
-		setFound(fsa + ": " + info.area + ", Canadian zone " + info.zone + " (Natural Resources Canada, 1991–2020; Canada's scale, not USDA). Region: " + hf.regions[info.region].name + ". Change the region picker if that's off.");
+		setFound(fsa + ": " + info.area + ", Canadian zone " + (info.zone || "not listed") + " (Natural Resources Canada, 1991–2020; Canada's scale, not USDA). Region: " + hf.regions[info.region].name + ". Change the region picker if that's off.");
 		show();
 	}
 
@@ -1287,8 +1358,8 @@
 	document.getElementById("btnPrint").addEventListener("click", function () { window.print(); });
 
 	document.getElementById("zipStatus").textContent = zipTable
-		? "ZIP table loaded (" + Object.keys(zipTable).length.toLocaleString() + " ZIP codes). Canada: Toronto postal codes (M) built in."
-		: "ZIP table not installed: ZIP finds the state, then pick a zone. Canada: Toronto postal codes (M) built in.";
+		? "ZIP table loaded (" + Object.keys(zipTable).length.toLocaleString() + " ZIP codes)." + (fsaTable ? " Canadian postal table loaded (" + Object.keys(fsaTable).length.toLocaleString() + " postal areas)." : "")
+		: "ZIP table not installed: ZIP finds the state, then pick a zone." + (fsaTable ? " Canadian postal table loaded (" + Object.keys(fsaTable).length.toLocaleString() + " postal areas)." : "");
 	document.getElementById("checked").textContent = hf.checked;
 
 	drawBibliography();
@@ -1302,7 +1373,7 @@
 		const savedPostal = cleanPostal(savedZip);
 		if (postalPattern.test(savedPostal)) {
 			const info = canadaArea(savedPostal.slice(0, 3));
-			canadaZone = info ? info.zone : "";
+			canadaZone = info ? info.zone || "" : "";
 		}
 	}
 	const savedZone = loadChoice("zone");
