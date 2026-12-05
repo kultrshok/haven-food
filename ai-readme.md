@@ -87,7 +87,7 @@ Also test opening `www/index.html` straight from disk (file://): it must work wi
 
 ## 7. Changelog
 - **Dec 1 2026:** this handbook rewritten to the standalone standard (a duplicated code-rules section removed).
-- **2.3 (Dec 4 2026):** theme beds (salsa garden, Three Sisters, pizza and pasta sauce, salad bowl, pickle patch, soup pot and root cellar), built for each region from the plants its own bed recipes and herb list already cite, on their dates, with an Add a bed button; a theme whose main crop the region's guides don't cover says "No sourced bed yet" instead of guessing.
+- **2.3 (Dec 4 2026):** theme beds (salsa garden, Three Sisters, pizza and pasta sauce, salad bowl, pickle patch, soup pot and root cellar), built for each region from the plants its own bed recipes and herb list already cite, on their dates, with an Add a bed button; a theme whose main crop the region's guides don't cover says "No sourced bed yet" instead of guessing. `index.html`'s two inline style attributes moved to `food.css` (`.row.row-gap`, `#plan`) so the page runs under a strict CSP (`style-src 'self'`), as on clownswilleatme.com.
 - **2.2 (Dec 4 2026):** accordion cards for phones; garden styles, native food plants and exotic-but-possible cards (`regional.js`).
 - **2.1 (Nov 30 2026):** herbs and spices tier (`herbs.js`), kitchen-herb beds, extra ground covers, the 1/8 acre layout card (`layout.js`).
 - **2.0 (Nov 30 2026):** all of Canada: 11 regions, Canadian postal codes (FSA only), Canada's own hardiness zones (`fsas.js`).
