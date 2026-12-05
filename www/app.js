@@ -6,6 +6,9 @@
 // Canadian postal codes (2.0) are looked up by their first three characters in fsas.js (window.HF_FSAS),
 // built from Statistics Canada postal areas and Natural Resources Canada zones, and show Canada's own zone.
 // 2.1: herbs.js adds the Herbs and spices tier and layout.js the 1/8 acre layout sketch (both optional).
+// 2.2: regional.js adds garden styles, native food plants and "exotic but possible" picks per region (optional),
+// and every card is an accordion (tap the heading) so the page is short on a phone.
+// 2.3: theme beds (salsa, Three Sisters, pizza, salad, pickles, soup) built per region from its own sourced plants.
 // Author: kultrshok × Twig
 
 (function () {
@@ -14,6 +17,9 @@
 	const hf = window.HF;
 	const herbData = window.HF_HERBS || null;
 	const layoutData = window.HF_LAYOUT || null;
+	const regionalData = window.HF_REGIONAL || null;
+	// 2.3: per region, which theme beds fit (filled by mergeThemes)
+	const themeInfo = {};
 	mergeAddons();
 	const zipTable = window.HF_ZIPS || null;
 	// Canadian postal area -> [Canadian zone, place, province code, longitude, latitude]
@@ -120,6 +126,10 @@
 	let picks = {};
 	// who's eating, shared by every region
 	let household = null;
+	// 2.2 accordion: which cards are open, by card key (true/false); missing keys use the screen-size default
+	let openCards = {};
+	let printing = false;
+	const wideScreen = window.matchMedia ? window.matchMedia("(min-width: 760px)").matches : true;
 
 	// ------------------------------------------------------------ small helpers
 	function esc(text) {
@@ -142,6 +152,24 @@
 		} catch (err) {
 			return null;
 		}
+	}
+
+	// localStorage is untrusted: rebuild a clean { key: boolean } map or start empty
+	function loadOpenCards() {
+		const clean = {};
+		try {
+			const saved = JSON.parse(loadChoice("openCards") || "{}");
+			if (saved && typeof saved === "object" && !Array.isArray(saved)) {
+				Object.keys(saved).slice(0, 200).forEach(function (key) {
+					if (/^[a-z0-9-]{1,80}$/.test(key) && typeof saved[key] === "boolean") {
+						clean[key] = saved[key];
+					}
+				});
+			}
+		} catch (err) {
+			// bad JSON: start fresh
+		}
+		return clean;
 	}
 
 	function cleanPostal(text) {
@@ -448,7 +476,7 @@
 	// herbs.js: sources, a Herbs and spices tier per region, a "Kitchen herbs" bed recipe and a few
 	// groundcovers. layout.js: sources for the 1/8 acre card. Ids already in data.js always win.
 	function mergeAddons() {
-		[herbData, layoutData].forEach(function (addon) {
+		[herbData, layoutData, regionalData].forEach(function (addon) {
 			if (addon && addon.sources) {
 				Object.keys(addon.sources).forEach(function (id) {
 					if (!hf.sources[id]) {
@@ -515,6 +543,166 @@
 					}
 				});
 			}
+			mergeRegional(key, region);
+			mergeThemes(key, region);
+		});
+	}
+
+	// 2.3: theme beds (regional.js themes). Every role is filled from a plant this region's own bed
+	// recipes or herb tier already list, so spacing, dates and sources all come from there.
+	function mergeThemes(key, region) {
+		themeInfo[key] = [];
+		if (!regionalData || !Array.isArray(regionalData.themes)) {
+			return;
+		}
+		const own = [];
+		["a", "b"].forEach(function (side) {
+			region.beds[side].recipes.forEach(function (recipe) {
+				if (recipe.id !== "kitchenherbs") {
+					own.push({ side: side, recipe: recipe });
+				}
+			});
+		});
+		const extra = regionalData.regions && regionalData.regions[key] ? regionalData.regions[key] : {};
+		(extra.themePlants || []).forEach(function (item) {
+			if (region.beds[item.side]) {
+				own.push({ side: item.side, extra: item, recipe: { name: item.plant, src: item.src, plants: [item] } });
+			}
+		});
+		const herbs = region.tiers.herbs ? region.tiers.herbs.options : [];
+		const cover = new RegExp(regionalData.themeCover || "cover", "i");
+		regionalData.themes.forEach(function (theme) {
+			const info = { theme: theme, status: "missing", missing: [], plants: [], from: [], herbSrc: [] };
+			const ready = theme.existing ? own.find(function (item) {
+				return !item.extra && (item.recipe.name.toLowerCase().includes(theme.existing) || item.recipe.id.split("-")[0] === theme.existing);
+			}) : null;
+			if (ready) {
+				info.status = "ready";
+				info.side = ready.side;
+				info.recipe = ready.recipe;
+				themeInfo[key].push(info);
+				return;
+			}
+			theme.roles.forEach(function (role) {
+				const no = role.not ? new RegExp(role.not, "i") : null;
+				// the main crop's bed first, so the theme's dates hang together
+				const order = info.side ? own.filter(function (item) { return item.side === info.side; }).concat(own.filter(function (item) { return item.side !== info.side; })) : own;
+				let hit = null;
+				[role.prefer, role.match].filter(Boolean).some(function (source) {
+					const yes = new RegExp(source, "i");
+					order.some(function (item) {
+						const plant = item.recipe.plants.find(function (have) {
+							return yes.test(have.plant) && !(no && no.test(have.plant));
+						});
+						if (plant) {
+							hit = { plant: plant, from: item };
+						}
+						return Boolean(plant);
+					});
+					return Boolean(hit);
+				});
+				const herb = role.herb ? herbs.find(function (opt) { return opt.id === role.herb; }) : null;
+				if (herb && (!hit || hit.from.side !== info.side)) {
+					const item = { plant: herb.name, count: role.count };
+					if (herb.med) {
+						item.med = herb.med;
+					}
+					if (role.note) {
+						item.note = role.note;
+					}
+					info.plants.push(item);
+					info.herbSrc = info.herbSrc.concat(herb.src || []);
+					return;
+				}
+				if (!hit) {
+					if (role.req) {
+						info.missing.push(role.herb || (role.prefer || role.match).split("|")[0]);
+					}
+					return;
+				}
+				if (!info.side) {
+					info.side = hit.from.side;
+				}
+				if (!info.from.includes(hit.from)) {
+					info.from.push(hit.from);
+				}
+				const item = { plant: hit.plant.plant, count: role.count };
+				["spacing", "med"].forEach(function (field) {
+					if (hit.plant[field]) {
+						item[field] = hit.plant[field];
+					}
+				});
+				if (role.note) {
+					item.note = role.note;
+				}
+				info.plants.push(item);
+			});
+			if (!info.missing.length && info.side) {
+				info.status = cover.test(region.beds[info.side].label) ? "cover" : "good";
+				const dates = info.from.filter(function (item) { return !item.extra; }).map(function (item) {
+					return "\u201c" + item.recipe.name + "\u201d (" + region.beds[item.side].label + ")";
+				});
+				const ownDates = info.from.filter(function (item) { return item.extra; }).map(function (item) {
+					return " " + item.extra.plant + ": " + item.extra.when + ".";
+				});
+				const note = extra.themeNote && extra.themeNote.themes.includes(theme.id) ? extra.themeNote : null;
+				if (note) {
+					info.note = note;
+				}
+				info.recipe = {
+					id: "t-" + theme.id,
+					name: theme.name + " (theme bed)",
+					when: (dates.length ? "Plant on the same dates as " + dates.join(" and ") + "." : "") + ownDates.join("") + (info.herbSrc.length ? " Herb timing: see Herbs and spices." : ""),
+					plants: info.plants,
+					src: Array.from(new Set([].concat.apply([], info.from.map(function (item) { return item.recipe.src || []; })).concat(info.herbSrc).concat(note ? note.src : [])))
+				};
+				if (note) {
+					info.recipe.warn = note.note;
+				}
+				const warn = info.from.map(function (item) { return item.recipe.warn; }).filter(Boolean).concat(note ? [note.note] : []);
+				if (warn.length) {
+					info.recipe.warn = warn.join(" ");
+				}
+				if (!region.beds[info.side].recipes.some(function (recipe) { return recipe.id === info.recipe.id; })) {
+					region.beds[info.side].recipes.push(info.recipe);
+				}
+			}
+			themeInfo[key].push(info);
+		});
+	}
+
+	// 2.2: new native and exotic plants join their tier's dropdown; `ref` entries already live in a tier
+	function mergeRegional(key, region) {
+		const entry = regionalData && regionalData.regions ? regionalData.regions[key] : null;
+		if (!entry) {
+			return;
+		}
+		["natives", "exotics"].forEach(function (list) {
+			(entry[list] || []).forEach(function (item) {
+				if (item.ref || !item.tier || !region.tiers[item.tier] || item.tier === "herbs") {
+					return;
+				}
+				if (region.tiers[item.tier].options.some(function (have) { return have.id === item.id; })) {
+					return;
+				}
+				const opt = {
+					id: item.id,
+					name: item.name,
+					group: list === "natives" ? "Native food plants" : "Exotic but possible",
+					latin: item.latin,
+					detail: item.detail + (item.trick ? " Stretch pick: " + item.trick : ""),
+					src: item.src
+				};
+				if (item.caution) {
+					opt.caution = item.caution;
+					opt.cautionSrc = item.cautionSrc;
+				}
+				// link to the Medicine cabinet only where the region lists that plant
+				if (item.med && region.medicine.some(function (med) { return med.id === item.med; })) {
+					opt.med = item.med;
+				}
+				region.tiers[item.tier].options.push(opt);
+			});
 		});
 	}
 
@@ -782,8 +970,27 @@
 	}
 
 	// ------------------------------------------------------------ cards
-	function card(title, iconName, body, extraClass) {
-		return "<section class=\"card " + (extraClass || "") + "\"><h2>" + (iconName ? icon(iconName) : "") + esc(title) + "</h2>" + body + "</section>";
+	// 2.2: every card is a <details> accordion. Open or closed is remembered per card; on a narrow screen
+	// only the summary starts open, on a wide one everything does. Printing opens them all.
+	function cardKey(title) {
+		return String(title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80) || "card";
+	}
+
+	function cardOpen(key) {
+		if (printing) {
+			return true;
+		}
+		if (Object.prototype.hasOwnProperty.call(openCards, key)) {
+			return openCards[key];
+		}
+		return wideScreen || key === "summary";
+	}
+
+	function card(title, iconName, body, extraClass, key) {
+		const k = key ? cardKey(key) : cardKey(title);
+		return "<details class=\"card " + (extraClass || "") + "\" data-card=\"" + esc(k) + "\"" + (cardOpen(k) ? " open" : "") + ">"
+			+ "<summary><h2>" + (iconName ? icon(iconName) : "") + "<span>" + esc(title) + "</span></h2></summary>"
+			+ "<div class=\"card-body\">" + body + "</div></details>";
 	}
 
 	function optionList(region, tier, selected) {
@@ -1116,7 +1323,7 @@
 					return "<tr><td>" + esc(row.zone) + "</td><td>" + esc(row.last) + "</td><td>" + esc(row.days) + "</td></tr>";
 				}).join("") + "</table></div><p class=\"small muted\">" + esc(region.frostNote || "From NMSU Circular 457-B") + cite(region.frostSrc) + "</p>";
 		}
-		return card(region.name, "spyglass", body, "garden wide");
+		return card(region.name, "spyglass", body, "garden wide", "summary");
 	}
 
 	// ------------------------------------------------------------ 1/8 acre layout (2.1)
@@ -1275,10 +1482,135 @@
 		return card("Lay it out: 1/8 acre", "sky-ship", body, "wide");
 	}
 
+	// ------------------------------------------------------------ regional gardens (2.2)
+	const tierShort = { trees: "Canopy", mid: "Mid cover", ground: "Ground cover", herbs: "Herbs and spices", flowers: "Pretty helpers" };
+
+	// a native or exotic entry, resolved to the tier option it lives in (null if the data doesn't match)
+	function regionalPlant(region, item) {
+		if (item.ref) {
+			const parts = String(item.ref).split(":");
+			if (parts.length !== 2 || !tierInfo[parts[0]] || !region.tiers[parts[0]]) {
+				return null;
+			}
+			const opt = optionById(region, parts[0], parts[1]);
+			return opt ? { tier: parts[0], opt: opt, detail: opt.detail, src: opt.src, note: item.note, noteSrc: item.noteSrc, trick: item.trick, trickSrc: item.trickSrc } : null;
+		}
+		if (!tierInfo[item.tier] || !region.tiers[item.tier]) {
+			return null;
+		}
+		const opt = optionById(region, item.tier, item.id);
+		return opt ? { tier: item.tier, opt: opt, detail: item.detail, src: item.src, trick: item.trick, trickSrc: item.src } : null;
+	}
+
+	function regionalList(regionKey, items) {
+		const region = hf.regions[regionKey];
+		const p = picksFor(regionKey);
+		return "<ul class=\"plants\">" + items.map(function (item) {
+			const hit = regionalPlant(region, item);
+			if (!hit) {
+				return "";
+			}
+			const picked = p[hit.tier].includes(hit.opt.id);
+			let line = "<li><b>" + esc(hit.opt.name) + "</b>" + (hit.opt.latin ? " <i class=\"muted small\">" + esc(hit.opt.latin) + "</i>" : "") + cite(hit.src)
+				+ "<br>" + (picked ? "<span class=\"tag good\">In your plan</span>" : "<span class=\"tag\">" + esc(tierShort[hit.tier]) + " list</span>")
+				+ "<br><span class=\"small\">" + esc(hit.detail) + "</span>";
+			if (hit.note) {
+				line += "<br><span class=\"small\">" + esc(hit.note) + cite(hit.noteSrc) + "</span>";
+			}
+			if (hit.trick) {
+				line += "<p class=\"small\"><span class=\"tag mid\">The trick</span> " + esc(hit.trick) + cite(hit.trickSrc) + "</p>";
+			}
+			if (hit.opt.caution) {
+				line += "<p class=\"warn small\">⚠ " + esc(hit.opt.caution) + cite(hit.opt.cautionSrc) + "</p>";
+			}
+			if (!picked) {
+				if (p[hit.tier].length < tierMax(region, hit.tier)) {
+					line += "<div class=\"noprint\"><button type=\"button\" class=\"small\" data-addpick=\"" + esc(hit.tier + ":" + hit.opt.id) + "\">Add to my " + esc(tierShort[hit.tier].toLowerCase()) + "</button></div>";
+				} else {
+					line += "<p class=\"small muted noprint\">That list is full: swap it into a slot in the " + esc(tierShort[hit.tier]) + " card.</p>";
+				}
+			}
+			return line + "</li>";
+		}).join("") + "</ul>";
+	}
+
+	function regionalCards(regionKey) {
+		const region = hf.regions[regionKey];
+		const entry = regionalData && regionalData.regions ? regionalData.regions[regionKey] : null;
+		if (!entry) {
+			return "";
+		}
+		let styles = "<p class=\"small muted\">Ways to build the garden itself that fit this region's weather. Mix and match.</p><ul class=\"plants\">";
+		if (region.bedBuild) {
+			styles += "<li><span class=\"tag good\">Made for here</span><br><span class=\"small\">" + esc(region.bedBuild) + cite(region.bedBuildSrc) + "</span></li>";
+		}
+		styles += (entry.styles || []).filter(function (id) { return regionalData.styles[id]; }).map(function (id) {
+			const style = regionalData.styles[id];
+			return "<li><b>" + esc(style.name) + "</b>" + cite(style.src) + "<br><span class=\"small\">" + esc(style.detail) + "</span></li>";
+		}).join("") + "</ul>";
+		let html = card("Garden styles for this region", "orrery", styles);
+
+		const natives = (entry.natives || []).filter(function (item) { return regionalPlant(region, item); });
+		html += card("Native food plants", "mech-heart", natives.length
+			? "<p class=\"small muted\">Food plants that grow wild here. They're in the dropdowns above too.</p>" + regionalList(regionKey, natives)
+			: "<p class=\"small muted\">" + esc(regionalData.missingNatives) + "</p>");
+
+		const exotics = (entry.exotics || []).filter(function (item) { return regionalPlant(region, item); });
+		html += card("Exotic but possible", "airship", exotics.length
+			? "<p class=\"small muted\">Stretch picks: plants at the edge of what this region can do, and the trick that gets them there. Expect some losses.</p>" + regionalList(regionKey, exotics)
+			: "<p class=\"small muted\">" + esc(regionalData.missingExotics) + "</p>");
+		html += themeCard(regionKey);
+		return html;
+	}
+
+	// 2.3: which theme beds work here, and a button to add one to the bed list
+	function themeCard(regionKey) {
+		const region = hf.regions[regionKey];
+		const list = themeInfo[regionKey] || [];
+		if (!list.length) {
+			return "";
+		}
+		const p = picksFor(regionKey);
+		const tags = {
+			ready: "<span class=\"tag good\">Grows here: already a bed</span>",
+			good: "<span class=\"tag good\">Grows here</span>",
+			cover: "<span class=\"tag mid\">Needs a head start</span>",
+			missing: "<span class=\"tag\">No sourced bed yet</span>"
+		};
+		let body = "<p class=\"small muted\">Beds built around a dish. Each one is made from plants this region's own guides list, planted on their dates; where those guides don't cover a theme's main crop, it says so instead of guessing.</p><ul class=\"plants themes\">";
+		list.forEach(function (info) {
+			const theme = info.theme;
+			body += "<li><b>" + esc(theme.name) + "</b> " + tags[info.status] + "<br><span class=\"small\">" + esc(theme.blurb) + (theme.blurbSrc ? cite(theme.blurbSrc) : "") + "</span>";
+			if (info.status === "missing") {
+				body += "<br><span class=\"small muted\">The guides behind this region's beds don't cover " + esc(info.missing.join(" or ")) + " yet, so there's no ready-made " + esc(theme.name) + " bed here. Better a blank than a guess.</span></li>";
+				return;
+			}
+			const recipe = info.recipe;
+			const label = region.beds[info.side].label;
+			if (info.status === "ready") {
+				body += "<br><span class=\"small\">This region's " + esc(label) + " list already has one: <b>" + esc(recipe.name) + "</b>.</span>";
+			} else if (info.status === "cover") {
+				body += "<br><span class=\"small\">Doable with the same head start as this region's " + esc(label.replace(/^Bed [AB]: /, "")) + " bed. It joins the " + esc(label) + " list.</span>";
+			} else {
+				body += "<br><span class=\"small\">It joins the " + esc(label) + " list.</span>";
+			}
+			if (info.note) {
+				body += "<br><span class=\"small\"><span class=\"tag mid\">Check first</span> " + esc(info.note.note) + cite(info.note.src) + "</span>";
+			}
+			body += "<br><span class=\"small\">In the bed: " + esc(recipe.plants.map(function (item) { return item.plant; }).join(", ")) + "." + cite(recipe.src) + "</span>";
+			const value = info.side + ":" + recipe.id;
+			const used = p.beds.some(function (bed) { return bed.recipe === value; });
+			body += "<div class=\"noprint\"><button type=\"button\" class=\"small\" data-addbed=\"" + esc(value) + "\"" + (p.beds.length >= maxBeds ? " disabled" : "") + ">" + (used ? "Add another bed of this" : "Add a bed of this") + "</button></div></li>";
+		});
+		body += "</ul>";
+		return card("Theme beds: salsa, Three Sisters and more", "clock-gear", body, "", "Theme beds");
+	}
+
 	function drawPlan(regionKey, zone) {
 		const region = hf.regions[regionKey];
 		citeOrder = [];
-		let html = summaryCard(regionKey, zone);
+		let html = "<div class=\"accbar noprint wide\"><button type=\"button\" id=\"btnOpenAll\">Open all</button><button type=\"button\" id=\"btnCloseAll\">Close all</button><span class=\"small muted\">Tap a heading to open or close its card.</span></div>";
+		html += summaryCard(regionKey, zone);
 		html += tierCard(regionKey, "trees");
 		html += tierCard(regionKey, "mid");
 		html += tierCard(regionKey, "ground");
@@ -1287,6 +1619,7 @@
 		html += plannerCard(regionKey);
 		html += bedCards(regionKey);
 		html += layoutCard(regionKey);
+		html += regionalCards(regionKey);
 
 		// pests and companions
 		let pests = "";
@@ -1444,7 +1777,30 @@
 		}
 		const region = hf.regions[regionKey];
 		const p = picksFor(regionKey);
-		if (event.target.closest("#btnRec")) {
+		if (event.target.closest("#btnOpenAll") || event.target.closest("#btnCloseAll")) {
+			const open = Boolean(event.target.closest("#btnOpenAll"));
+			elPlan.querySelectorAll("details.card").forEach(function (box) {
+				box.open = open;
+			});
+			return;
+		}
+		const add = event.target.closest("[data-addpick]");
+		if (add) {
+			const parts = String(add.dataset.addpick).split(":");
+			const tier = parts[0];
+			if (parts.length !== 2 || !tierInfo[tier] || !optionById(region, tier, parts[1]) || p[tier].includes(parts[1]) || p[tier].length >= tierMax(region, tier)) {
+				return;
+			}
+			p[tier].push(parts[1]);
+		} else if (event.target.closest("[data-addbed]")) {
+			const value = String(event.target.closest("[data-addbed]").dataset.addbed);
+			if (p.beds.length >= maxBeds || !recipeValid(region, value)) {
+				return;
+			}
+			const last = p.beds[p.beds.length - 1];
+			p.beds.push(last && last.recipe !== "flock" ? { size: last.size, recipe: value, w: last.w, l: last.l } : { size: "r1224", recipe: value });
+			p.bedsCustom = true;
+		} else if (event.target.closest("#btnRec")) {
 			Object.assign(p, freshTiers(region));
 		} else if (event.target.closest("#btnRecBeds")) {
 			p.beds = recommendBeds(regionKey);
@@ -1602,6 +1958,32 @@
 	elRegion.addEventListener("change", show);
 	elPlan.addEventListener("change", planChanged);
 	elPlan.addEventListener("click", planClicked);
+	openCards = loadOpenCards();
+	// toggle doesn't bubble, so listen in the capture phase
+	elPlan.addEventListener("toggle", function (event) {
+		const box = event.target;
+		if (printing || !box.dataset || !box.dataset.card || !/^[a-z0-9-]{1,80}$/.test(box.dataset.card)) {
+			return;
+		}
+		openCards[box.dataset.card] = box.open;
+		const keys = Object.keys(openCards);
+		if (keys.length > 200) {
+			delete openCards[keys[0]];
+		}
+		saveChoice("openCards", JSON.stringify(openCards));
+	}, true);
+	window.addEventListener("beforeprint", function () {
+		printing = true;
+		elPlan.querySelectorAll("details.card").forEach(function (box) {
+			box.open = true;
+		});
+	});
+	window.addEventListener("afterprint", function () {
+		printing = false;
+		if (elRegion.value && hf.regions[elRegion.value]) {
+			show();
+		}
+	});
 	document.getElementById("btnPlan").addEventListener("click", function () { view("plan"); });
 	document.getElementById("btnBib").addEventListener("click", function () { view("bib"); });
 	document.getElementById("btnTheme").addEventListener("click", cycleTheme);

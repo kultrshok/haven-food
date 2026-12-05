@@ -4,8 +4,8 @@
 // Data checked: November 2026.
 
 window.HF = {
-	version: "2.1",
-	checked: "November 2026",
+	version: "2.3",
+	checked: "December 2026",
 
 	// ---------------------------------------------------------------- Canada (Haven Food 2.0)
 	// fallback when fsas.js is missing: a postal code's first letter names the area (Canada Post).

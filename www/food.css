@@ -203,3 +203,19 @@ body.parchment .lotsvg text.lbl, body.parchment .lotsvg text.note { fill: #2b241
 body.parchment .lotsvg .lot { fill: #e8dcc0; }
 body.parchment .lotsvg .forest { fill: #c9d3b0; }
 body.parchment .lotsvg .bed, body.parchment .lotsvg .herbstrip { fill: #cdb98f; }
+
+/* 2.2: accordion cards (tap the heading) and regional cards */
+details.card > summary { list-style: none; cursor: pointer; min-height: 44px; }
+details.card > summary::-webkit-details-marker { display: none; }
+details.card > summary h2 { margin: 0; }
+details.card > summary h2 span { flex: 1; }
+details.card > summary h2::after { content: "\25B8"; flex: none; font-size: 16px; color: var(--brass); transition: transform .15s ease; }
+details.card[open] > summary h2 { margin-bottom: 12px; }
+details.card[open] > summary h2::after { transform: rotate(90deg); }
+details.card:not([open]) > summary h2 { border-bottom-color: transparent; padding-bottom: 0; }
+details.card:not([open]) { padding-top: 12px; padding-bottom: 10px; }
+details.card > summary:focus-visible { outline: 2px solid var(--hat); outline-offset: 4px; border-radius: 4px; }
+.accbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+button.small { min-height: 34px; font-size: 13px; margin-top: 6px; }
+@media (prefers-reduced-motion: reduce) { details.card > summary h2::after { transition: none; } }
+@media print { details.card > summary h2::after { display: none; } .accbar { display: none !important; } }
