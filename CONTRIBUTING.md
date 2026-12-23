@@ -1,17 +1,17 @@
 # Contributing
 
-Thanks for helping. Haven Food lives or dies on getting the facts right, so the rules are strict.
+Accuracy of the plant data is the priority. The following rules apply to all contributions.
 
 ## Facts and plants
 
 - **One fact, one source.** Every plant, number, date and warning cites where it came from.
 - **Primary sources only:** university Extension services, USDA, NIH, state agriculture departments,
-  the Xerces Society. Not blogs, forums, nurseries or "everyone knows".
-- **Don't add a plant because it sounds right.** Find the Extension page that recommends it for that region first.
+  the Xerces Society. Blogs, forums, nurseries and unsourced claims are not accepted.
+- **New plants** require an Extension page that recommends the plant for the region.
 - **No doses, ever,** in the medicine cabinet. Uses, evidence and cautions only.
 - **Metric first,** imperial in parentheses: 1.2 × 2.4 m (4 × 8 ft); °C (°F).
 
-Spotted a wrong fact or a dead link? Open a **Wrong fact or source** issue with the region, the plant
+Report a wrong fact or dead link with a **Wrong fact or source** issue with the region, the plant
 or card, and the source that says otherwise.
 
 ## Code
