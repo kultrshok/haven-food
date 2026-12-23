@@ -1,6 +1,6 @@
 # Haven Food
 
-*kultrshok × Twig* · version 2.3 · MIT License
+*kultrshok × Twig* · version 2.3.1 · MIT License
 
 **An offline food forest planner for all 50 states, DC and (new in 2.0) all of Canada.** Put in a
 ZIP code or a Canadian postal code and Haven Food finds your hardiness zone (the 2023 USDA map, or
